@@ -1,0 +1,4 @@
+*.pyc
+.tgcloud/
+__pycache__/
+node_modules/

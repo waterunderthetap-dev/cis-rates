@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rjCk/jmMlnXfyf3cFkGRTmgLAx5j6ZcVqI05W2Qcp3c=' 'sha256-4pyaH0V3JUJjewXVflRt6t9VPckLH4gZ/j+vDY7C1C0=' https://telegram.org https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+
+<meta charset="UTF-8">
+<meta name="app-version" content="8d2736d985">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>CIS Rates: курсы валют и крипто СНГ онлайн 24/7</title>
+<meta name="description" content="Курсы валют СНГ и Европы, топ-20 криптовалют, конвертер. Официальные курсы ЦБ. Обновление каждые 5 минут.">
+<meta property="og:title" content="CIS Rates: курсы валют и крипто СНГ"><meta property="og:image" content="../assets/banner.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/avatar-192.png">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#000;--card:#121212;--line:#262626;--tx:#fafafa;--mut:#a8a8a8;--gold:#f5c04a;--up:#2ee08a;--dn:#ff5b6b;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto}
+section[hidden]{display:none !important}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;padding-bottom:84px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:640px;margin:0 auto}
+/* верхняя панель */
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.5px}
+.logo img{width:32px;height:32px;border-radius:9px}
+.logo b{color:var(--gold)}
+.live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--up);animation:pu 2s infinite}
+.stale .dot{background:var(--dn);animation:none}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(46,224,138,.6)}70%,100%{box-shadow:0 0 0 8px transparent}}
+/* истории-страны */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:16px;scrollbar-width:none;scroll-snap-type:x proximity}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:0 0 auto;width:68px;text-align:center;scroll-snap-align:start}
+.ring{width:68px;height:68px;border-radius:50%;padding:3px;background:var(--line);transition:.2s}
+.st.on .ring{background:conic-gradient(var(--gold),#ffe29a,var(--gold))}
+.ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);border:3px solid #000;font-size:28px;font-style:normal}
+.st span{display:block;margin-top:6px;font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
+.st.on span{color:var(--tx)}
+.seg{display:flex;margin:0 16px;background:var(--card);border-radius:12px;padding:4px}
+.seg button{flex:1;padding:10px;border-radius:9px;font-weight:800;font-size:14px;color:var(--mut);transition:.15s}
+.seg button.on{background:var(--tx);color:#000}
+/* главный курс */
+.hero{padding:26px 16px 8px}
+.hero small{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.hero h1{font-size:clamp(46px,15vw,76px);font-weight:900;letter-spacing:-3px;line-height:1;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.hero h1 em{font-style:normal;font-size:.36em;letter-spacing:0;color:var(--gold);margin-left:8px}
+.pill{display:inline-block;font-size:13px;font-weight:800;padding:5px 11px;border-radius:99px;background:var(--card)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+/* лента */
+h2{font-size:22px;font-weight:900;letter-spacing:-.6px;padding:30px 16px 12px}
+.feed{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card .l{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--mut)}
+.card .v{font-size:27px;font-weight:900;letter-spacing:-1px;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.card .c{font-size:12px;font-weight:800}
+.src{padding:12px 16px 0;font-size:12px;color:var(--mut)}
+/* крипта списком */
+.list{margin:0 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+.row:last-child{border:0}.row:active,.row.on{background:#1a1a1a}
+.row img{width:36px;height:36px;border-radius:50%}
+.row .n{flex:1;min-width:0}.row .n b{display:block;font-size:16px;font-weight:900}.row .n small{font-size:12px;color:var(--mut);font-weight:600}
+.row .p{text-align:right;font-variant-numeric:tabular-nums;width:92px;flex:0 0 92px}.row .p b{display:block;font-size:16px;font-weight:900}.row .p small{font-size:12px;font-weight:800}
+/* график и конвертер */
+.box{margin:0 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:800;color:var(--mut);background:#1c1c1c}
+.tab.on{background:var(--gold);color:#000}
+.conv label{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 6px}
+.conv input,.conv select{width:100%;background:#000;border:1px solid var(--line);color:var(--tx);padding:14px;border-radius:12px;font-size:17px;font-weight:700;outline:none;-webkit-appearance:none;appearance:none}
+.conv input:focus,.conv select:focus{border-color:var(--gold)}
+.swap{display:block;margin:12px auto 0;padding:8px 18px;border-radius:99px;background:#1c1c1c;font-weight:800;font-size:13px}
+.res{font-size:34px;font-weight:900;letter-spacing:-1.2px;margin-top:14px;color:var(--gold);word-break:break-word}
+/* призыв */
+.cta{margin:30px 16px 0;padding:24px 20px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.cta h3{font-size:24px;font-weight:900;letter-spacing:-.7px}.cta p{color:var(--mut);font-size:14px;margin:8px 0 18px;line-height:1.45}
+.btn{display:inline-block;background:var(--gold);color:#000;font-weight:900;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:15px}
+.btn.o{background:none;border:1px solid var(--line);color:var(--tx);margin-left:6px}
+footer{padding:26px 16px;text-align:center;font-size:11px;color:#6a6a6a;line-height:1.6}
+/* нижняя навигация как в приложении */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(0,0,0,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:640px;margin:0 auto;display:flex}
+nav a{flex:1;text-align:center;padding:10px 0 9px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:800}
+nav a.on{color:var(--tx)}
+@media(min-width:700px){body{padding-bottom:0}nav{display:none}.wrap{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.hide{display:none}
+.lt{margin:2px 16px 8px;font-size:12px;font-weight:800;color:var(--mut)}.lt.on{color:#2ee08a}
+.tu{animation:fu 1.1s ease-out}.td{animation:fd 1.1s ease-out}
+@media (prefers-reduced-motion:reduce){.tu,.td{animation:none}}
+
+.sp{flex:0 0 auto;margin:0 10px 0 auto;align-self:center}.row[data-m]{display:grid;grid-template-columns:36px minmax(0,1fr) 88px 92px;align-items:center;column-gap:12px}.row[data-m] .sp{margin:0;justify-self:center}.hsp{display:inline-flex;align-items:center;gap:8px;margin-left:10px;vertical-align:middle}.hsp small{color:var(--mut);font-weight:700;font-size:11px}
+.live.stale .dot{background:#ff5b6b}.live.stale #upd{color:#ff8a96}
+.geo{padding:10px 16px 0;font-size:12px;color:var(--mut);font-weight:700}.geo button{color:var(--gold);font-weight:800;text-decoration:underline}
+
+/* ===================== CLEAN LIQUID GLASS ===================== */
+:root{
+  --gl-bg:rgba(255,255,255,.08);            /* единый материал стекла */
+  --gl-bd:1px solid rgba(255,255,255,.18);
+  --gl-hi:inset 0 1px 0 rgba(255,255,255,.3); /* блик ТОЛЬКО по верхнему краю */
+  --gl-sh:0 8px 32px rgba(0,0,0,.25);        /* только мягкая внешняя тень */
+  --gl-bl:blur(24px) saturate(180%);
+  --gl-r:22px;                                /* одинаковое скругление у всех карточек */
+  --gold:#ffc94d;--up:#22c55e;--dn:#ef4444;--tx:#f7f7fb;--mut:rgba(235,235,245,.62);--line:rgba(255,255,255,.1);
+  --spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)
+}
+html{background:#05060b;color-scheme:dark}
+body{background:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"tnum";padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+/* живой фон: цветные «капли» плывут медленно, стекло ловит их цвет */
+.bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#14182c 0%,#07080f 55%,#04050a 100%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+.bg i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:radial-gradient(circle,#3a5bff 0%,transparent 65%);animation:fl1 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:55vmax;height:55vmax;right:-22vmax;top:18vh;background:radial-gradient(circle,#ffb21e 0%,transparent 62%);opacity:.38;animation:fl2 32s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:50vmax;height:50vmax;left:-10vmax;bottom:-24vmax;background:radial-gradient(circle,#b13cff 0%,transparent 64%);opacity:.34;animation:fl3 38s ease-in-out infinite alternate}
+@keyframes fl1{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+@keyframes fl2{to{transform:translate(-14vmax,-10vmax) scale(.9)}}
+@keyframes fl3{to{transform:translate(16vmax,-14vmax) scale(1.2)}}
+
+
+/* ЕДИНЫЙ СТЕКЛЯННЫЙ МАТЕРИАЛ: карточки, списки, блоки, шапка, сегмент, навигация */
+.card,.list,.box,.cta,.seg,.pill,.swap,.btn.o,.top .live,nav div{
+  background:var(--gl-bg);
+  -webkit-backdrop-filter:var(--gl-bl);backdrop-filter:var(--gl-bl);
+  border:var(--gl-bd);
+  box-shadow:var(--gl-hi),var(--gl-sh);
+  text-shadow:none;
+}
+.card,.list,.box,.cta{border-radius:var(--gl-r)}
+.card:before,.card:after,.list:before,.list:after,.box:before,.box:after,.cta:before,.cta:after,.seg:before,.seg:after{content:none !important;display:none !important}
+.card,.list,.box,.cta,.seg{position:relative}
+.list{overflow:hidden}
+
+/* ШАПКА: лёгкая, без логотипа и названия; только индикатор */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:transparent;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none}
+.hdr-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--tx);padding:0;
+  background:var(--gl-bg);-webkit-backdrop-filter:var(--gl-bl);backdrop-filter:var(--gl-bl);border:var(--gl-bd);box-shadow:var(--gl-hi),var(--gl-sh);
+  transition:transform .4s var(--spring)}
+.hdr-btn:active{transform:scale(.9)}
+.hdr-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.top .live{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center}
+.top .live #upd{display:none}
+
+/* ИНДИКАТОР: кружок без текста. Зелёный = свежо и есть связь, красный = нет связи / запрос не удался */
+.dot{width:12px;height:12px;border-radius:50%;background:var(--up);box-shadow:none;animation:pulse 2s ease-out infinite}
+.live.bad .dot{background:var(--dn);animation:none}
+.live.wait .dot{background:#f59e0b;animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%,100%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
+
+/* страны, сегмент, главная цифра: чистый текст без свечения */
+.stories{gap:12px;padding:6px 16px 14px}
+.st{width:72px;transition:transform .5s var(--spring)}.st:active{transform:scale(.92)}
+.ring{width:66px;height:66px;padding:0;background:none;margin:0 auto}
+.ring i{display:block;width:100%;height:100%;border-radius:20px;overflow:hidden;border:var(--gl-bd);background:var(--gl-bg);box-shadow:var(--gl-hi),var(--gl-sh);
+  transition:transform .45s var(--spring),border-color .3s}
+.st.on .ring i{border-color:var(--gold);transform:translateY(-2px) scale(1.05)}
+.st span{font-size:11.5px;margin-top:8px}
+.seg{margin:0 16px;padding:4px;border-radius:16px}
+.seg button{border-radius:12px;padding:11px;font-weight:700;font-size:14px;color:var(--mut);transition:background .3s,color .3s}
+.seg button.on{color:#111;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hero h1{font-weight:800;letter-spacing:-3px;color:var(--tx);background:none;-webkit-text-fill-color:currentColor;filter:none;text-shadow:none}
+.hero h1 em{color:var(--gold);background:none;-webkit-text-fill-color:currentColor;font-weight:700}
+.feed{gap:12px;padding:0 16px}
+.card{padding:18px 16px 16px}
+.card:active{opacity:.82}
+.card .v{font-size:28px;font-weight:800;letter-spacing:-1.2px;margin:10px 0 6px}
+h2{font-size:26px;font-weight:800;letter-spacing:-1px;padding:34px 20px 14px}
+.list{margin:0 16px}
+.row{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.07);transition:background .2s}
+.row:last-child{border-bottom:0}
+.row:active{background:rgba(255,255,255,.07)}
+.row.on{background:rgba(255,201,77,.12)}
+.row img{width:40px;height:40px;box-shadow:none}
+.box{margin:0 16px;padding:18px}
+.tab{padding:9px 16px;font-weight:700;border-radius:99px;background:var(--gl-bg);border:var(--gl-bd);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tab.on{color:#111;background:var(--gold);border-color:var(--gold)}
+.conv input,.conv select{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:15px 16px;font-weight:600;box-shadow:none}
+.conv input:focus,.conv select:focus{border-color:var(--gold);outline:0}
+.res{font-weight:800;letter-spacing:-1.5px;color:var(--gold);background:none;-webkit-text-fill-color:currentColor}
+.cta{margin:34px 16px 0;padding:26px 22px}
+.cta h3{font-weight:800;letter-spacing:-1px}
+.btn{background:var(--gold);color:#1a1405;font-weight:800;border-radius:16px;padding:15px 28px;box-shadow:none;border:0}
+.btn.o{color:var(--tx)}
+.btn:active{opacity:.85}
+footer{color:rgba(235,235,245,.4)}
+
+/* НИЖНЯЯ НАВИГАЦИЯ: стеклянная капсула + объёмные цветные кабошоны */
+nav{position:fixed;left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,420px);z-index:40;border:0 !important;background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none;padding:0 !important;touch-action:manipulation}
+nav div{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px 6px;border-radius:34px;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 12px 38px rgba(0,0,0,.42)}
+nav a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:3px 0 4px;
+  font-size:10.5px;font-weight:700;letter-spacing:.1px;color:rgba(235,235,245,.62);text-decoration:none;-webkit-user-select:none;user-select:none;transition:color .18s}
+nav a span{line-height:1}
+/* кабошон: в покое чуть приглушён и меньше, активный выпуклый, цветной, с лёгким «дыханием» */
+nav a .gem{width:44px;height:44px;display:block;opacity:.72;transform:scale(.86) translateY(1px);
+  transition:transform .18s ease-out,opacity .18s;box-shadow:none}
+nav a .gem .glyph{transition:stroke-width .2s}
+nav a.on{color:#fff}
+nav a.on .gem{opacity:1;transform:scale(1.0) translateY(-4px)}
+nav a:active .gem{transform:scale(.8) translateY(2px)}
+/* цветная подсветка под активным кабошоном (мягкая, без прямоугольных краёв) */
+
+/* мигание цены: короткая подсветка роста/падения + плавная смена числа */
+.tu{animation:tu .9s ease-out}.td{animation:td .9s ease-out}.fu{animation:tu .9s ease-out}.fd{animation:td .9s ease-out}
+@keyframes tu{0%{color:var(--up)}100%{color:inherit}}
+@keyframes td{0%{color:var(--dn)}100%{color:inherit}}
+.rv{opacity:0;transition:opacity .4s ease}.rv.in{opacity:1}   /* только заголовки: не стекло */
+@media(prefers-reduced-motion:reduce){.bg i,.dot{animation:none}.rv{opacity:1;transform:none;transition:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.list,.box,.cta,.seg,.pill,.swap,.btn.o,.top .live,nav div,.hdr-btn{background:rgba(30,32,46,.92)}}
+.mf{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:-4px;margin-right:7px}.mf.big{width:22px;height:22px;vertical-align:-6px;margin-right:9px}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}
+.sheet[hidden]{display:none}
+.sheet-b{width:min(100%,520px);max-height:78vh;overflow:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;
+  background:rgba(24,26,40,.82);-webkit-backdrop-filter:var(--gl-bl);backdrop-filter:var(--gl-bl);border:var(--gl-bd);border-bottom:0;box-shadow:var(--gl-hi),var(--gl-sh);animation:up .4s var(--spring)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:20px}
+.sheet p{color:var(--mut);font-size:14px;line-height:1.5;margin:0 0 10px}
+.sheet .kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.sheet .kv:last-child{border:0}.sheet .kv span{color:var(--mut)}
+.ring i{display:block;position:relative}
+.cta *,.card *,.box *,.list *{text-shadow:none !important}
+.cta h3,.cta p{background:none !important}
+.cta,.box,.list,.card,.seg{transform:none !important;animation:none !important;filter:none !important}
+.cta,.box,.card{contain:none}
+/* ШАПКА: закреплена поверх страницы, уезжает вверх при прокрутке вниз и возвращается при прокрутке вверх */
+.top{position:fixed !important;top:0;left:0;right:0;z-index:50;display:flex !important;align-items:center;justify-content:space-between;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px !important;background:transparent !important;border:0 !important;
+  max-width:560px;margin:0 auto;pointer-events:none;
+  transform:translate3d(0,0,0);transition:transform .28s cubic-bezier(.3,.9,.4,1)}
+.top>*{pointer-events:auto}
+.top.hide{transform:translate3d(0,calc(-100% - 6px),0)}
+.top-gap{height:calc(58px + env(safe-area-inset-top))}
+nav a span{line-height:1}
+/* флаг страны: фон плитки, всегда на всю плитку (без <img>, inset и absolute — совместимо со старыми Android WebView) */
+/* шапка: Земля слева, справа info и индикатор рядом */
+.earth{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;flex:none;background:#05060b;border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hdr-r{display:flex;align-items:center;gap:10px}
+nav a svg.gem{stroke:none;fill:none;margin:0}
+/* плитка страны: флаг на весь квадрат, спокойный стиль Liquid Glass */
+.ring i.fb{position:relative;display:grid;place-items:center;overflow:hidden;background:#12162b}
+.ring i.fb .flag{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover}
+.ring i.fb .cc{position:absolute;z-index:0;font-size:15px;font-weight:800;color:rgba(255,255,255,.55);letter-spacing:.5px}
+/* резерв высоты под данные: загрузка не двигает вёрстку */
+#feed{min-height:560px;contain:layout}
+#src{min-height:20px}
+#clist{min-height:900px;contain:layout}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <div class="top" id="top">
+    <img class="earth" src="../assets/avatar-256.webp" width="40" height="40" alt="CIS Rates" decoding="async">
+    <div class="hdr-r">
+      <button class="hdr-btn" id="btnInfo" aria-label="Информация" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
+      <div class="live" id="live" role="status" aria-label="Состояние соединения"><div class="dot"></div><span id="upd" hidden></span></div>
+    </div>
+  </div>
+  <div class="top-gap" aria-hidden="true"></div>
+
+  <div class="stories" id="stories"></div>
+  <div class="seg" id="seg"></div>
+  <div class="geo" id="geo"></div>
+
+  <section id="home">
+    <div class="hero"><small id="hl">1 USD</small><h1 id="hv">—</h1><span class="pill" id="hc"></span></div>
+    <div class="feed" id="feed"></div>
+    <div class="src" id="src"></div>
+  <div class="cta"><h3>Курсы в Telegram</h3><p>Бот посчитает любую сумму, пришлёт картинку курсов и сигнал при скачке.</p>
+    <a class="btn" href="https://t.me/Well_Currency_bot" target="_blank" rel="noopener">Открыть бота</a><a class="btn o" href="https://t.me/gram_corporation" target="_blank" rel="noopener">Канал</a></div>
+  <footer>Данные: ЦБ Узбекистана, России, Казахстана, Украины, Беларуси, ExchangeRate-API, CoinGecko.<br>Гербы: Wikimedia Commons (общественное достояние; Дания и Великобритания: CC BY-SA). Для стран без открытого API курс рыночный. Не является финансовым советом.</footer>
+  </section>
+
+  <section id="crypto">
+    <h2>Криптовалюты</h2><div id="liveTag" class="lt">подключаем живые цены…</div>
+    <div class="list" id="clist"></div>
+  </section>
+
+  <section id="chartS">
+    <h2 id="ct">График</h2>
+    <div class="box"><div class="tabs" id="tabs"></div><canvas id="chart" height="190"></canvas></div>
+  </section>
+
+  <section id="conv">
+    <h2>Конвертер</h2>
+    <div class="box conv">
+      <label>Сумма</label><input id="amt" type="number" value="100" inputmode="decimal">
+      <label>Из</label><select id="from"></select>
+      <button class="swap" id="swap">⇅ Поменять</button>
+      <label>В</label><select id="to"></select>
+      <div class="res" id="res">—</div>
+    </div>
+  </section>
+</div>
+
+
+<div class="sheet" id="sheet" hidden><div class="sheet-b"><div class="sheet-h"><b id="shT"></b><button class="hdr-btn" id="shX" aria-label="Закрыть" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="shC"></div></div></div>
+<nav aria-label="Разделы"><div><a href="#home" class="on" data-s="home" role="tab" aria-label="Курсы"><svg class="gem" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="g0b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd976"/><stop offset="1" stop-color="#f08a1a"/></linearGradient>
+        <linearGradient id="g0h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="g0r" cx=".5" cy="1.05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g0b)"/>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g0r)"/>
+      <rect x="3.2" y="3.2" width="41.6" height="41.6" rx="12.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M5 17.5C5 9.5 10.5 5 18 5h12c7.5 0 13 4.5 13 12.5V19C35 22 13 22 5 19z" fill="url(#g0h)"/>
+      <g class="glyph" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 24.2 24 14.8l11 9.4"/><path d="M16 22.6V33a1.8 1.8 0 0 0 1.8 1.8h12.4A1.8 1.8 0 0 0 32 33V22.6"/><path d="M21.2 34.8v-6.4a1.2 1.2 0 0 1 1.2-1.2h3.2a1.2 1.2 0 0 1 1.2 1.2v6.4"/></g>
+    </svg><span>Курсы</span></a>
+  <a href="#crypto" data-s="crypto" role="tab" aria-label="Крипта"><svg class="gem" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb86b"/><stop offset="1" stop-color="#ec5a1f"/></linearGradient>
+        <linearGradient id="g1h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="g1r" cx=".5" cy="1.05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g1b)"/>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g1r)"/>
+      <rect x="3.2" y="3.2" width="41.6" height="41.6" rx="12.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M5 17.5C5 9.5 10.5 5 18 5h12c7.5 0 13 4.5 13 12.5V19C35 22 13 22 5 19z" fill="url(#g1h)"/>
+      <g class="glyph" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="11.2"/><path d="M21.2 18.6h4.4a2.6 2.6 0 0 1 0 5.2h-4.4m0 0h5a2.7 2.7 0 0 1 0 5.4h-5m0-10.6v10.6M23 16.8v1.8m3-1.8v1.8M23 29.2V31m3-1.8V31"/></g>
+    </svg><span>Крипта</span></a>
+  <a href="#chartS" data-s="chartS" role="tab" aria-label="График"><svg class="gem" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="g2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff0b4"/><stop offset="1" stop-color="#0f9d58"/></linearGradient>
+        <linearGradient id="g2h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="g2r" cx=".5" cy="1.05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g2b)"/>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g2r)"/>
+      <rect x="3.2" y="3.2" width="41.6" height="41.6" rx="12.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M5 17.5C5 9.5 10.5 5 18 5h12c7.5 0 13 4.5 13 12.5V19C35 22 13 22 5 19z" fill="url(#g2h)"/>
+      <g class="glyph" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 33.5V15"/><path d="M14.5 33.5H34"/><path d="m18.6 28 5-6 4.2 3.6 6.2-8.4"/><path d="M29.6 17.2H34v4.4"/></g>
+    </svg><span>График</span></a>
+  <a href="#conv" data-s="conv" role="tab" aria-label="Конвертер"><svg class="gem" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="g3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc2ff"/><stop offset="1" stop-color="#2b64e0"/></linearGradient>
+        <linearGradient id="g3h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".78"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="g3r" cx=".5" cy="1.05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g3b)"/>
+      <rect x="2.5" y="2.5" width="43" height="43" rx="13.5" fill="url(#g3r)"/>
+      <rect x="3.2" y="3.2" width="41.6" height="41.6" rx="12.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M5 17.5C5 9.5 10.5 5 18 5h12c7.5 0 13 4.5 13 12.5V19C35 22 13 22 5 19z" fill="url(#g3h)"/>
+      <g class="glyph" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 19.4h19l-4.6-4.6"/><path d="M33.5 28.6h-19l4.6 4.6"/></g>
+    </svg><span>Конвертер</span></a>
+</div></nav>
+
+<script>
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.getAttribute('data-rm'))t.remove()},true);
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\/[\w.\-/%?=&:+@~#,]+$/.test(String(u||''))?u:'';
+const fmt=(n,d)=>{if(n==null||!isFinite(n))return'—';d=d??(Math.abs(n)>=1000?0:Math.abs(n)>=1?2:4);return Number(n).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d})};
+const FL={PLN:'🇵🇱',CHF:'🇨🇭',USD:'🇺🇸',EUR:'🇪🇺',RUB:'🇷🇺',CNY:'🇨🇳',TRY:'🇹🇷',KZT:'🇰🇿',UAH:'🇺🇦',GBP:'🇬🇧',AED:'🇦🇪',BYN:'🇧🇾'};
+
+// флаги: картинка вместо эмодзи (на части устройств эмодзи-флаги не отображаются)
+const CUR2CC={USD:'us',EUR:'eu',RUB:'ru',CNY:'cn',TRY:'tr',GBP:'gb',CHF:'ch',PLN:'pl',AED:'ae',KZT:'kz',UAH:'ua',BYN:'by',UZS:'uz',AMD:'am',AZN:'az',GEL:'ge',KGS:'kg',TJS:'tj',MDL:'md',TMT:'tm',CZK:'cz',HUF:'hu',RON:'ro',BGN:'bg',SEK:'se',NOK:'no',DKK:'dk',RSD:'rs',JPY:'jp',KRW:'kr'};
+const flagImg=(code,txt)=>CUR2CC[code]?`<img class="mf" src="https://flagcdn.com/w40/${CUR2CC[code]}.png" alt="" loading="lazy" data-rm="1">`:'';
+const ORDER=['EUR','RUB','CNY','TRY','GBP','CHF','PLN','AED','KZT','UAH'];
+let R,H=[],SR={crypto:{},fx:{}},cc=localStorage.cc||'UZ',reg=localStorage.reg||'cis',metric=null,chart;
+const cur=c=>R.countries[c].cur;
+// Единое правило, как в боте: «цена доллара» берётся из ЦБ страны, если он есть, иначе рыночная
+function perUsd(c,code){
+  if(code==='USD')return 1;
+  const off=R.official[c]?.rates;
+  if(off&&code===cur(c)&&off.USD)return off.USD.rate;
+  if(off&&off[code]&&off.USD)return off.USD.rate/off[code].rate;
+  return R.world[code]??null}
+function convert(a,f,t){
+  const loc=cur(cc),off=R.official[cc]?.rates;
+  if(off){if(t===loc&&f!==loc&&off[f])return a*off[f].rate;if(f===loc&&t!==loc&&off[t])return a/off[t].rate}
+  const usd=code=>{const p=perUsd(cc,code);if(p)return a/p;const k=R.crypto.find(x=>x.sym===code);return k?a*k.usd:null};
+  const from=(code,u)=>{const p=perUsd(cc,code);if(p)return u*p;const k=R.crypto.find(x=>x.sym===code);return k?u/k.usd:null};
+  const u=f==='USD'?a:usd(f);return u==null?null:(t==='USD'?u:from(t,u))}
+function rateOf(code){const c=cur(cc);if(code===c)return null;const o=R.official[cc]?.rates?.[code];
+  if(o)return{r:o.rate,d:o.diff};const v=convert(1,code,c);return v?{r:v,d:0}:null}
+const chgHTML=d=>d?`<span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${fmt(Math.abs(d),2)}</span>`:'<span style="color:var(--mut)">рыночный</span>';
+
+
+// ── Автоопределение страны: часовой пояс (мгновенно) -> IP через бесплатное API (точно). Ручной выбор имеет приоритет.
+const EURO=['DE','FR','IT','ES','NL','BE','AT','PT','IE','FI','GR','SK','SI','LT','LV','EE','LU','MT','CY','HR'];
+const TZ={'Asia/Tashkent':'UZ','Asia/Samarkand':'UZ','Europe/Moscow':'RU','Europe/Kaliningrad':'RU','Europe/Samara':'RU','Asia/Yekaterinburg':'RU','Asia/Omsk':'RU','Asia/Novosibirsk':'RU','Asia/Krasnoyarsk':'RU','Asia/Irkutsk':'RU','Asia/Yakutsk':'RU','Asia/Vladivostok':'RU','Asia/Magadan':'RU','Asia/Kamchatka':'RU',
+ 'Asia/Almaty':'KZ','Asia/Qyzylorda':'KZ','Asia/Aqtau':'KZ','Asia/Aqtobe':'KZ','Asia/Oral':'KZ','Europe/Kiev':'UA','Europe/Kyiv':'UA','Europe/Minsk':'BY','Asia/Yerevan':'AM','Asia/Baku':'AZ','Asia/Tbilisi':'GE','Asia/Bishkek':'KG','Asia/Dushanbe':'TJ','Europe/Chisinau':'MD','Asia/Ashgabat':'TM',
+ 'Europe/Warsaw':'PL','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Bucharest':'RO','Europe/Sofia':'BG','Europe/Zurich':'CH','Europe/London':'GB','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Belgrade':'RS'};
+const LANG={uz:'UZ',kk:'KZ',be:'BY',hy:'AM',az:'AZ',ka:'GE',ky:'KG',tg:'TJ',ro:'MD',tk:'TM',uk:'UA',pl:'PL',cs:'CZ',hu:'HU',bg:'BG'};
+function mapCountry(code,known){code=(code||'').toUpperCase();if(EURO.includes(code))code='EU';return known[code]?code:null}
+function guessLocal(known){
+  try{const t=mapCountry(TZ[Intl.DateTimeFormat().resolvedOptions().timeZone],known);if(t)return t}catch(e){}
+  for(const l of (navigator.languages||[navigator.language||''])){const r=(l.split('-')[1]||'').toUpperCase(),p=l.split('-')[0].toLowerCase();
+    const c=mapCountry(r,known)||mapCountry(LANG[p],known);if(c)return c}
+  return null}
+async function geoByIP(known){
+  const tryUrl=async(u,pick)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),3500);
+    try{const j=await fetch(u,{signal:c.signal}).then(r=>r.json());const raw=pick(j);return raw?{ok:true,code:mapCountry(raw,known)}:null}catch(e){return null}finally{clearTimeout(t)}};
+  return await tryUrl('https://api.country.is/',j=>j.country)||await tryUrl('https://get.geojs.io/v1/ip/country.json',j=>j.country)||{ok:false}}
+function guessLocalStrong(known){try{return mapCountry(TZ[Intl.DateTimeFormat().resolvedOptions().timeZone],known)}catch(e){return null}}
+async function autoGeo(){
+  if(localStorage.manual)return;                       // пользователь выбрал страну сам: не трогаем
+  const known=R.countries;
+  const apply=c=>{if(!c||c===cc)return;cc=c;reg=known[c].region;localStorage.cc=cc;localStorage.reg=reg;localStorage.geo=c;metric=null;render()};
+  if(!localStorage.geo){apply(guessLocal(known))}       // мгновенно, без запроса
+  const r=await geoByIP(known);                         // точнее: по IP
+  if(r.ok){ if(r.code){ if(r.code!==localStorage.geo)apply(r.code);else localStorage.geo=r.code }
+            else if(localStorage.geo&&!guessLocal(known)){}   // IP из страны вне списка: оставляем то, что есть
+            else if(!localStorage.geo&&cc!=='UZ'&&!guessLocalStrong(known))apply('UZ') }
+}
+
+let loading=false,lastOk=0;
+/* load() заменена на NET.pullServer() ниже */
+function tick(){NET.paint()}
+
+// мини-график 7 дней (SVG). up=true: зелёный; invert для валют: рост курса USD = местная слабее = красный
+function spark(vals,color,w=88,h=30){
+  if(!vals||vals.length<3)return '';
+  let lo=Math.min(...vals),hi=Math.max(...vals);const mid=(lo+hi)/2,span=Math.abs(mid)*0.012||1e-9;
+  if(hi-lo<span){lo=mid-span/2;hi=mid+span/2}
+  const pts=vals.map((v,i)=>[(i*(w-6)/(vals.length-1)+3).toFixed(1),(h-4-(v-lo)/(hi-lo)*(h-8)).toFixed(1)]);
+  const line=pts.map(p=>p.join(',')).join(' '),last=pts[pts.length-1];
+  const area=`${pts[0][0]},${h} ${line} ${last[0]},${h}`;
+  return `<svg class="sp" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polygon points="${area}" fill="${color}" opacity=".16"/><polyline points="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${color}"/></svg>`}
+const GRN='#2ee08a',RED='#ff5b6b';
+const trendColor=v=>v&&v.length>1&&v[v.length-1]>=v[0]?GRN:RED;
+
+/* живые цены теперь в NET.crypto (WebSocket) */
+const LIVE={px:{},t:0,src:''};
+function liveBadge(){const e=document.getElementById('liveTag');if(!e)return;const on=NET.cryptoLive();e.textContent=on?'⚡ цены крипты в реальном времени · '+NET.cryptoSrc:'цены крипты: обновление каждые 4 секунды';e.className='lt '+(on?'on':'')}
+
+function render(){
+  tick();                                   // единственное место, где решается «устарело/свежо»
+  if(!R.countries[cc]||R.countries[cc].region!==reg)reg=R.countries[cc]?R.countries[cc].region:'cis';
+  if(!R.countries[cc])cc='UZ';
+  const c=R.countries[cc];
+  // страны-«истории» выбранного региона
+  $('stories').innerHTML=Object.entries(R.countries).filter(([,x])=>x.region===reg).map(([k,x])=>`<button class="st ${k===cc?'on':''}" data-k="${esc(k)}"><div class="ring"><i class="fb" role="img" aria-label="${esc(x.name)}"><img class="flag" src="../flags/${k.toLowerCase()}.png" width="66" height="66" alt="" decoding="async" data-rm="1"><b class="cc">${esc(k)}</b></i></div><span>${esc(x.name)}</span></button>`).join('');
+  $('stories').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cc=b.dataset.k;localStorage.cc=cc;localStorage.manual=1;metric=null;render()}};
+  $('seg').innerHTML=[['cis','СНГ'],['eu','Европа']].map(([k,n])=>`<button class="${k===reg?'on':''}" data-r="${k}">${n}</button>`).join('');
+  $('seg').onclick=e=>{const r=e.target.dataset.r;if(r){reg=r;localStorage.reg=r;cc=Object.keys(R.countries).find(k=>R.countries[k].region===r);localStorage.cc=cc;localStorage.manual=1;metric=null;render()}};
+  $('geo').innerHTML=localStorage.manual?`Страна выбрана вручную · <button id="autoBtn">определить автоматически</button>`:(localStorage.geo?`📍 Определили автоматически: ${esc(c.flag)} ${esc(c.name)}`:'');
+  const ab=$('autoBtn');if(ab)ab.onclick=()=>{delete localStorage.manual;delete localStorage.geo;window.__geo=0;location.reload()};
+  // главный курс: 1 USD
+  const usd=rateOf('USD');
+  if(c.cur==='USD'){$('hl').textContent=c.name;$('hv').innerHTML='1 USD<em>= 1 USD</em>';$('hc').textContent=''}
+  else{$('hl').innerHTML=`<img class="mf big" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="" data-rm="1">${esc(c.name)} · 1 USD`;$('hv').innerHTML=`${fmt(usd.r)}<em>${esc(c.sym)}</em>`;$('hc').innerHTML=chgHTML(usd.d)+' '+(SR.fx[c.cur]?`<span class="hsp">${spark(SR.fx[c.cur].slice(0,-1).concat([usd.r]),SR.fx[c.cur][SR.fx[c.cur].length-1]>=SR.fx[c.cur][0]?RED:GRN,120,34)}<small>7 дней</small></span>`:'')}
+  $('feed').innerHTML=ORDER.map(k=>[k,rateOf(k)]).filter(([k,v])=>v&&k!==c.cur).map(([k,v])=>`<div class="card"><div class="l"><span>${flagImg(k)}${k}</span><span>${esc(c.cur)}</span></div><div class="v">${fmt(v.r)}</div><div class="c">${chgHTML(v.d)}</div></div>`).join('');
+  $('src').textContent='Источник: '+(R.official[cc]?.src||'рыночный курс (ExchangeRate-API), официального API у ЦБ нет')+' · цены в '+c.sym;
+  // крипта
+  $('clist').innerHTML=R.crypto.map(x=>{const v=x.ch24h;return `<div class="row ${metric===x.sym?'on':''}" data-m="${esc(x.sym)}"><img src="${safeUrl(x.img)}" loading="lazy" alt=""><div class="n"><b>${esc(x.sym)}</b><small>${esc(x.name)}</small></div>${spark(((SR.crypto[x.sym]||[]).slice(0,-1)).concat([x.usd]),trendColor(SR.crypto[x.sym]))||'<span></span>'}<div class="p"><b>$${fmt(x.usd)}</b><small class="${v>=0?'up':'dn'}">${v>=0?'+':''}${v}%</small></div></div>`}).join('');
+  $('clist').onclick=e=>{const r=e.target.closest('[data-m]');if(r){metric=r.dataset.m;render();$('chartS').scrollIntoView({behavior:'smooth'})}};
+  // конвертер
+  if(!$('from').dataset.init){
+    const list=['USD','EUR',...Object.values(R.countries).map(x=>x.cur),'CNY','TRY','AED','GBP',...R.crypto.map(x=>x.sym)].filter((v,i,a)=>a.indexOf(v)===i);
+    $('from').innerHTML=list.map(k=>`<option>${k}</option>`).join('');$('to').innerHTML=$('from').innerHTML;
+    $('from').dataset.init=1;['amt','from','to'].forEach(i=>$(i).addEventListener('input',conv));
+    $('swap').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;conv()};
+  }
+  if(!$('to').dataset.set||$('to').dataset.set!==cc){$('to').value=c.cur;$('from').value=c.cur==='USD'?'EUR':'USD';$('to').dataset.set=cc}
+  conv();
+  // график
+  const has=k=>(SR.crypto&&SR.crypto[k]&&SR.crypto[k].length>=3)||(SR.fx&&SR.fx[k]&&SR.fx[k].length>=3)||H.some(p=>p[k]);
+  const keys=[c.cur,'BTC','ETH','TON','SOL','BNB','XRP'].filter((k,i,a)=>has(k)&&a.indexOf(k)===i);
+  if(!metric||!keys.includes(metric)){const mv=k=>{const v=H.filter(p=>p[k]).map(p=>p[k]);return v.length>2&&Math.max(...v)!==Math.min(...v)};metric=keys.find(mv)||keys[0]}
+  $('tabs').innerHTML=keys.map(k=>`<button class="tab ${k===metric?'on':''}" data-k="${esc(k)}">${k===c.cur?'USD → '+k:k+' $'}</button>`).join('');
+  $('tabs').onclick=e=>{if(e.target.dataset.k){metric=e.target.dataset.k;render()}};
+  $('ct').textContent=(metric===c.cur?'USD → '+c.cur:metric+' в долларах')+' · 7 дней';
+  draw();
+}
+function conv(){const a=parseFloat($('amt').value)||0,f=$('from').value,t=$('to').value,r=convert(a,f,t);$('res').textContent=r==null?'—':fmt(r)+' '+t}
+function draw(){
+  if(!window.Chart)return;
+  // 7 дней: крипта (CoinGecko, 48 точек), валюты (дневные курсы), запасной вариант: накопленная история
+  let vals=(SR.crypto&&SR.crypto[metric])||(SR.fx&&SR.fx[metric])||[];
+  let labels;
+  if(vals.length>=3){
+    const n=vals.length,end=Date.now(),step=7*864e5/(n-1);
+    vals=vals.slice();                                   // последняя точка = текущая цена, как на карточке
+    const cr=R.crypto.find(x=>x.sym===metric);if(cr)vals[n-1]=LIVE&&LIVE.px[metric]||cr.usd;
+    labels=vals.map((_,i)=>new Date(end-(n-1-i)*step).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+  }else{
+    const pts=H.filter(p=>p[metric]).slice(-150);if(!pts.length)return;
+    vals=pts.map(p=>p[metric]);labels=pts.map(p=>new Date(p.t*1000).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+  }
+  const isFx=metric===cur(cc)||(SR.fx&&SR.fx[metric]&&!(SR.crypto&&SR.crypto[metric]));
+  // для валют рост курса доллара = местная валюта слабеет: красный; для крипты рост = зелёный
+  const rising=vals[vals.length-1]>=vals[0],good=isFx?!rising:rising;
+  const col=good?'#34e89e':'#ff6b7d',rgb=good?'52,232,158':'255,107,125',ctx=$('chart').getContext('2d');
+  const g=ctx.createLinearGradient(0,0,0,260);g.addColorStop(0,`rgba(${rgb},.38)`);g.addColorStop(.6,`rgba(${rgb},.08)`);g.addColorStop(1,`rgba(${rgb},0)`);
+  const lo=Math.min(...vals),hi=Math.max(...vals),mid=(lo+hi)/2,span=Math.max(hi-lo,mid*.012),pad=span*.18;
+  if(chart)chart.destroy();
+  // свечение линии (рисуется под самой линией)
+  const glow={id:'glow',beforeDatasetsDraw(c){const x=c.ctx;x.save();x.shadowColor=col;x.shadowBlur=18;x.shadowOffsetY=4},afterDatasetsDraw(c){c.ctx.restore()}};
+  // вертикальная «нить» и точка под пальцем
+  const cross={id:'cross',afterDatasetsDraw(c){const t=c.tooltip;if(!t||!t.getActiveElements().length)return;const e=t.getActiveElements()[0].element,x=c.ctx;
+    x.save();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=1;x.setLineDash([3,4]);x.beginPath();x.moveTo(e.x,c.chartArea.top);x.lineTo(e.x,c.chartArea.bottom);x.stroke();
+    x.setLineDash([]);x.fillStyle='#fff';x.shadowColor=col;x.shadowBlur=14;x.beginPath();x.arc(e.x,e.y,5.5,0,7);x.fill();x.restore()}};
+  chart=new Chart(ctx,{type:'line',plugins:[glow,cross],
+    data:{labels,datasets:[{data:vals,borderColor:col,backgroundColor:g,fill:true,tension:.38,pointRadius:0,pointHoverRadius:0,borderWidth:3,borderCapStyle:'round',borderJoinStyle:'round'}]},
+    options:{responsive:true,animation:{duration:900,easing:'easeOutQuart'},interaction:{mode:'index',intersect:false},layout:{padding:{top:8,right:2}},
+      plugins:{legend:{display:false},tooltip:{enabled:true,displayColors:false,backgroundColor:'rgba(18,20,34,.82)',borderColor:'rgba(255,255,255,.22)',borderWidth:1,cornerRadius:14,padding:{x:14,y:10},
+        titleColor:'rgba(235,235,245,.65)',titleFont:{size:11,weight:'600'},bodyColor:'#fff',bodyFont:{size:16,weight:'800'},caretSize:0,
+        callbacks:{label:i=>fmt(i.parsed.y,Math.abs(i.parsed.y)>=1000?0:Math.abs(i.parsed.y)>=1?2:4)+(isFx?' '+metric:' $')}}},
+      scales:{x:{display:false},y:{position:'right',min:mid-span/2-pad,max:mid+span/2+pad,ticks:{color:'rgba(235,235,245,.5)',font:{size:11,weight:'600'},maxTicksLimit:5,padding:6,
+        callback:v=>fmt(v,Math.abs(v)>=1000?0:Math.abs(v)>=1?2:4)},grid:{color:'rgba(255,255,255,.06)',drawTicks:false},border:{display:false}}}}});
+}
+// подсветка вкладки при прокрутке
+const secs=['home','crypto','chartS','conv'].map($);
+/* подсветка вкладки: см. NAVFX ниже */
+
+/* =====================================================================
+   NET: единый менеджер данных
+   - крипта: WebSocket (Binance Vision -> Gate.io), запасной опрос REST каждые 4 с
+   - фиат: опрос рыночного источника каждые 30 с + файл сервера; ЦБ только справочно
+   - все запросы: cache no-store, таймаут 5 с, AbortController, один быстрый повтор
+   - индикатор: ok (зелёный) / wait (жёлтый, первый запуск) / bad (красный: нет связи)
+   ===================================================================== */
+const NET=(()=>{
+  const T=5000, st={state:'wait',srvOk:0,fxOk:0,cryptoOk:0,fail:0};
+  let ws=null,wsKind='',wsTimer=0,restTimer=0,backoff=1000,lastMsg=0,dirty=new Set(),raf=0,lastRender=0,gen=0;
+  const out={cryptoSrc:'',lastGood:0};
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+  // ---- запрос: no-store, таймаут 5 с, AbortController, 1 быстрый повтор ----
+  async function req(url,opt){
+    for(let k=0;k<2;k++){
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),T);
+      try{
+        const r=await fetch(url+(url.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store',signal:c.signal,...opt});
+        if(!r.ok)throw new Error(r.status);
+        return await r.json();
+      }catch(e){ if(k===0)await sleep(350) }   // быстрый повтор
+      finally{clearTimeout(t)}
+    }
+    return null;
+  }
+
+  // ---- индикатор ----
+  // зелёный: последний запрос удался (или идут живые цены); красный: запрос не удался даже после быстрого повтора / нет сети
+  const last={srv:null,fx:null,rest:null};          // true/false — исход последней попытки
+  function mark(k,ok){last[k]=ok;paint()}
+  function paint(){
+    const l=$('live');if(!l)return;
+    const now=Date.now(),wsLive=now-lastMsg<10000;
+    const anyOk=wsLive||last.srv===true||last.fx===true||last.rest===true;
+    const known=wsLive||last.srv!==null||last.fx!==null||last.rest!==null;
+    const s=navigator.onLine===false?'bad':(!known?'wait':(anyOk?'ok':'bad'));
+    st.state=s;
+    l.classList.toggle('bad',s==='bad');l.classList.toggle('wait',s==='wait');
+    l.setAttribute('aria-label',s==='ok'?'Данные свежие':s==='bad'?'Нет соединения':'Загрузка');
+    liveBadge();
+  }
+
+  // ---- плавная смена числа + подсветка ----
+  const shown=new Map();   // sym -> {v, el, raf}
+  function animateNum(el,from,to,fmtFn,ms=450){
+    const t0=performance.now();cancelAnimationFrame(el._a);
+    const step=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=fmtFn(from+(to-from)*e);if(k<1)el._a=requestAnimationFrame(step)};
+    el._a=requestAnimationFrame(step);
+  }
+  function flash(el,up){el.classList.remove('tu','td');void el.offsetWidth;el.classList.add(up?'tu':'td')}
+
+  // ---- применение цены крипты: данные + строка списка ----
+  const ANOM={};
+  function applyCrypto(sym,price,change){
+    if(!(price>0)||!isFinite(price))return;
+    const c=R&&R.crypto.find(x=>x.sym===sym);if(!c)return;
+    const old=c.usd;
+    // защита от ошибочных тиков и застывших котировок: стейблкоин — не дальше 3% от 1$, остальные — не дальше 12% от последней известной цены
+    if(old>0){const dev=Math.abs(price/old-1);const stable=(sym==='USDT'||sym==='DAI'||sym==='USD1');
+      if(stable?Math.abs(price-1)>0.03:dev>0.12){ANOM[sym]=(ANOM[sym]||0)+1;if(ANOM[sym]<4)return;}   // 3 подряд одинаково «странных» тика = рынок и правда сдвинулся, принимаем
+      else ANOM[sym]=0}
+    if(change!==null&&change!==undefined&&!isNaN(change))c.ch24h=Math.round(change*100)/100;
+    c.usd=price;LIVE.px[sym]=price;LIVE.t=Date.now();st.cryptoOk=Date.now();dirty.add(sym);
+    if(old!==price){
+      const row=document.querySelector(`#clist [data-m="${sym}"]`);
+      if(row){const b=row.querySelector('.p b');
+        animateNum(b,old,price,v=>'$'+fmt(v));flash(b,price>old);
+        const v=c.ch24h;if(v!==undefined&&v!==null){const sm=row.querySelector('.p small');sm.textContent=(v>=0?'+':'')+v+'%';sm.className=v>=0?'up':'dn'}}
+    }
+    if(!raf)raf=setTimeout(()=>{raf=0;afterPrices()},700);   // конвертер и график — те же свежие данные, не чаще раза в 0,7 с
+  }
+  function afterPrices(){
+    if(!R)return;
+    try{conv()}catch(e){}
+    // график: подтягиваем последнюю точку к живой цене
+    if(chart&&metric&&LIVE.px[metric]){const ds=chart.data.datasets[0].data;if(ds.length){ds[ds.length-1]=LIVE.px[metric];chart.update('none')}}
+    paint();
+  }
+
+  // ---- WebSocket ----
+  const SYMS=()=>R?R.crypto.map(c=>c.sym).filter(s=>s!=='USDT'&&s!=='DAI'||true):[];
+  const BIN_SKIP=new Set(['USDT','TON','XMR','LEO','RAIN','DAI','CC','USD1']);   // пар к USDT на Binance нет (проверено по exchangeInfo); их цены даёт Gate.io / сервер
+  function closeWs(){gen++;const a=ws,b=ws2;ws=null;ws2=null;clearTimeout(wsTimer);[a,b].forEach(x=>{if(x){x.onclose=x.onerror=x.onmessage=x.onopen=null;try{x.close()}catch(e){}}})}
+  function openBinance(){
+    closeWs();wsKind='binance';const my=gen;
+    const list=SYMS().filter(s=>!BIN_SKIP.has(s)).map(s=>s.toLowerCase()+'usdt@miniTicker');
+    if(!list.length)return openGate();
+    let got=0,sock;
+    try{sock=new WebSocket('wss://data-stream.binance.vision/stream?streams='+list.join('/'))}catch(e){return openGate()}
+    ws=sock;
+    const guard=setTimeout(()=>{if(my===gen&&!got){closeWs();openGate()}},6000);   // нет данных за 6 с -> запасной источник
+    sock.onopen=()=>{if(my===gen)openGateExtra(my)};
+    sock.onmessage=ev=>{if(my!==gen)return;try{const d=JSON.parse(ev.data).data;if(!d||!d.s)return;got++;lastMsg=Date.now();out.cryptoSrc='Binance';backoff=1000;
+      const p=+d.c,o=+d.o;applyCrypto(d.s.replace(/USDT$/,''),p,o>0?(p/o-1)*100:null)}catch(e){}};
+    sock.onclose=()=>{clearTimeout(guard);if(my===gen)reconnect()};
+    sock.onerror=()=>{try{sock.close()}catch(e){}};
+  }
+  // монеты, которых нет на Binance (TON, LEO, RAIN, DAI...), идут отдельным сокетом Gate.io
+  let ws2=null;
+  const GATE_OK=new Set(['LEO','RAIN','BTC','ETH','SOL','BNB','XRP','DOGE','ADA','TRX','LINK','BCH','XLM','NEAR','ZEC','HYPE']);   // пары, реально торгуемые на Gate (TON, XMR, DAI там сняты)
+  function openGateExtra(my){
+    const pairs=SYMS().filter(x=>BIN_SKIP.has(x)&&GATE_OK.has(x)).map(x=>x+'_USDT');
+    if(!pairs.length)return;
+    let sock;try{sock=new WebSocket('wss://api.gateio.ws/ws/v4/')}catch(e){return}
+    ws2=sock;
+    sock.onopen=()=>{if(my===gen)sock.send(JSON.stringify({time:Math.floor(Date.now()/1000),channel:'spot.tickers',event:'subscribe',payload:pairs}))};
+    sock.onmessage=ev=>{if(my!==gen)return;try{const m=JSON.parse(ev.data);if(m.channel!=='spot.tickers'||m.event!=='update'||!m.result)return;const r=m.result;
+      applyCrypto(r.currency_pair.replace('_USDT',''),+r.last,+r.change_percentage)}catch(e){}};
+    sock.onerror=()=>{try{sock.close()}catch(e){}};
+  }
+  function openGate(){
+    closeWs();wsKind='gate';const my=gen;
+    const pairs=SYMS().filter(x=>GATE_OK.has(x)).map(x=>x+'_USDT');
+    let got=0,sock;
+    try{sock=new WebSocket('wss://api.gateio.ws/ws/v4/')}catch(e){return startRest()}
+    ws=sock;
+    const guard=setTimeout(()=>{if(my===gen&&!got){closeWs();startRest()}},6000);
+    sock.onopen=()=>{if(my===gen)sock.send(JSON.stringify({time:Math.floor(Date.now()/1000),channel:'spot.tickers',event:'subscribe',payload:pairs}))};
+    sock.onmessage=ev=>{if(my!==gen)return;try{const m=JSON.parse(ev.data);if(m.channel!=='spot.tickers'||m.event!=='update'||!m.result)return;const r=m.result;
+      got++;lastMsg=Date.now();out.cryptoSrc='Gate.io';backoff=1000;
+      applyCrypto(r.currency_pair.replace('_USDT',''),+r.last,+r.change_percentage)}catch(e){}};
+    sock.onclose=()=>{clearTimeout(guard);if(my===gen)reconnect()};
+    sock.onerror=()=>{try{sock.close()}catch(e){}};
+  }
+  function reconnect(){
+    // обрыв: пока переподключаемся, работает опрос REST каждые 4 с
+    startRest();
+    clearTimeout(wsTimer);wsTimer=setTimeout(()=>{if(!document.hidden)openBinance()},Math.min(backoff,30000));backoff*=2;
+  }
+
+  // ---- запасной опрос крипты: пакетом, каждые 4 с (если WebSocket молчит) ----
+  async function restOnce(){
+    if(!R||document.hidden)return;
+    if(Date.now()-lastMsg<8000)return;                       // WebSocket жив — опрос не нужен
+    // 1) Binance: только нужные монеты, ~4 КБ вместо 112 КБ у «всех пар»
+    const bs=R.crypto.map(c=>c.sym).filter(x=>!BIN_SKIP.has(x)&&x!=='USDT');
+    if(bs.length){
+      const q=encodeURIComponent(JSON.stringify(bs.map(x=>x+'USDT')));
+      const b=await req('https://data-api.binance.vision/api/v3/ticker/24hr?type=MINI&symbols='+q);
+      if(Array.isArray(b)&&b.length){
+        b.forEach(x=>{const p=+x.lastPrice,o=+x.openPrice;applyCrypto(x.symbol.replace(/USDT$/,''),p,o>0?(p/o-1)*100:null)});
+        out.cryptoSrc='Binance';mark('rest',true);return}
+    }
+    // 2) резерв: Gate.io, по одной паре самой важной монеты не годится — берём пакет, но только если Binance недоступен
+    const j=await req('https://api.gateio.ws/api/v4/spot/tickers');
+    if(Array.isArray(j)){
+      const by=new Map(j.map(x=>[x.currency_pair,x]));
+      R.crypto.forEach(c=>{const x=by.get(c.sym+'_USDT');if(x)applyCrypto(c.sym,+x.last,+x.change_percentage)});
+      out.cryptoSrc='Gate.io';mark('rest',true);return;
+    }
+    st.fail++;mark('rest',false);
+  }
+  function startRest(){clearInterval(restTimer);restTimer=setInterval(restOnce,4000)}
+
+  // ---- фиат: рыночный источник каждые 30 с ----
+  async function pullFx(){
+    if(!R||document.hidden)return;
+    const j=await req('https://open.er-api.com/v6/latest/USD');
+    if(j&&j.rates){
+      st.fxOk=Date.now();mark('fx',true);
+      const keep=new Set(Object.keys(R.world));let changed=false;
+      for(const k of keep){const v=j.rates[k];if(v>0&&Math.abs(v/R.world[k]-1)<0.4&&v!==R.world[k]){R.world[k]=v;changed=true}}
+      if(changed)softRender();
+    }else{st.fail++;mark('fx',false)}
+  }
+
+  // ---- файл сервера (ЦБ, ряды, история): каждые 30 с ----
+  async function pullServer(first){
+    const r=await req('../data/rates.json');
+    if(!r||!r.crypto){mark('srv',false);return false }
+    st.srvOk=Date.now();mark('srv',true);
+    const [h,sr]=await Promise.all([req('../data/history.json'),req('../data/series.json')]);
+    if(Array.isArray(h))H=h;if(sr&&sr.crypto)SR=sr;
+    const fresh=!R||r.updated!==R.updated;
+    if(!R){R=r}else if(fresh){
+      // новые ЦБ-курсы и ряды берём с сервера; живые цены крипты и свежий фиат не затираем
+      const px={},ch={};R.crypto.forEach(c=>{px[c.sym]=c.usd;ch[c.sym]=c.ch24h});
+      const w=R.world;R=r;
+      R.crypto.forEach(c=>{if(LIVE.px[c.sym]){c.usd=LIVE.px[c.sym];if(ch[c.sym]!=null)c.ch24h=ch[c.sym]}});
+      if(st.fxOk&&Date.now()-st.fxOk<120000)Object.keys(w).forEach(k=>{if(R.world[k]!=null&&Math.abs(w[k]/R.world[k]-1)<0.4)R.world[k]=w[k]});
+    }
+    if(!window.__rendered){try{render()}catch(e){console.error('render',e)}window.__rendered=1;if(!window.__geo){window.__geo=1;autoGeo()}startCrypto()}
+    else if(fresh)softRender();
+    paint();return true;
+  }
+  function softRender(){ if(R&&window.__rendered){try{render()}catch(e){console.error('render',e)}} }
+
+  function startCrypto(){ if(!ws||ws.readyState>1)openBinance(); startRest() }
+
+  // ---- обновление сразу при возврате в приложение и смене вкладки ----
+  function wake(){
+    if(document.hidden)return;
+    pullServer();pullFx();
+    if(!ws||ws.readyState>1){backoff=1000;openBinance()}   // живой сокет не трогаем
+    restOnce();
+  }
+  function start(){
+    pullServer(true).then(()=>{pullFx()});
+    setInterval(()=>pullServer(),30000);
+    setInterval(pullFx,30000);
+    setInterval(paint,2000);
+    document.addEventListener('visibilitychange',wake);
+    window.addEventListener('focus',wake);
+    window.addEventListener('pageshow',wake);
+    window.addEventListener('online',()=>{backoff=1000;wake()});
+    window.addEventListener('offline',paint);
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden){closeWs();clearInterval(restTimer)} });   // в фоне соединения не держим
+    window.addEventListener('hashchange',wake);
+  }
+  return{start,paint,wake,pullServer,cryptoLive:()=>Date.now()-lastMsg<10000,get cryptoSrc(){return out.cryptoSrc||'—'},state:()=>st.state};
+})();
+
+// ---- шапка: Информация ----
+(function(){
+  const sh=$('sheet'),T=$('shT'),C=$('shC');
+  const open=(t,h)=>{T.textContent=t;C.innerHTML=h;sh.hidden=false;document.body.style.overflow='hidden'};
+  const close=()=>{sh.hidden=true;document.body.style.overflow=''};
+  $('shX').onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  const ago=()=>{if(!R)return '—';const m=Math.max(0,Math.round((Date.now()-new Date(R.updated))/60000));return m<1?'только что':m+' мин назад'};
+  $('btnInfo').onclick=()=>open('Информация',`
+    <p>Курсы валют СНГ и Европы и топ-20 криптовалют. Курсы центральных банков публикуются раз в сутки, поэтому они справочные. Рыночные курсы и крипта обновляются чаще.</p>
+    <div class="kv"><span>Состояние</span><b>${NET.state()==='ok'?'Данные свежие':NET.state()==='bad'?'Нет соединения':'Загрузка'}</b></div>
+    <div class="kv"><span>Крипта</span><b>${NET.cryptoLive()?'в реальном времени · '+NET.cryptoSrc:'опрос каждые 4 с'}</b></div>
+    <div class="kv"><span>Фиат</span><b>рыночный курс, каждые 30 с</b></div>
+    <div class="kv"><span>Файл сервера</span><b>${ago()}</b></div>
+    <p style="margin-top:12px">Не является финансовым советом.</p>`);
+})();
+
+
+// ===== шапка: прячется при прокрутке вниз, возвращается при прокрутке вверх =====
+(function(){
+  const top=document.getElementById('top');if(!top)return;
+  let last=scrollY,ticking=0,acc=0;
+  function upd(){
+    ticking=0;const y=Math.max(0,scrollY),d=y-last;last=y;
+    if(y<24){top.classList.remove('hide');acc=0;return}              // у самого верха всегда видна
+    if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;                    // накапливаем направление, чтобы дрожь пальца не мигала шапкой
+    if(acc>14)top.classList.add('hide');                              // вниз
+    else if(acc<-8)top.classList.remove('hide');                      // вверх
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=1;requestAnimationFrame(upd)}},{passive:true});
+  // при открытии окна «Информация» шапка остаётся на месте
+  addEventListener('hashchange',()=>top.classList.remove('hide'));
+})();
+// ===== NAVFX: вкладки — показываем один раздел, без прокрутки и без дёрганья =====
+(function(){
+  const nav=document.querySelector('nav div'),links=[...nav.querySelectorAll('a')];
+  const ids=links.map(a=>a.dataset.s),secs=ids.map(i=>document.getElementById(i));
+  let cur=-1;
+  const hap=()=>{try{Telegram.WebApp.HapticFeedback.selectionChanged()}catch(e){}};
+  function show(i){
+    if(i===cur)return;cur=i;
+    secs.forEach((x,k)=>{if(x)x.hidden=(k!==i)});
+    links.forEach((a,k)=>{const on=k===i;a.classList.toggle('on',on);a.setAttribute('aria-selected',on)});
+    scrollTo(0,0);                                                          // новый раздел всегда с начала, один раз и мгновенно
+    const t=document.getElementById('top');if(t)t.classList.remove('hide');
+    try{history.replaceState(null,'','#'+ids[i])}catch(e){}
+    // графики внутри раздела пересчитывают размер, когда он стал видимым
+    try{dispatchEvent(new Event('resize'))}catch(e){}
+  }
+  nav.addEventListener('pointerdown',e=>{const a=e.target.closest('a');if(!a)return;show(links.indexOf(a));hap()},{passive:true});
+  nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(links.indexOf(a))});
+  const h=(location.hash||'').slice(1),start=ids.indexOf(h);
+  show(start>=0?start:0);
+})();
+
+// ===== самообновление: если на сервере вышла новая версия страницы, перезагружаемся (обход кэша вебвью Telegram) =====
+(function(){
+  const mine=(document.querySelector('meta[name="app-version"]')||{}).content;if(!mine)return;
+  let busy=0;
+  async function check(){
+    if(busy||document.hidden)return;busy=1;
+    try{
+      const r=await fetch('../data/version.json?_='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+      const v=(await r.json()).v;
+      if(v&&v!==mine&&!sessionStorage['reloaded_'+v]){sessionStorage['reloaded_'+v]=1;location.replace(location.pathname+'?v='+v+location.hash)}
+    }catch(e){}finally{busy=0}
+  }
+  document.addEventListener('visibilitychange',check);setTimeout(check,4000);setInterval(check,120000);
+})();
+NET.start();
+// смена вкладки нижней навигации = мгновенное обновление
+document.addEventListener('click',e=>{if(e.target.closest('#stories .st, #seg button'))NET.wake()},{passive:true});
+</script>
+
+<script>
+// ===== Оболочка Telegram + эффекты стекла (логика курсов не затронута) =====
+(function(){
+  const tg=window.Telegram&&Telegram.WebApp;
+  if(tg){try{tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#05060b');tg.setBackgroundColor&&tg.setBackgroundColor('#05060b');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+  const hap=t=>{try{tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
+  // тактильный отклик на выбор страны, вкладки, строки
+  document.addEventListener('click',e=>{if(e.target.closest('.st,.tab,.seg button,nav a,.row,.swap,.btn'))hap('light')},{passive:true});
+
+  // плавное появление блоков при прокрутке
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.08}):null;
+  function arm(){document.querySelectorAll('h2').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');io?io.observe(el):el.classList.add('in')})}
+  arm();new MutationObserver(arm).observe(document.body,{childList:true,subtree:true});
+
+})();
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body>
+</html>
