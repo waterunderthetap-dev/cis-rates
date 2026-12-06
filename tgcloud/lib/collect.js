@@ -197,13 +197,77 @@ const cg = async () => {
     ch7d: r2(x.price_change_percentage_7d_in_currency), cap: x.market_cap, vol: x.total_volume, img: x.image,
   }));
 };
+// Логотипы монет: мини-апп разрешает картинки только с coin-images.coingecko.com (CSP),
+// поэтому резервные источники (paprika/coinlore) берут логотип из этой карты.
+const LOGO = {
+  BTC:'https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400',
+  ETH:'https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628',
+  USDT:'https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661',
+  USDC:'https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602',
+  BNB:'https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970',
+  XRP:'https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442',
+  SOL:'https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756',
+  FIGR_HELOC:'https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954',
+  TRX:'https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311',
+  HYPE:'https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300',
+  ZEC:'https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558',
+  LEO:'https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607',
+  DOGE:'https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png?1696501409',
+  USDS:'https://coin-images.coingecko.com/coins/images/39926/large/usds.webp?1726666683',
+  LINK:'https://coin-images.coingecko.com/coins/images/877/large/Chainlink_Logo_500.png?1760023405',
+  WBT:'https://coin-images.coingecko.com/coins/images/27045/large/wbt_token.png?1696526096',
+  XMR:'https://coin-images.coingecko.com/coins/images/69/large/monero_logo.png?1696501460',
+  ADA:'https://coin-images.coingecko.com/coins/images/975/large/cardano.png?1696502090',
+  USDE:'https://coin-images.coingecko.com/coins/images/33613/large/usde.png?1733810059',
+  XLM:'https://coin-images.coingecko.com/coins/images/100/large/fmpFRHHQ_400x400.jpg?1735231350',
+  DAI:'https://coin-images.coingecko.com/coins/images/9956/large/Badge_Dai.png?1696509996',
+  NEAR:'https://coin-images.coingecko.com/coins/images/10365/large/near.jpg?1696510367',
+  BCH:'https://coin-images.coingecko.com/coins/images/780/large/bitcoin-cash-circle.png?1696501932',
+  XAUT:'https://coin-images.coingecko.com/coins/images/10481/large/logo.png?1774627372',
+  CC:'https://coin-images.coingecko.com/coins/images/70468/large/Canton-Ticker_%281%29.png?1762826299',
+  BTW:'https://coin-images.coingecko.com/coins/images/71205/large/BTW_Token_200x200.png?1786291907',
+  RLUSD:'https://coin-images.coingecko.com/coins/images/39651/large/RLUSD_200x200_%281%29.png?1727376633',
+  LTC:'https://coin-images.coingecko.com/coins/images/2/large/litecoin.png?1696501400',
+  AVAX:'https://coin-images.coingecko.com/coins/images/12559/large/Avalanche_Circle_RedWhite_Trans.png?1696512369',
+  USDG:'https://coin-images.coingecko.com/coins/images/51281/large/GDN_USDG_Token_200x200.png?1730484111',
+  SUI:'https://coin-images.coingecko.com/coins/images/26375/large/sui-ocean-square.png?1727791290',
+  UNI:'https://coin-images.coingecko.com/coins/images/12504/large/uniswap-logo.png?1720676669',
+  USDY:'https://coin-images.coingecko.com/coins/images/31700/large/usdy_%281%29.png?1696530524',
+  GRAM:'https://coin-images.coingecko.com/coins/images/17980/large/Gram_Circular_Badge.png?1781524778',
+  PYUSD:'https://coin-images.coingecko.com/coins/images/31212/large/PYUSD_Token_Logo_2x.png?1765987788',
+  HBAR:'https://coin-images.coingecko.com/coins/images/3688/large/hbar.png?1696504364',
+  USYC:'https://coin-images.coingecko.com/coins/images/51054/large/Hashnote_SDYC_200x200.png?1730370965',
+  EURSAFO:'https://coin-images.coingecko.com/coins/images/102172591/large/Fund_eurSAF0.png?1774104814',
+  USD1:'https://coin-images.coingecko.com/coins/images/54977/large/USD1_1000x1000_transparent.png?1749297002',
+  SHIB:'https://coin-images.coingecko.com/coins/images/11939/large/shiba.png?1696511800',
+  TAO:'https://coin-images.coingecko.com/coins/images/28452/large/ARUsPeNQ_400x400.jpeg?1696527447',
+  CRO:'https://coin-images.coingecko.com/coins/images/7310/large/CRO.png?1794186148',
+  QNT:'https://coin-images.coingecko.com/coins/images/3370/large/5ZOu7brX_400x400.jpg?1696504070',
+  PAXG:'https://coin-images.coingecko.com/coins/images/9519/large/asset-paxg.png?1785284785',
+  BUIDL:'https://coin-images.coingecko.com/coins/images/36291/large/blackrock.png?1711013223',
+  RAIN:'https://coin-images.coingecko.com/coins/images/69134/large/Rain_logo_1_.png?1762952191',
+  U:'https://coin-images.coingecko.com/coins/images/71157/large/united-stables-logo.jpg?1766061640',
+  OKB:'https://coin-images.coingecko.com/coins/images/4463/large/WeChat_Image_20220118095654.png?1696505053',
+  PEPE:'https://coin-images.coingecko.com/coins/images/29850/large/pepe-token.jpeg?1696528776',
+  OUSD:'https://coin-images.coingecko.com/coins/images/102174264/large/open_standard.png?1782864430',
+  USDF:'https://coin-images.coingecko.com/coins/images/54558/large/ff_200_X_200.png?1740741076',
+  USDD:'https://coin-images.coingecko.com/coins/images/25380/large/UUSD.jpg?1696524513',
+  BFUSD:'https://coin-images.coingecko.com/coins/images/68227/large/bfusd.png?1755132827',
+  AAVE:'https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354',
+  ENA:'https://coin-images.coingecko.com/coins/images/36530/large/ethena.png?1711701436',
+  ALGO:'https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978',
+  M:'https://coin-images.coingecko.com/coins/images/53247/large/square-bg-transparent.png?1752637478',
+  JST:'https://coin-images.coingecko.com/coins/images/11095/large/JUST.jpg?1696511035',
+  HTX:'https://coin-images.coingecko.com/coins/images/35491/large/Frame_1321318576.png?1708908626',
+  VVV:'https://coin-images.coingecko.com/coins/images/54023/large/VVV_Token_Transparent.png?1741856877'
+};
 const paprika = async () => {
   const d = await json('https://api.coinpaprika.com/v1/tickers?limit=40', 15000);
   return d.filter((x) => x.rank > 0 && !SKIP.has(String(x.symbol).toLowerCase()) && x.quotes && x.quotes.USD && x.quotes.USD.price > 0).map((x) => ({
     sym: String(x.symbol).toUpperCase(), name: x.name, usd: x.quotes.USD.price,
     ch1h: r2(x.quotes.USD.percent_change_1h), ch24h: r2(x.quotes.USD.percent_change_24h),
     ch7d: r2(x.quotes.USD.percent_change_7d), cap: x.quotes.USD.market_cap, vol: x.quotes.USD.volume_24h,
-    img: 'https://static.coinpaprika.com/coin/' + x.id + '/logo.png',
+    img: LOGO[String(x.symbol).toUpperCase()] || '',
   }));
 };
 const lore = async () => {
@@ -211,7 +275,7 @@ const lore = async () => {
   return d.filter((x) => !SKIP.has(String(x.symbol).toLowerCase()) && num(x.price_usd) > 0).map((x) => ({
     sym: String(x.symbol).toUpperCase(), name: x.name, usd: num(x.price_usd),
     ch1h: r2(num(x.percent_change_1h)), ch24h: r2(num(x.percent_change_24h)), ch7d: r2(num(x.percent_change_7d)),
-    cap: num(x.market_cap_usd), vol: num(x.volume24), img: '',
+    cap: num(x.market_cap_usd), vol: num(x.volume24), img: LOGO[String(x.symbol).toUpperCase()] || '',
   }));
 };
 
