@@ -31,7 +31,7 @@ try:
     try: rates = json.load(open("data/rates.json", encoding="utf-8"))
     except Exception: pass
     need = [x for x in rates.get("crypto", []) if x["sym"] not in out["crypto"] or len(out["crypto"][x["sym"]]) < 10]
-    ids = {"TON": "the-open-network", "HYPE": "hyperliquid", "XMR": "monero", "ZEC": "zcash", "TRX": "tron", "LEO": "leo-token"}
+    ids = {"GRAM": "the-open-network", "TON": "the-open-network", "HYPE": "hyperliquid", "XMR": "monero", "ZEC": "zcash", "TRX": "tron", "LEO": "leo-token"}
     for x in need:
         cid = ids.get(x["sym"]) or x["name"].lower().replace(" ", "-")
         try:

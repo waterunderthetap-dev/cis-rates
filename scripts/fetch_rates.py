@@ -131,11 +131,11 @@ try:
             "ch24h":round(x.get("price_change_percentage_24h_in_currency") or 0,2),
             "ch7d":round(x.get("price_change_percentage_7d_in_currency") or 0,2),
             "cap":x["market_cap"],"vol":x["total_volume"],"img":x["image"]})
-    # TON отдельно, если не попал в топ
-    if not any(c["sym"]=="TON" for c in out["crypto"]):
+    # GRAM (бывший TON) отдельно, если не попал в топ
+    if not any(c["sym"] in ("GRAM","TON") for c in out["crypto"]):
         _t = get("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=the-open-network&price_change_percentage=1h,24h,7d")
         t = _t[0] if _t else None
-        if t: out["crypto"].insert(3, {"sym":"TON","name":"Toncoin","usd":t["current_price"],"ch1h":round(t.get("price_change_percentage_1h_in_currency") or 0,2),
+        if t: out["crypto"].insert(3, {"sym":t["symbol"].upper(),"name":t["name"],"usd":t["current_price"],"ch1h":round(t.get("price_change_percentage_1h_in_currency") or 0,2),
             "ch24h":round(t.get("price_change_percentage_24h_in_currency") or 0,2),"ch7d":round(t.get("price_change_percentage_7d_in_currency") or 0,2),
             "cap":t["market_cap"],"vol":t["total_volume"],"img":t["image"]})
     out["crypto"] = out["crypto"][:20]
@@ -215,6 +215,6 @@ for k,(f,n,cur,s) in COUNTRIES.items():
     o = out["official"].get(k,{}).get("rates",{}).get("USD")
     pt[cur] = round(o["rate"],4) if o else (round(out["world"].get(cur,0),4) or None)
 for c in out["crypto"]:
-    if c["sym"] in ("BTC","ETH","TON","SOL"): pt[c["sym"]] = c["usd"]
+    if c["sym"] in ("BTC","ETH","TON","GRAM","SOL"): pt[c["sym"]] = c["usd"]
 hist.append(pt); json.dump(hist[-600:], open(hp,"w"), separators=(",",":"))
 print("ok", out["updated"], "official:", list(out["official"]), "crypto:", len(out["crypto"]))

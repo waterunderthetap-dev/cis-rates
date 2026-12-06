@@ -314,6 +314,20 @@ export async function collectRates() {
       if (list.length > 5) { out.crypto = list; out.health.crypto_src = name; break; }
     } catch (e) { console.log('crypto', name, 'fail:', String(e).slice(0, 90)); }
   }
+  // GRAM (бывший TON): монета проекта, добавляем даже если не попала в топ-20
+  if (out.crypto.length && !out.crypto.some((c) => c.sym === 'GRAM' || c.sym === 'TON')) {
+    try {
+      const t = (await json('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=the-open-network&price_change_percentage=1h,24h,7d', 12000))[0];
+      if (t) {
+        out.crypto.splice(3, 0, {
+          sym: String(t.symbol).toUpperCase(), name: t.name, usd: t.current_price,
+          ch1h: r2(t.price_change_percentage_1h_in_currency), ch24h: r2(t.price_change_percentage_24h_in_currency),
+          ch7d: r2(t.price_change_percentage_7d_in_currency), cap: t.market_cap, vol: t.total_volume, img: t.image,
+        });
+        out.crypto = out.crypto.slice(0, 20);
+      }
+    } catch (e) { console.log('gram:', String(e).slice(0, 80)); }
+  }
   out.health.crypto_ok = out.crypto.length > 5;
   out.health.ms = Date.now() - started;
   return out;
