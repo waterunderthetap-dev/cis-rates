@@ -22,6 +22,10 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
         run: |
+          case "$TGCLOUD_TOKEN" in
+            app*:*) : ;;
+            *) echo "::warning::TGCLOUD_TOKEN не задан или в неверном формате — самолечение бота пропущено"; exit 0 ;;
+          esac
           URL=$(curl -fsS "https://api.telegram.org/bot${BOT_TOKEN}/getWebhookInfo" | python3 -c "import sys,json;print(json.load(sys.stdin)['result'].get('url') or '')")
           if [ -n "$URL" ]; then echo "webhook на месте"; exit 0; fi
           echo "webhook пуст, чиню"

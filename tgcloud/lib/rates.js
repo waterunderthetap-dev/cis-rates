@@ -2,6 +2,7 @@ import { db, fetch } from 'sdk';
 import { eq } from 'sdk/db';
 import { cache } from '../schema.js';
 import { RATES_URL, CACHE_SEC } from './config.js';
+import { collectRates } from './collect.js';
 
 export const OFF = ['USD','EUR','RUB','CNY','TRY','GBP','AED','KZT','UAH','BYN','PLN','CHF'];
 export const FLAG = {USD:'🇺🇸',EUR:'🇪🇺',RUB:'🇷🇺',CNY:'🇨🇳',TRY:'🇹🇷',GBP:'🇬🇧',AED:'🇦🇪',KZT:'🇰🇿',UAH:'🇺🇦',BYN:'🇧🇾',PLN:'🇵🇱',CHF:'🇨🇭',UZS:'🇺🇿'};
@@ -12,9 +13,15 @@ export async function getRates() {
   const row = await db.select().from(cache).where(eq(cache.k, 'rates')).get();
   if (row && now - row.at < CACHE_SEC) return JSON.parse(row.v);
   try {
-    const res = await fetch(RATES_URL + '?t=' + Math.floor(now / 60));
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const text = await res.text();
+    let text;
+    if (RATES_URL) {
+      const res = await fetch(RATES_URL + '?t=' + Math.floor(now / 60));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      text = await res.text();
+    } else {
+      // внешнего адреса нет: собираем курсы прямо здесь, своим кодом
+      text = JSON.stringify(await collectRates());
+    }
     const R = JSON.parse(text);
     await db.insert(cache).values({ k: 'rates', v: text, at: now })
       .onConflictDoUpdate({ target: cache.k, set: { v: text, at: now } }).run();
