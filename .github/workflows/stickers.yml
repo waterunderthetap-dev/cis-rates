@@ -25,7 +25,14 @@ jobs:
       - name: Render pack
         working-directory: design
         run: python stickers.py pack
+      - name: Есть ли токен бота
+        id: tok
+        env:
+          T: ${{ secrets.BOT_TOKEN }}
+        run: |
+          if [ -n "$T" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::warning::BOT_TOKEN не задан — стикеры не обновляем"; fi
       - name: Replace in Telegram
+        if: steps.tok.outputs.ok == 'true'
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           STICKER_OWNER_ID: ${{ secrets.STICKER_OWNER_ID }}
