@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zoqW4mF31TkIBZAFG7v+Y/qTXRFJFHJIxfnN0qHNA9Q=' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -540,9 +540,18 @@ html[data-theme=light].lite .nv,html[data-theme=light] .nv.fb{background:linear-
 html[data-theme=light].lite .seg,html[data-theme=light].lite .hdr-btn{background:rgba(255,255,255,.92)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html[data-theme=light] .nv{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(236,242,255,.98))}html[data-theme=light] .seg,html[data-theme=light] .hdr-btn{background:rgba(255,255,255,.94)}}
 @media (prefers-reduced-transparency:reduce){html[data-theme=light] .nv{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(236,242,255,.98))}html[data-theme=light] .seg,html[data-theme=light] .hdr-btn{background:rgba(255,255,255,.95)}}
+
+/* ---------- НОВОГОДНИЙ СНЕГ · только добавление: отдельный слой, вёрстку и логику не трогает ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:206;pointer-events:none;opacity:0;transition:opacity 1.2s ease;contain:layout paint}
+#snow.on{opacity:1}
+#snowFrost{position:fixed;left:0;right:0;top:0;height:132px;z-index:59;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+  background:linear-gradient(180deg,rgba(198,224,255,.14),rgba(198,224,255,.05) 45%,rgba(198,224,255,0))}
+html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,205,.13),rgba(96,140,205,.05) 45%,rgba(96,140,205,0))}
+#snowFrost.on{opacity:1}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas><div id="snowFrost" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true"><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-512.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
 <div class="bg" aria-hidden="true"></div>
 <script>
@@ -1825,6 +1834,147 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   new MutationObserver(m=>{if(m.some(x=>x.target&&(x.target.id==='feed'||x.target.id==='clist'||x.target.id==='dtB'||x.target.classList&&x.target.classList.contains('dt'))))sched()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   setInterval(()=>{if(!document.hidden){pfBlock();favBlock()}},4000);
   window.__favPaint=paintAll;paintAll();
+})();
+</script>
+<script>
+// ===== НОВОГОДНИЙ СНЕГ =====
+// Отдельный слой поверх приложения. Разметку, данные, расчёты и кнопки не трогает:
+// рисует снежинки на своём canvas, всё остальное остаётся как было.
+(function(){
+  const cv=document.getElementById('snow'), frost=document.getElementById('snowFrost');
+  if(!cv) return;
+  const root=document.documentElement;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const d0=new Date(), M=d0.getMonth()+1, D=d0.getDate();
+  const season=(M===12&&D>=20)||(M===1&&D<=14);                 // окно: 20 декабря — 14 января
+  let off=false; try{ off=localStorage.getItem('cr_snow')==='0' }catch(e){}   // выключить насовсем: localStorage.cr_snow='0'
+  if(!season||calm||off){ cv.remove(); if(frost) frost.remove(); return; }
+
+  const ctx=cv.getContext('2d',{alpha:true});
+  const light=()=>root.getAttribute('data-theme')==='light';
+  const intro=()=>root.classList.contains('intro');              // пока идёт заставка, снег крупнее и плотнее
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  let W=0,H=0,flakes=[],sprites=null,target=0,last=0,t=0,raf=0,smooth=16;
+
+  // --- спрайты рисуем один раз: дальше только масштаб, поэтому дёшево и «ультра»
+  function makeSprites(){
+    const c=light()?'rgba(104,140,192,':'rgba(255,255,255,';
+    const S=(px,draw)=>{const n=document.createElement('canvas');n.width=n.height=px;const g=n.getContext('2d');g.translate(px/2,px/2);draw(g,px);return n};
+
+    // кристалл: шесть лучей с веточками и мягким свечением
+    const crystal=S(128,(g,px)=>{
+      const R=px*0.34, gl=g.createRadialGradient(0,0,0,0,0,R*1.5);
+      gl.addColorStop(0,c+'0.28)');gl.addColorStop(0.55,c+'0.10)');gl.addColorStop(1,c+'0)');
+      g.fillStyle=gl;g.beginPath();g.arc(0,0,R*1.5,0,7);g.fill();
+      g.strokeStyle=c+'0.92)';g.lineCap='round';
+      for(let i=0;i<6;i++){
+        g.save();g.rotate(i*Math.PI/3);
+        g.lineWidth=px*0.030;g.beginPath();g.moveTo(0,0);g.lineTo(0,-R);g.stroke();
+        g.lineWidth=px*0.019;
+        for(const b of [[0.46,0.30],[0.70,0.20]]){
+          const at=b[0], len=b[1];
+          g.beginPath();g.moveTo(0,-R*at);
+          g.lineTo(-R*len*0.62,-R*(at+len*0.72));
+          g.moveTo(0,-R*at);
+          g.lineTo(R*len*0.62,-R*(at+len*0.72));g.stroke();
+        }
+        g.restore();
+      }
+      g.fillStyle=c+'0.85)';g.beginPath();g.arc(0,0,px*0.028,0,7);g.fill();
+    });
+
+    // пушинка: мягкое пятно с плотным ядром (дальний план и боке у камеры)
+    const puff=S(96,(g,px)=>{
+      const R=px*0.44, gr=g.createRadialGradient(0,0,0,0,0,R);
+      gr.addColorStop(0,c+'0.95)');gr.addColorStop(0.35,c+'0.60)');
+      gr.addColorStop(0.72,c+'0.16)');gr.addColorStop(1,c+'0)');
+      g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    });
+
+    // крупа для глубины
+    const dot=S(32,(g,px)=>{
+      const R=px*0.30, gr=g.createRadialGradient(0,0,0,0,0,R);
+      gr.addColorStop(0,c+'0.95)');gr.addColorStop(0.6,c+'0.42)');gr.addColorStop(1,c+'0)');
+      g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    });
+
+    return {crystal,puff,dot};
+  }
+
+  function spawn(initial){
+    const z=Math.random();                                        // 0 — у камеры, 1 — далеко
+    const hero=intro()&&Math.random()<0.07;                       // на заставке несколько крупных кристаллов
+    const kind=hero?'crystal':z>0.72?(Math.random()<0.22?'crystal':'dot'):z>0.34?(Math.random()<0.5?'crystal':'puff'):(Math.random()<0.28?'crystal':'puff');
+    const boost=intro()?1.3:1;
+    const size=hero?rnd(16,32):((kind==='dot'?rnd(1.4,3):kind==='puff'?rnd(3.6,8.6):rnd(5.2,11.5))*(0.65+(1-z)*0.95))*boost;
+    return {x:rnd(-40,W+40), y:initial?rnd(-H,H):rnd(-H*0.35,-10), z, kind, hero, size,
+      vy:(14+(1-z)*46)*(kind==='dot'?1.15:1), vx:rnd(-6,6),
+      rot:rnd(0,Math.PI*2), vr:rnd(-0.6,0.6)*(kind==='crystal'?1:0.3),
+      sw:rnd(0,Math.PI*2), swA:rnd(6,22)*(1-z*0.5),
+      a:hero?rnd(0.85,1):kind==='dot'?rnd(0.45,0.8):rnd(0.6,0.98)};
+  }
+
+  const density=()=>Math.round(Math.min(240,Math.max(95,(W*H)/3000))*(intro()?1.4:1));
+
+  function resize(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    cv.style.width=W+'px';cv.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    target=density();
+    if(flakes.length>target) flakes.length=target;
+    while(flakes.length<target) flakes.push(spawn(true));
+  }
+
+  let px=-999,py=-999,pOn=false;
+  addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;pOn=true},{passive:true});
+  addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pOn=true},{passive:true});
+
+  function frame(ts){
+    raf=requestAnimationFrame(frame);
+    if(document.hidden) return;
+    if(!last) last=ts;
+    const dt=Math.min(48,ts-last); last=ts; t+=dt;
+    smooth=smooth*0.94+dt*0.06;
+    if(smooth>30&&target>70&&Math.random()<0.04) target=Math.max(70,Math.round(target*0.85));  // слабый телефон: снега чуть меньше
+
+    const wind=Math.sin(t*0.00013)*16+Math.sin(t*0.00047)*7;      // порывы, чтобы падение не было механическим
+    ctx.clearRect(0,0,W,H);
+    const S=sprites||(sprites=makeSprites()), k=dt/1000;
+    for(let i=0;i<flakes.length;i++){
+      const f=flakes[i];
+      f.sw+=k*0.9;
+      f.x+=(f.vx+wind*(0.5+(1-f.z))+Math.sin(f.sw)*f.swA)*k;
+      f.y+=f.vy*k*(0.85+f.z*0.4);
+      f.rot+=f.vr*k;
+      if(pOn){                                                    // снежинки расходятся от пальца, будто от дыхания
+        const dx=f.x-px, dy=f.y-py, d2=dx*dx+dy*dy, R=110;
+        if(d2<R*R){const dd=Math.sqrt(d2)||1, push=(1-dd/R)*70*k; f.x+=dx/dd*push; f.y+=dy/dd*push*0.6}
+      }
+      if(f.y-f.size>H+30||f.x<-80||f.x>W+80){ flakes[i]=spawn(false); continue }
+      const sp=f.kind==='dot'?S.dot:f.kind==='puff'?S.puff:S.crystal, s=f.size;
+      ctx.globalAlpha=f.a*(f.z>0.72?0.75:1);
+      if(f.kind==='crystal'){ ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.drawImage(sp,-s/2,-s/2,s,s);ctx.restore() }
+      else ctx.drawImage(sp,f.x-s/2,f.y-s/2,s,s);
+    }
+    ctx.globalAlpha=1;
+    if(!cv.classList.contains('on')){ cv.classList.add('on'); if(frost) frost.classList.add('on') }
+  }
+
+  let rt=0;
+  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{resize();sprites=makeSprites()},180)},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0}});
+  // светлая тема: снег перекрашивается, иначе белые хлопья не видны
+  new MutationObserver(()=>{sprites=makeSprites()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  // заставка закончилась: убираем «крупный план», плотность возвращается к обычной
+  new MutationObserver(()=>{
+    if(intro()) return;
+    target=density();
+    for(let i=0;i<flakes.length;i++) if(flakes[i].size>14) flakes[i]=spawn(false);
+  }).observe(root,{attributes:true,attributeFilter:['class']});
+
+  resize(); raf=requestAnimationFrame(frame);
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
