@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-NwbvbPQFkuIKA2ED0PJTfgk3xSEDjK1xSsCv6jrZYbk=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-Pxb4qpKZ40EuaKDVPorSoEJpCU/xgUhgKbAfjaKpmkA=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-DrS7Di+bhJCf2H8STSVduO34gpthwDcFGKLp9y/rt88=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-Pxb4qpKZ40EuaKDVPorSoEJpCU/xgUhgKbAfjaKpmkA=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -569,13 +569,13 @@ html.vid.intro #introEarth{opacity:0;animation:none}                     /* по
 html.vid.intro #introEarth.fly{opacity:1}
 
 /* шапка Санты поверх вращающейся Земли: отдельный слой, вращение шейдера её не трогает */
-#introHat{position:fixed;left:0;top:0;z-index:204;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .5s ease;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+#introHat{position:fixed;left:0;top:0;z-index:204;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .5s ease;filter:brightness(.96) saturate(1.02) drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 #introHat.on{opacity:1}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas><div id="snowFrost" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline webkit-playsinline preload="auto" poster="assets/intro-earth.jpg" disablepictureinpicture><source src="assets/intro-earth.mp4" type="video/mp4"><source src="assets/intro-earth.webm" type="video/webm"></video><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-hat-1024.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><img id="introHat" src="assets/hat-layer.webp" alt="" decoding="async" draggable="false" aria-hidden="true"><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
+<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline webkit-playsinline preload="auto" poster="assets/intro-earth.jpg" disablepictureinpicture><source src="assets/intro-earth.mp4" type="video/mp4"><source src="assets/intro-earth.webm" type="video/webm"></video><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-hat-1024.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><img id="introHat" src="assets/hat-santa.webp" alt="" decoding="async" draggable="false" aria-hidden="true"><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
 <div class="bg" aria-hidden="true"></div>
 <script>
 // ===== заставка: ОДНА Земля. Большая по центру, затем та же картинка улетает на место логотипа в шапке =====
@@ -746,8 +746,10 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
   // шапка стоит на диске Земли: смещение и размер заданы в диаметрах планеты (замерено по присланной картинке)
   function hatPlace(){if(!hatEl)return;const L=parseFloat(fly.style.left)||0,T=parseFloat(fly.style.top)||0,D=parseFloat(fly.style.width)||0;if(!D)return;
     const cx=L+D/2,cy=T+D/2;
-    hatEl.style.width=Math.round(D*.5464)+'px';hatEl.style.height=Math.round(D*.2256)+'px';
-    hatEl.style.left=Math.round(cx+D*(-.1968))+'px';hatEl.style.top=Math.round(cy+D*(-.6069))+'px'}
+    // шляпа-фото: окольшек 0.55 диаметра планеты, концы окольшка ложатся на окружность (глубина ~8% D)
+    const HW=D*.7333,HH=HW*.7190;
+    hatEl.style.width=Math.round(HW)+'px';hatEl.style.height=Math.round(HH)+'px';
+    hatEl.style.left=Math.round(cx-HW*.40)+'px';hatEl.style.top=Math.round((cy-D*.39)-HH*.95)+'px'}
   function spinPlace(){if(!spin)return;const S=fly.style;spin.style.width=S.width;spin.style.height=S.height;spin.style.left=S.left;spin.style.top=S.top;hatPlace()}
   async function spinInit(){
     if(!spin||cal0)return false;                                       // отключено: на заставке стоит готовая картинка Земли в шапке Санты, шейдер закрыл бы шапку
