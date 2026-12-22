@@ -8,8 +8,19 @@ shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 FPS, N = 15, 45
 
 fmt = lambda n: (f"{n:,.0f}" if abs(n) >= 100 else f"{n:,.2f}" if abs(n) >= 1 else f"{n:.4f}").replace(",", " ")
-cr = lambda s: next(x for x in R["crypto"] if x["sym"] == s)
-uzd = R["official"]["UZ"]["rates"]["USD"]; usd = uzd["rate"]
+CRYPTO = R.get("crypto") or []
+def cr(s):
+    return next((x for x in CRYPTO if x.get("sym") == s), None)
+def pick(*syms):
+    """Первая доступная монета: топ-20 иногда меняется, и пак не должен из-за этого падать."""
+    for s in syms:
+        x = cr(s)
+        if x: return x
+    return CRYPTO[0] if CRYPTO else {"sym": "USD", "usd": 0.0, "ch24h": 0.0, "ch7d": 0.0, "cap": 0.0}
+def off(cc, ccy="USD"):
+    return (R.get("official", {}).get(cc, {}).get("rates", {}).get(ccy) or {})
+uzd = off("UZ"); usd = uzd.get("rate") or 0
+usd_chg = -((uzd.get("diff") or 0) / usd * 100) if usd else 0
 def mood(ch):
     return ("up", GREEN, "▲") if ch > 0.3 else (("down", RED, "▼") if ch < -0.3 else ("flat", (150, 170, 210), "●"))
 
@@ -49,15 +60,15 @@ def sticker_coin(name, sym, kind, title, valtxt, chg, emoji):
     render(name, fr, emoji)
 
 # 1-5: монеты и курсы дня
-sticker_coin("01_usd", "$", "gold", "USD = " + fmt(usd), "сум", -uzd["diff"] / usd * 100, ["💵"])
-b, e, tn, so = cr("BTC"), cr("ETH"), cr("TON"), cr("SOL")
-sticker_coin("02_btc", "₿", "gold", "BTC $" + fmt(b["usd"]), "24ч", b["ch24h"], ["🚀"])
-sticker_coin("03_eth", "Ξ", "silver", "ETH $" + fmt(e["usd"]), "24ч", e["ch24h"], ["💎"])
-sticker_coin("04_ton", "TON", "blue", "TON $" + fmt(tn["usd"]), "24ч", tn["ch24h"], ["💠"])
-sticker_coin("05_sol", "◎", "green", "SOL $" + fmt(so["usd"]), "24ч", so["ch24h"], ["⚡"])
+sticker_coin("01_usd", "$", "gold", "USD = " + fmt(usd), "сум", usd_chg, ["💵"])
+b, e, tn, so = pick("BTC"), pick("ETH"), pick("TON", "ETH"), pick("SOL", "TON")
+sticker_coin("02_btc", "₿", "gold", f'{b["sym"]} ${fmt(b["usd"])}', "24ч", b["ch24h"], ["🚀"])
+sticker_coin("03_eth", "Ξ", "silver", f'{e["sym"]} ${fmt(e["usd"])}', "24ч", e["ch24h"], ["💎"])
+sticker_coin("04_ton", "TON", "blue", f'{tn["sym"]} ${fmt(tn["usd"])}', "24ч", tn["ch24h"], ["💠"])
+sticker_coin("05_sol", "◎", "green", f'{so["sym"]} ${fmt(so["usd"])}', "24ч", so["ch24h"], ["⚡"])
 
 # 6: «настроение рынка» (меняется от среднего изменения топ-10)
-top = R["crypto"][:10]; avg = sum(x["ch24h"] for x in top) / len(top)
+top = CRYPTO[:10]; avg = (sum(x["ch24h"] for x in top) / len(top)) if top else 0.0
 state, scol, sar = mood(avg)
 TXT = {"up": ("К ЛУНЕ!", "рынок растёт", ["🚀"]), "down": ("БЕРЁМ?", "рынок падает", ["📉"]), "flat": ("ШТИЛЬ", "рынок стоит", ["😴"])}[state]
 def fr_mood(img, t):
@@ -77,9 +88,9 @@ render("07_hold", fr_hold, ["💪"] if hold else ["😱"])
 # 8-10: валюты СНГ
 for name, sym, kind, cc, title, em in [("08_rub", "₽", "silver", "RU", "RUB", "🇷🇺"), ("09_kzt", "₸", "blue", "KZ", "KZT", "🇰🇿"), ("10_eur", "€", "silver", None, "EUR", "🇪🇺")]:
     if cc:
-        o = R["official"][cc]["rates"]["USD"]; val = o["rate"]; chg = -o["diff"] / val * 100   # рост курса валюты к USD = валюта слабее
+        o = off(cc); val = o.get("rate") or 0; chg = -((o.get("diff") or 0) / val * 100) if val else 0   # рост курса валюты к USD = валюта слабее
         txt = f"1$ = {fmt(val)}"
     else:
-        val = R["world"]["EUR"]; chg = 0; txt = f"1$ = {val:.3f}€"
+        val = (R.get("world") or {}).get("EUR") or 0; chg = 0; txt = f"1$ = {val:.3f}€"
     sticker_coin(name, sym, kind, txt, title, chg, [em])
 print("ГОТОВО", len(os.listdir(OUT)) // 2, "стикеров; рынок:", state, f"{avg:+.2f}%")
