@@ -6,4 +6,8 @@ export const CACHE_SEC = 60;
 export const ALERT_CHANNEL = 'gram_corporation';
 
 // Мини-апп (Info Wallet): кнопка в меню бота открывает его прямо в Telegram
-export const APP_URL = 'https://cis-rates.dostonravshanov1006800.workers.dev/';
+// Мини-апп живёт на GitHub Pages: он обновляется вместе с репозиторием (каждые 2 минуты курсы, код — при пуше).
+// Старая копия на Cloudflare больше не используется: она отдавала устаревшую сборку.
+export const APP_URL = 'https://waterunderthetap-dev.github.io/cis-rates/';
+// ?v= сбрасывает кэш Telegram: без него WebView может показать прошлую сборку. Меняй при заметных правках интерфейса.
+export const APP_OPEN = APP_URL + '?v=20261222b';

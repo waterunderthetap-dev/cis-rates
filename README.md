@@ -5,7 +5,7 @@
 > - Репозиторий: `waterunderthetap-dev/cis-rates` (публичный) · сайт: https://waterunderthetap-dev.github.io/cis-rates/
 > - Данные для сайта: GitHub Actions `update.yml` каждые 5 минут → `data/rates.json` → `docs/data/`
 > - Бот **@Well_Currency_bot**: Telegram Serverless, курсы собирает сам (`tgcloud/lib/collect.js`), от GitHub не зависит
-> - Мини-апп: https://cis-rates.dostonravshanov1006800.workers.dev/ (Cloudflare Worker, проксирует данные из Base44)
+> - Мини-апп: https://waterunderthetap-dev.github.io/cis-rates/ (GitHub Pages; старая копия на Cloudflare больше не используется)
 > - Живые курсы в JSON: https://stars-hub-insights-agent-da9a6047.base44.app/functions/cisRatesFeed
 > - Будильник: Base44 workflow «CIS Rates Будильник» (каждые 5 мин) + `watchdog.yml` в репозитории
 > - Секреты репозитория: `BOT_TOKEN`, `CHANNEL_ID`, `TGCLOUD_TOKEN` (app<id>:<secret>), `STICKER_OWNER_ID`
