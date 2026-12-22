@@ -569,6 +569,8 @@ html[data-theme=light] #santaFly{display:none}
 #introVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none;z-index:0;background:#03050c}
 #introVid.on{opacity:1}
 html.vid #introSky,html.vid #introStars{display:none}
+/* широкий экран (десктоп, планшет боком): вертикальное видео по центру, без растяжения на весь кадр */
+@media (min-aspect-ratio:1/1){#introVid{object-fit:contain}}
 </style>
 </head>
 <body>
