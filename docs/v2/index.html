@@ -579,11 +579,7 @@ html[data-theme=light].lite .seg,html[data-theme=light].lite .hdr-btn{background
 /* ---------- НОВОГОДНИЙ СНЕГ · только добавление: отдельный слой, вёрстку и логику не трогает ---------- */
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:206;pointer-events:none;opacity:0;transition:opacity 1.2s ease;contain:layout paint}
 #snow.on{opacity:1}
-#snowFrost{position:fixed;left:0;right:0;top:0;height:132px;z-index:59;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
-  background:linear-gradient(180deg,rgba(198,224,255,.14),rgba(198,224,255,.05) 45%,rgba(198,224,255,0))}
-html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,205,.13),rgba(96,140,205,.05) 45%,rgba(96,140,205,0))}
-#snowFrost.on{opacity:1}
-/* дальний план: мягкий, расфокусированный снег — глубина без фильтров */
+html[data-theme=light] /* дальний план: мягкий, расфокусированный снег — глубина без фильтров */
 #snowFar{position:fixed;inset:0;width:100%;height:100%;z-index:204;pointer-events:none;opacity:0;transition:opacity 1.6s ease;contain:layout paint}
 #snowFar.on{opacity:1}
 /* ---------- ЗИМНИЕ УКРАШЕНИЯ: сугробы по нижним углам ---------- */
@@ -638,7 +634,6 @@ html[data-theme=light] .bg::after{opacity:.035}
 .hero{position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;left:-14%;top:-26%;width:78%;height:130%;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(122,167,255,.22),rgba(122,167,255,.07) 58%,transparent 76%)}
-html[data-theme=light] .hero::before{background:radial-gradient(closest-side,rgba(70,120,230,.16),rgba(70,120,230,.05) 58%,transparent 76%)}
 
 /* 9) Android: убираем синюю вспышку при тапе и «резинку» страницы */
 *{-webkit-tap-highlight-color:transparent}
@@ -685,7 +680,7 @@ body{overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas><div id="snowFrost" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <div id="intro" aria-hidden="true"><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-512.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
 <div class="bg" aria-hidden="true"></div>
 <script>
