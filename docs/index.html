@@ -31,16 +31,20 @@
   /* сетка 4pt */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;
   /* радиусы (squircle) */
-  --r-s:14px;--r-m:20px;--r-l:28px;--r-xl:34px;--r-full:999px;
+  --r-s:15px;--r-m:22px;--r-l:30px;--r-xl:36px;--r-full:999px;
   /* типографика */
   --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,system-ui,sans-serif;
   --t-xs:12px;--t-s:13px;--t-m:15px;--t-l:17px;--t-xl:22px;--t-2xl:28px;
   /* материал стекла */
-  --g-fill:linear-gradient(145deg,rgba(var(--w),.15) 0%,rgba(var(--w),.055) 46%,rgba(var(--w),.035) 100%);
-  --g-fill-hi:linear-gradient(145deg,rgba(var(--w),.22) 0%,rgba(var(--w),.09) 50%,rgba(var(--w),.06) 100%);
-  --g-rim:inset 0 0 22px rgba(var(--w),.04),inset 0 -10px 18px -12px rgba(var(--sh),.35);
-  --g-drop:0 10px 34px rgba(var(--sh),.42),0 2px 6px rgba(var(--sh),.28);
-  --g-blur:blur(16px) saturate(165%);
+  /* Liquid Glass: блик-рефракция в углу + плотная кромка + глубокая тень */
+  --g-fill:radial-gradient(122% 82% at 15% -14%,rgba(var(--w),.26),rgba(var(--w),.07) 42%,transparent 66%),
+           linear-gradient(150deg,rgba(var(--w),.20) 0%,rgba(var(--w),.085) 44%,rgba(var(--w),.05) 100%);
+  --g-fill-hi:radial-gradient(122% 82% at 15% -14%,rgba(var(--w),.30),rgba(var(--w),.08) 44%,transparent 68%),
+           linear-gradient(150deg,rgba(var(--w),.25) 0%,rgba(var(--w),.10) 50%,rgba(var(--w),.06) 100%);
+  --g-rim:inset 0 1px 0 rgba(var(--w),.38),inset 0 0 0 1px rgba(var(--w),.085),
+          inset 0 -22px 30px -22px rgba(var(--sh),.62),inset 0 0 28px rgba(var(--w),.045);
+  --g-drop:0 22px 52px -18px rgba(var(--sh),.60),0 7px 18px -8px rgba(var(--sh),.44);
+  --g-blur:blur(24px) saturate(185%) brightness(1.04);
   /* движение */
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.5,1);
   --d1:.18s;--d2:.28s;--d3:.4s;
@@ -131,7 +135,10 @@ html[data-theme=light] #introGlow{background:radial-gradient(closest-side,rgba(7
   padding:calc(var(--s3) + max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px)) var(--s4) var(--s3);
   /* положение и прозрачность задаёт JS каждый кадр (--hy: пиксели вверх, --ho: 0..1), CSS-переход не используется: в Telegram Android он схлопывался в 1-2 кадра */
   min-height:68px;transform:translate3d(0,var(--hy,0px),0);opacity:var(--ho,1);will-change:transform,opacity}
-.top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,26,.78),rgba(7,11,26,0));pointer-events:none}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,11,26,.66),rgba(7,11,26,.22) 62%,rgba(7,11,26,0));
+  -webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.04);backdrop-filter:blur(18px) saturate(180%) brightness(1.04)}
+html[data-theme=light] .top::before{background:linear-gradient(180deg,rgba(238,242,251,.80),rgba(238,242,251,.30) 62%,rgba(238,242,251,0))}
 .top.hide{pointer-events:none}
 .top.hide .hdr-btn,.top.hide .live{pointer-events:none}
 .top-gap{height:var(--s1)}
@@ -215,7 +222,8 @@ h2.rv.in{opacity:1;transform:none}
 .lt.on{color:var(--up)}
 
 /* ---------- БЛОК «КУРСЫ В TELEGRAM»: ровная сетка, кнопки одной высоты ---------- */
-.cta{margin:var(--s8) var(--s4) 0;padding:var(--s6) var(--s5) var(--s5);text-align:center;border-radius:var(--r-xl)}
+.cta{margin:var(--s8) var(--s4) 0;padding:var(--s6) var(--s5) var(--s5);text-align:center;border-radius:var(--r-xl);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
 .cta h3{font-size:var(--t-xl);font-weight:700;letter-spacing:-.02em}
 .cta p{margin:var(--s2) auto var(--s5);max-width:30ch;font-size:var(--t-m);line-height:1.45;color:var(--tx2)}
 .cta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
@@ -486,8 +494,8 @@ html.lite .nv .drop{transition-duration:.25s}
 .res{background:linear-gradient(145deg,rgba(122,167,255,.20),rgba(122,167,255,.05))}
 /* нижний текст: часть дизайна, а не сноска. Тонкая стеклянная плашка, мелкий приглушённый текст, место под панелью */
 /* ── живые часы внизу: счётчик до НГ + местное время + часы СНГ/Европы ── */
-.nyclock{margin:var(--s4) var(--s4) 0;padding:12px 13px;border-radius:16px;border:1px solid var(--ln,rgba(255,255,255,.10));
-  background:linear-gradient(180deg,rgba(120,170,235,.10),rgba(120,170,235,.03));contain:layout paint}
+.nyclock{margin:var(--s4) var(--s4) 0;padding:12px 13px;border-radius:var(--r-m);border:0;
+  background:var(--g-fill);box-shadow:var(--g-rim),var(--g-drop);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);contain:layout paint}
 .nc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
 .nc-lbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#bcd6f7}
 html[data-theme=light] .nc-lbl{color:#4a76a8}
@@ -532,10 +540,13 @@ html[data-theme=light]{
   --bg0:#eef2fb;--bg1:#dfe6f7;--w:255,255,255;--sh:40,56,110;--tu:12,150,96;--td:214,48,74;
   --tx:#0d1330;--tx2:rgba(13,19,48,.72);--tx3:rgba(13,19,48,.68);
   --acc:#2f6bff;--acc2:#5b8cff;--up:#0a7c4e;--dn:#c8213f;--gold:#8f5800;
-  --g-fill:linear-gradient(145deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.74) 50%,rgba(255,255,255,.62) 100%);
-  --g-fill-hi:linear-gradient(145deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.88) 55%,rgba(255,255,255,.8) 100%);
-  --g-rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -10px 18px -12px rgba(var(--sh),.14);
-  --g-drop:0 10px 30px -6px rgba(var(--sh),.22),0 2px 6px rgba(var(--sh),.10);
+  --g-fill:radial-gradient(122% 82% at 15% -14%,rgba(255,255,255,.95),rgba(255,255,255,.42) 44%,rgba(255,255,255,0) 68%),
+           linear-gradient(150deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.76) 50%,rgba(255,255,255,.64) 100%);
+  --g-fill-hi:radial-gradient(122% 82% at 15% -14%,#fff,rgba(255,255,255,.62) 46%,rgba(255,255,255,0) 70%),
+           linear-gradient(150deg,#fff 0%,rgba(255,255,255,.90) 55%,rgba(255,255,255,.82) 100%);
+  --g-rim:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(var(--sh),.055),
+          inset 0 -16px 24px -18px rgba(var(--sh),.16),inset 0 0 24px rgba(255,255,255,.55);
+  --g-drop:0 20px 44px -14px rgba(var(--sh),.26),0 5px 14px -7px rgba(var(--sh),.14);
   color-scheme:light}
 html[data-theme=light] .bg{background:
     radial-gradient(60% 42% at 12% 6%,rgba(90,140,255,.30),transparent 70%),
