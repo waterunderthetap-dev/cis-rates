@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-K8iinBxin9Em3peBWGff8oruFFAbApVpE1uvpUrUpoQ=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-3SCnSdtkS+aCXT10Fztey8pQ/urQ1cZQnLIt5parktk=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -548,6 +548,14 @@ html[data-theme=light].lite .seg,html[data-theme=light].lite .hdr-btn{background
   background:linear-gradient(180deg,rgba(198,224,255,.14),rgba(198,224,255,.05) 45%,rgba(198,224,255,0))}
 html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,205,.13),rgba(96,140,205,.05) 45%,rgba(96,140,205,0))}
 #snowFrost.on{opacity:1}
+/* дальний план: мягкий, расфокусированный снег — глубина без фильтров */
+#snowFar{position:fixed;inset:0;width:100%;height:100%;z-index:204;pointer-events:none;opacity:0;transition:opacity 1.6s ease;contain:layout paint}
+#snowFar.on{opacity:1}
+/* чип «до Нового года» в шапке: маленький, в ледяной палитре, не мешает кнопкам */
+.nyc{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;
+  color:#cfe4ff;background:rgba(120,170,235,.14);border:1px solid rgba(140,185,240,.28);white-space:nowrap;line-height:1.25}
+html[data-theme=light] .nyc{color:#3f6ea8;background:rgba(120,170,235,.12);border-color:rgba(120,170,235,.32)}
+.nyc b{font-variant-numeric:tabular-nums}
 /* ---------- ЗИМНИЕ УКРАШЕНИЯ: сосульки по верхнему краю и сугробы по нижним углам ---------- */
 /* Слой декоративный: pointer-events:none, ниже панели навигации, ничего не перекрывает по нажатиям. */
 #nyEdge{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;contain:layout paint}
@@ -798,6 +806,7 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
 <div class="wrap">
   <div class="top" id="top">
     <img class="earth" id="hdrEarth" src="assets/earth-512.webp" width="40" height="40" alt="CIS Rates" decoding="async">
+    <div class="nyc" id="nyChip" hidden aria-live="off">🎄 <b id="nyDays">0</b> <span id="nyWord">дн. до НГ</span></div>
     <div class="hdr-r">
       <button class="hdr-btn" id="btnInfo" aria-label="Информация" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <div class="live" id="live" role="status" aria-label="Состояние соединения"><div class="dot"></div><span id="upd" hidden></span></div>
@@ -861,7 +870,7 @@ const flagImg=(code,txt)=>CUR2CC[code]?`<img class="mf" src="https://flagcdn.com
 const ORDER=['EUR','RUB','CNY','TRY','GBP','CHF','PLN','AED','KZT','UAH'];
 let R,H=[],SR={crypto:{},fx:{}},cc=localStorage.cc||'UZ',reg=localStorage.reg||'cis',metric=null,chart;
 // ===== I18N: ru (исходный и запасной), uz, en. Язык: сохранённый -> язык Telegram/браузера -> ru =====
-const I18N={"ui":{"ru":{"nav.rates":"Курсы","nav.crypto":"Крипта","nav.chart":"Рынок","nav.conv":"Конвертер","h.crypto":"Криптовалюты","h.conv":"Конвертер","h.chart":"График","reg.cis":"СНГ","reg.eu":"Европа","c.amount":"Сумма","c.from":"Из","c.to":"В","c.swap":"⇅ Поменять","c.multi":"Та же сумма в других валютах","t.now":"только что","t.ago":"{n} мин назад","s.fresh":"Данные свежие","s.offline":"Нет соединения","s.loading":"Загрузка","i.title":"Информация","i.about":"Курсы валют СНГ и Европы и топ-20 криптовалют. Курсы центральных банков публикуются раз в сутки, поэтому они справочные. Рыночные курсы и крипта обновляются чаще.","i.state":"Состояние","i.crypto":"Крипта","i.fiat":"Фиат","i.file":"Файл сервера","i.live":"в реальном времени","i.poll":"опрос каждые 4 с","i.fiatval":"рыночный курс, каждые 30 с","i.nofin":"Не является финансовым советом.","i.lang":"Язык","m.cb":"ЦБ","m.market":"рыночный","m.src":"Источник:","m.d7":"7 дней","m.inusd":"в долларах","m.auto":"определить автоматически","m.manual":"Страна выбрана вручную","m.detected":"Определили автоматически:","f.tg":"Курсы в Telegram","f.bot":"Бот посчитает любую сумму, пришлёт картинку курсов и сигнал при скачке","f.open":"Открыть бота","f.channel":"Канал","f.share":"Поделиться","f.sources":"Данные: центральные банки (21 страна), ExchangeRate-API, CoinGecko. Для стран без открытого API курс рыночный.","f.nofin":"Не является финансовым советом.","s.copied":"Ссылка скопирована","s.txt":"Курсы валют СНГ и Европы и топ-20 крипты","i.full":"Полный экран","i.theme":"Тема","th.dark":"Тёмная","th.light":"Светлая","th.auto":"Авто","a.title":"Оповещения о цене","a.add":"Добавить оповещение","a.above":"выше","a.below":"ниже","a.empty":"Оповещений нет","a.fired":"Цена достигла","a.hint":"Сработает, пока приложение открыто","a.del":"Удалить"},"uz":{"nav.rates":"Kurslar","nav.crypto":"Kripto","nav.chart":"Bozor","nav.conv":"Konverter","h.crypto":"Kriptovalyutalar","h.conv":"Konverter","h.chart":"Grafik","reg.cis":"MDH","reg.eu":"Yevropa","c.amount":"Summa","c.from":"Qaysi","c.to":"Qaysi","c.swap":"⇅ Almashtirish","c.multi":"Xuddi shu summa boshqa valyutalarda","t.now":"hozirgina","t.ago":"{n} daq. oldin","s.fresh":"Ma'lumotlar yangi","s.offline":"Aloqa yo'q","s.loading":"Yuklanmoqda","i.title":"Ma'lumot","i.about":"MDH va Yevropa valyuta kurslari hamda top-20 kriptovalyuta. Markaziy banklar kurslari kuniga bir marta e'lon qilinadi, shuning uchun ular ma'lumot uchun. Bozor kurslari va kripto tez-tez yangilanadi.","i.state":"Holat","i.crypto":"Kripto","i.fiat":"Fiat","i.file":"Server fayli","i.live":"real vaqtda","i.poll":"har 4 soniyada so'rov","i.fiatval":"bozor kursi, har 30 soniyada","i.nofin":"Moliyaviy maslahat emas.","i.lang":"Til","m.cb":"MB","m.market":"bozor","m.src":"Manba:","m.d7":"7 kun","m.inusd":"dollarda","m.auto":"avtomatik aniqlash","m.manual":"Mamlakat qo'lda tanlangan","m.detected":"Avtomatik aniqlandi:","f.tg":"Telegramdagi kurslar","f.bot":"Bot istalgan summani hisoblaydi, kurslar rasmini va keskin o'zgarishda signal yuboradi","f.open":"Botni ochish","f.channel":"Kanal","f.share":"Ulashish","f.sources":"Ma'lumotlar: markaziy banklar (21 mamlakat), ExchangeRate-API, CoinGecko. Ochiq API bo'lmagan mamlakatlar uchun kurs bozor kursi.","f.nofin":"Moliyaviy maslahat emas.","s.copied":"Havola nusxalandi","s.txt":"MDH va Yevropa valyuta kurslari va top-20 kripto","i.full":"To'liq ekran","i.theme":"Mavzu","th.dark":"Qorong'i","th.light":"Yorug'","th.auto":"Avto","a.title":"Narx ogohlantirishlari","a.add":"Ogohlantirish qo'shish","a.above":"yuqori","a.below":"past","a.empty":"Ogohlantirishlar yo'q","a.fired":"Narx yetdi","a.hint":"Ilova ochiq bo'lganda ishlaydi","a.del":"O'chirish"},"en":{"nav.rates":"Rates","nav.crypto":"Crypto","nav.chart":"Market","nav.conv":"Converter","h.crypto":"Cryptocurrencies","h.conv":"Converter","h.chart":"Chart","reg.cis":"CIS","reg.eu":"Europe","c.amount":"Amount","c.from":"From","c.to":"To","c.swap":"⇅ Swap","c.multi":"Same amount in other currencies","t.now":"just now","t.ago":"{n} min ago","s.fresh":"Data is fresh","s.offline":"No connection","s.loading":"Loading","i.title":"Information","i.about":"CIS and European currency rates and the top 20 cryptocurrencies. Central bank rates are published once a day, so they are for reference. Market rates and crypto update more often.","i.state":"Status","i.crypto":"Crypto","i.fiat":"Fiat","i.file":"Server file","i.live":"real time","i.poll":"polled every 4 s","i.fiatval":"market rate, every 30 s","i.nofin":"Not financial advice.","i.lang":"Language","m.cb":"CB","m.market":"market","m.src":"Source:","m.d7":"7 days","m.inusd":"in dollars","m.auto":"detect automatically","m.manual":"Country chosen manually","m.detected":"Detected automatically:","f.tg":"Rates in Telegram","f.bot":"The bot converts any amount, sends a rates picture and a signal on sharp moves","f.open":"Open the bot","f.channel":"Channel","f.share":"Share","f.sources":"Data: central banks (21 countries), ExchangeRate-API, CoinGecko. Countries without an open API use the market rate.","f.nofin":"Not financial advice.","s.copied":"Link copied","s.txt":"CIS and Europe currency rates and top-20 crypto","i.full":"Full screen","i.theme":"Theme","th.dark":"Dark","th.light":"Light","th.auto":"Auto","a.title":"Price alerts","a.add":"Add alert","a.above":"above","a.below":"below","a.empty":"No alerts","a.fired":"Price reached","a.hint":"Works while the app is open","a.del":"Delete"}},"co":{"ru":{"UZ":"Узбекистан","RU":"Россия","KZ":"Казахстан","UA":"Украина","BY":"Беларусь","AM":"Армения","AZ":"Азербайджан","GE":"Грузия","KG":"Кыргызстан","TJ":"Таджикистан","MD":"Молдова","TM":"Туркменистан","EU":"Еврозона","PL":"Польша","CZ":"Чехия","HU":"Венгрия","RO":"Румыния","BG":"Болгария","CH":"Швейцария","GB":"Британия","SE":"Швеция","NO":"Норвегия","DK":"Дания","RS":"Сербия"},"uz":{"UZ":"O'zbekiston","RU":"Rossiya","KZ":"Qozog'iston","UA":"Ukraina","BY":"Belarus","AM":"Armaniston","AZ":"Ozarbayjon","GE":"Gruziya","KG":"Qirg'iziston","TJ":"Tojikiston","MD":"Moldova","TM":"Turkmaniston","EU":"Yevrozona","PL":"Polsha","CZ":"Chexiya","HU":"Vengriya","RO":"Ruminiya","BG":"Bolgariya","CH":"Shveytsariya","GB":"Britaniya","SE":"Shvetsiya","NO":"Norvegiya","DK":"Daniya","RS":"Serbiya"},"en":{"UZ":"Uzbekistan","RU":"Russia","KZ":"Kazakhstan","UA":"Ukraine","BY":"Belarus","AM":"Armenia","AZ":"Azerbaijan","GE":"Georgia","KG":"Kyrgyzstan","TJ":"Tajikistan","MD":"Moldova","TM":"Turkmenistan","EU":"Eurozone","PL":"Poland","CZ":"Czechia","HU":"Hungary","RO":"Romania","BG":"Bulgaria","CH":"Switzerland","GB":"United Kingdom","SE":"Sweden","NO":"Norway","DK":"Denmark","RS":"Serbia"}}};
+const I18N={"ui":{"ru":{"nav.rates":"Курсы","nav.crypto":"Крипта","nav.chart":"Рынок","nav.conv":"Конвертер","h.crypto":"Криптовалюты","h.conv":"Конвертер","h.chart":"График","reg.cis":"СНГ","reg.eu":"Европа","c.amount":"Сумма","c.from":"Из","c.to":"В","c.swap":"⇅ Поменять","c.multi":"Та же сумма в других валютах","t.now":"только что","t.ago":"{n} мин назад","s.fresh":"Данные свежие","s.offline":"Нет соединения","s.loading":"Загрузка","i.title":"Информация","i.about":"Курсы валют СНГ и Европы и топ-20 криптовалют. Курсы центральных банков публикуются раз в сутки, поэтому они справочные. Рыночные курсы и крипта обновляются чаще.","i.state":"Состояние","i.crypto":"Крипта","i.fiat":"Фиат","i.file":"Файл сервера","i.live":"в реальном времени","i.poll":"опрос каждые 4 с","i.fiatval":"рыночный курс, каждые 30 с","i.nofin":"Не является финансовым советом.","i.lang":"Язык","m.cb":"ЦБ","m.market":"рыночный","m.src":"Источник:","m.d7":"7 дней","m.inusd":"в долларах","m.auto":"определить автоматически","m.manual":"Страна выбрана вручную","m.detected":"Определили автоматически:","f.tg":"Курсы в Telegram","f.bot":"Бот посчитает любую сумму, пришлёт картинку курсов и сигнал при скачке","f.open":"Открыть бота","f.channel":"Канал","f.share":"Поделиться","f.sources":"Данные: центральные банки (21 страна), ExchangeRate-API, CoinGecko. Для стран без открытого API курс рыночный.","f.nofin":"Не является финансовым советом.","s.copied":"Ссылка скопирована","s.txt":"Курсы валют СНГ и Европы и топ-20 крипты","i.full":"Полный экран","i.theme":"Тема","i.winter":"Зимнее оформление","th.dark":"Тёмная","th.light":"Светлая","th.auto":"Авто","a.title":"Оповещения о цене","a.add":"Добавить оповещение","a.above":"выше","a.below":"ниже","a.empty":"Оповещений нет","a.fired":"Цена достигла","a.hint":"Сработает, пока приложение открыто","a.del":"Удалить"},"uz":{"nav.rates":"Kurslar","nav.crypto":"Kripto","nav.chart":"Bozor","nav.conv":"Konverter","h.crypto":"Kriptovalyutalar","h.conv":"Konverter","h.chart":"Grafik","reg.cis":"MDH","reg.eu":"Yevropa","c.amount":"Summa","c.from":"Qaysi","c.to":"Qaysi","c.swap":"⇅ Almashtirish","c.multi":"Xuddi shu summa boshqa valyutalarda","t.now":"hozirgina","t.ago":"{n} daq. oldin","s.fresh":"Ma'lumotlar yangi","s.offline":"Aloqa yo'q","s.loading":"Yuklanmoqda","i.title":"Ma'lumot","i.about":"MDH va Yevropa valyuta kurslari hamda top-20 kriptovalyuta. Markaziy banklar kurslari kuniga bir marta e'lon qilinadi, shuning uchun ular ma'lumot uchun. Bozor kurslari va kripto tez-tez yangilanadi.","i.state":"Holat","i.crypto":"Kripto","i.fiat":"Fiat","i.file":"Server fayli","i.live":"real vaqtda","i.poll":"har 4 soniyada so'rov","i.fiatval":"bozor kursi, har 30 soniyada","i.nofin":"Moliyaviy maslahat emas.","i.lang":"Til","m.cb":"MB","m.market":"bozor","m.src":"Manba:","m.d7":"7 kun","m.inusd":"dollarda","m.auto":"avtomatik aniqlash","m.manual":"Mamlakat qo'lda tanlangan","m.detected":"Avtomatik aniqlandi:","f.tg":"Telegramdagi kurslar","f.bot":"Bot istalgan summani hisoblaydi, kurslar rasmini va keskin o'zgarishda signal yuboradi","f.open":"Botni ochish","f.channel":"Kanal","f.share":"Ulashish","f.sources":"Ma'lumotlar: markaziy banklar (21 mamlakat), ExchangeRate-API, CoinGecko. Ochiq API bo'lmagan mamlakatlar uchun kurs bozor kursi.","f.nofin":"Moliyaviy maslahat emas.","s.copied":"Havola nusxalandi","s.txt":"MDH va Yevropa valyuta kurslari va top-20 kripto","i.full":"To'liq ekran","i.theme":"Mavzu","i.winter":"Qishki bezak","th.dark":"Qorong'i","th.light":"Yorug'","th.auto":"Avto","a.title":"Narx ogohlantirishlari","a.add":"Ogohlantirish qo'shish","a.above":"yuqori","a.below":"past","a.empty":"Ogohlantirishlar yo'q","a.fired":"Narx yetdi","a.hint":"Ilova ochiq bo'lganda ishlaydi","a.del":"O'chirish"},"en":{"nav.rates":"Rates","nav.crypto":"Crypto","nav.chart":"Market","nav.conv":"Converter","h.crypto":"Cryptocurrencies","h.conv":"Converter","h.chart":"Chart","reg.cis":"CIS","reg.eu":"Europe","c.amount":"Amount","c.from":"From","c.to":"To","c.swap":"⇅ Swap","c.multi":"Same amount in other currencies","t.now":"just now","t.ago":"{n} min ago","s.fresh":"Data is fresh","s.offline":"No connection","s.loading":"Loading","i.title":"Information","i.about":"CIS and European currency rates and the top 20 cryptocurrencies. Central bank rates are published once a day, so they are for reference. Market rates and crypto update more often.","i.state":"Status","i.crypto":"Crypto","i.fiat":"Fiat","i.file":"Server file","i.live":"real time","i.poll":"polled every 4 s","i.fiatval":"market rate, every 30 s","i.nofin":"Not financial advice.","i.lang":"Language","m.cb":"CB","m.market":"market","m.src":"Source:","m.d7":"7 days","m.inusd":"in dollars","m.auto":"detect automatically","m.manual":"Country chosen manually","m.detected":"Detected automatically:","f.tg":"Rates in Telegram","f.bot":"The bot converts any amount, sends a rates picture and a signal on sharp moves","f.open":"Open the bot","f.channel":"Channel","f.share":"Share","f.sources":"Data: central banks (21 countries), ExchangeRate-API, CoinGecko. Countries without an open API use the market rate.","f.nofin":"Not financial advice.","s.copied":"Link copied","s.txt":"CIS and Europe currency rates and top-20 crypto","i.full":"Full screen","i.theme":"Theme","i.winter":"Winter theme","th.dark":"Dark","th.light":"Light","th.auto":"Auto","a.title":"Price alerts","a.add":"Add alert","a.above":"above","a.below":"below","a.empty":"No alerts","a.fired":"Price reached","a.hint":"Works while the app is open","a.del":"Delete"}},"co":{"ru":{"UZ":"Узбекистан","RU":"Россия","KZ":"Казахстан","UA":"Украина","BY":"Беларусь","AM":"Армения","AZ":"Азербайджан","GE":"Грузия","KG":"Кыргызстан","TJ":"Таджикистан","MD":"Молдова","TM":"Туркменистан","EU":"Еврозона","PL":"Польша","CZ":"Чехия","HU":"Венгрия","RO":"Румыния","BG":"Болгария","CH":"Швейцария","GB":"Британия","SE":"Швеция","NO":"Норвегия","DK":"Дания","RS":"Сербия"},"uz":{"UZ":"O'zbekiston","RU":"Rossiya","KZ":"Qozog'iston","UA":"Ukraina","BY":"Belarus","AM":"Armaniston","AZ":"Ozarbayjon","GE":"Gruziya","KG":"Qirg'iziston","TJ":"Tojikiston","MD":"Moldova","TM":"Turkmaniston","EU":"Yevrozona","PL":"Polsha","CZ":"Chexiya","HU":"Vengriya","RO":"Ruminiya","BG":"Bolgariya","CH":"Shveytsariya","GB":"Britaniya","SE":"Shvetsiya","NO":"Norvegiya","DK":"Daniya","RS":"Serbiya"},"en":{"UZ":"Uzbekistan","RU":"Russia","KZ":"Kazakhstan","UA":"Ukraine","BY":"Belarus","AM":"Armenia","AZ":"Azerbaijan","GE":"Georgia","KG":"Kyrgyzstan","TJ":"Tajikistan","MD":"Moldova","TM":"Turkmenistan","EU":"Eurozone","PL":"Poland","CZ":"Czechia","HU":"Hungary","RO":"Romania","BG":"Bulgaria","CH":"Switzerland","GB":"United Kingdom","SE":"Sweden","NO":"Norway","DK":"Denmark","RS":"Serbia"}}};
 let UL=(()=>{try{const s=localStorage.lang;if(s&&I18N.ui[s])return s;const l=((window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user&&Telegram.WebApp.initDataUnsafe.user.language_code)||navigator.language||'ru').slice(0,2).toLowerCase();return I18N.ui[l]?l:'ru'}catch(e){return 'ru'}})();
 const t=(k,v)=>{let x=(I18N.ui[UL]&&I18N.ui[UL][k])||I18N.ui.ru[k]||k;if(v)for(const n in v)x=x.replace('{'+n+'}',v[n]);return x};
 const cn=(code,ru)=>(I18N.co[UL]&&I18N.co[UL][code])||ru;
@@ -1300,12 +1309,14 @@ const NET=(()=>{
     <div class="kv"><span>${esc(t('i.file'))}</span><b>${esc(ago())}</b></div>
     <div class="kv"><span>${esc(t('i.lang'))}</span><b class="langs"><button type="button" data-l="ru" class="${UL==='ru'?'on':''}">RU</button><button type="button" data-l="uz" class="${UL==='uz'?'on':''}">UZ</button><button type="button" data-l="en" class="${UL==='en'?'on':''}">EN</button></b></div>
     <div class="kv"><span>${esc(t('i.theme'))}</span><b class="langs" id="thSeg"><button type="button" data-th="dark" class="${TH.mode()==='dark'?'on':''}">${esc(t('th.dark'))}</button><button type="button" data-th="light" class="${TH.mode()==='light'?'on':''}">${esc(t('th.light'))}</button><button type="button" data-th="auto" class="${TH.mode()==='auto'?'on':''}">${esc(t('th.auto'))}</button></b></div>
+    <div class="kv"><span>${esc(t('i.winter'))}</span><b><button type="button" class="sw ${(localStorage.getItem('cr_snow')!=='0')?'on':''}" id="wnBtn" role="switch" aria-checked="${localStorage.getItem('cr_snow')!=='0'}" aria-label="${esc(t('i.winter'))}"><i></i></button></b></div>
     ${FS.can()?`<div class="kv"><span>${esc(t('i.full'))}</span><b><button type="button" class="sw ${FS.on()?'on':''}" id="fsBtn" role="switch" aria-checked="${FS.on()}" aria-label="${esc(t('i.full'))}"><i></i></button></b></div>`:''}
     <button type="button" class="btn shr" id="shareBtn">${esc(t('f.share'))}</button>
     <p style="margin-top:12px">${esc(t('i.nofin'))}</p>`);
   C.onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(l){setLang(l);$('btnInfo').onclick();return}
     const tb=e.target.closest&&e.target.closest('[data-th]');if(tb){TH.set(tb.dataset.th);$('btnInfo').onclick();return}
     if(e.target.closest&&e.target.closest('#fsBtn')){FS.toggle();setTimeout(()=>$('btnInfo').onclick(),350);return}
+    if(e.target.closest&&e.target.closest('#wnBtn')){const on=localStorage.getItem('cr_snow')!=='0';try{localStorage.setItem('cr_snow',on?'0':'1')}catch(_){}$('sheet').style.opacity='.55';setTimeout(()=>location.reload(),140);return}
     if(e.target.id==='shareBtn'){const u=location.origin+location.pathname,tx=t('s.txt');
       try{Telegram.WebApp.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent('https://t.me/Well_Currency_bot')+'&text='+encodeURIComponent(tx))}
       catch(_){try{navigator.share?navigator.share({title:'CIS Rates',text:tx,url:u}):navigator.clipboard.writeText(u).then(()=>{e.target.textContent=t('s.copied')})}catch(__){}}}};
@@ -1863,7 +1874,19 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   const d0=new Date(), M=d0.getMonth()+1, D=d0.getDate();
   const season=(M===12&&D>=20)||(M===1&&D<=14);                 // окно: 20 декабря — 14 января
   let off=false; try{ off=localStorage.getItem('cr_snow')==='0' }catch(e){}   // выключить насовсем: localStorage.cr_snow='0'
-  if(!season||calm||off){ cv.remove(); if(frost) frost.remove(); return; }
+  if(!season||off){ cv.remove(); if(frost) frost.remove(); return; }   // calm: снег остаётся, но не двигается
+
+  // ── чип «до Нового года N дней» в шапке ──
+  (function nyChip(){
+    const chip=document.getElementById('nyChip'), dn=document.getElementById('nyDays'), dw=document.getElementById('nyWord');
+    if(!chip) return;
+    const now=new Date(), ny=new Date(now.getFullYear()+(M===12?1:0),0,1);
+    const days=Math.max(0,Math.ceil((ny-now)/86400000));
+    const narrow=innerWidth<360;   // на узких экранах оставляем только число, чтобы шапка не переполнялась
+    if(days>0){ dn.textContent=days; dw.textContent=narrow?'':'дн. до НГ'; chip.title='До Нового года: '+days+' дн.'; }
+    else { dn.textContent='🎄'; dw.textContent='С Новым годом!'; chip.title='С Новым годом!'; }
+    chip.hidden=false;
+  })();
 
   // ── Сосульки и сугробы: статичный SVG, без анимаций, чтобы не трогать 60 fps ──
   (function winterEdges(){
@@ -1882,6 +1905,10 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   })();
 
   const ctx=cv.getContext('2d',{alpha:true});
+  // дальний план — отдельный canvas: крупные расфокусированные хлопья, медленные, почти прозрачные
+  const far=document.createElement('canvas'); far.id='snowFar'; far.setAttribute('aria-hidden','true');
+  cv.parentNode.insertBefore(far,cv); const fctx=far.getContext('2d',{alpha:true});
+  let farFlakes=[];
   const light=()=>root.getAttribute('data-theme')==='light';
   const intro=()=>root.classList.contains('intro');              // пока идёт заставка, снег крупнее и плотнее
   const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1929,7 +1956,15 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
       g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();
     });
 
-    return {crystal,puff,dot};
+    // мягкое облачко без ядра — для дальнего плана (эффект расфокуса без CSS-фильтров)
+    const soft=S(96,(g,px)=>{
+      const R=px*0.48, gr=g.createRadialGradient(0,0,0,0,0,R);
+      gr.addColorStop(0,c+'0.42)');gr.addColorStop(0.42,c+'0.24)');
+      gr.addColorStop(0.75,c+'0.07)');gr.addColorStop(1,c+'0)');
+      g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+    });
+
+    return {crystal,puff,dot,soft};
   }
 
   function spawn(initial){
@@ -1942,7 +1977,7 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
       vy:(14+(1-z)*46)*(kind==='dot'?1.15:1), vx:rnd(-6,6),
       rot:rnd(0,Math.PI*2), vr:rnd(-0.6,0.6)*(kind==='crystal'?1:0.3),
       sw:rnd(0,Math.PI*2), swA:rnd(6,22)*(1-z*0.5),
-      a:hero?rnd(0.85,1):kind==='dot'?rnd(0.45,0.8):rnd(0.6,0.98)};
+      a:hero?rnd(0.85,1):z<0.34?rnd(0.92,1):kind==='dot'?rnd(0.45,0.8):rnd(0.6,0.98)};
   }
 
   const density=()=>Math.round(Math.min(240,Math.max(95,(W*H)/3000))*(intro()?1.4:1));
@@ -1953,6 +1988,11 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     cv.style.width=W+'px';cv.style.height=H+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    far.width=Math.round(W*dpr);far.height=Math.round(H*dpr);
+    far.style.width=W+'px';far.style.height=H+'px';
+    fctx.setTransform(dpr,0,0,dpr,0,0);
+    const fn=Math.round(Math.min(46,Math.max(22,W*H/16000)));
+    farFlakes=[]; for(let i=0;i<fn;i++) farFlakes.push({x:rnd(-30,W+30),y:rnd(-H,H),s:rnd(14,34),a:rnd(0.16,0.34),vy:rnd(5,15),sw:rnd(0,7),swA:rnd(3,10)});
     target=density();
     if(flakes.length>target) flakes.length=target;
     while(flakes.length<target) flakes.push(spawn(true));
@@ -1963,7 +2003,7 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pOn=true},{passive:true});
 
   function frame(ts){
-    raf=requestAnimationFrame(frame);
+    if(!calm) raf=requestAnimationFrame(frame);
     if(document.hidden) return;
     if(!last) last=ts;
     const dt=Math.min(48,ts-last); last=ts; t+=dt;
@@ -1971,8 +2011,19 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
     if(smooth>30&&target>70&&Math.random()<0.04) target=Math.max(70,Math.round(target*0.85));  // слабый телефон: снега чуть меньше
 
     const wind=Math.sin(t*0.00013)*16+Math.sin(t*0.00047)*7;      // порывы, чтобы падение не было механическим
-    ctx.clearRect(0,0,W,H);
     const S=sprites||(sprites=makeSprites()), k=dt/1000;
+    // ── слой 1: дальний, мягкий и медленный ──
+    fctx.clearRect(0,0,W,H);
+    for(let i=0;i<farFlakes.length;i++){
+      const f=farFlakes[i];
+      f.sw+=k*0.22; f.x+=Math.sin(f.sw)*f.swA*k; f.y+=f.vy*k;
+      if(f.y-f.s>H+20){ f.y=-f.s; f.x=rnd(-30,W+30) }
+      fctx.globalAlpha=f.a; fctx.drawImage(S.soft,f.x-f.s/2,f.y-f.s/2,f.s,f.s);
+    }
+    fctx.globalAlpha=1;
+    if(!far.classList.contains('on')) far.classList.add('on');
+    // ── слои 2 и 3: средний и ближний, чёткие ──
+    ctx.clearRect(0,0,W,H);
     for(let i=0;i<flakes.length;i++){
       const f=flakes[i];
       f.sw+=k*0.9;
@@ -2005,7 +2056,7 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
     for(let i=0;i<flakes.length;i++) if(flakes[i].size>14) flakes[i]=spawn(false);
   }).observe(root,{attributes:true,attributeFilter:['class']});
 
-  resize(); raf=requestAnimationFrame(frame);
+  resize(); if(calm){ frame(performance.now()) } else { raf=requestAnimationFrame(frame) }   // reduce-motion: снег стоит на месте
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
