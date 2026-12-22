@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-PNPJV7D/8AcqEyo1UXfXkzMTO3lm5PMED3Z2xBHhrp0=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-E78u9GKLkIIUNQ7YDkQKDuSybXUWeXdxJdZ71M442Ng=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -1342,7 +1342,7 @@ const NET=(()=>{
     // history/series тяжелее rates.json и меняются только вместе с ним: качаем их при первой загрузке и когда вышла новая порция данных,
     // а не каждые 30 с и не повторно при возврате в приложение
     if(!st.seriesAt||!R||r.updated!==R.updated){
-      const [h,sr]=await Promise.all([req('data/history.json'),req('data/series.json')]);
+      const [h,sr]=await Promise.all([req('../data/history.json'),req('../data/series.json')]);
       if(Array.isArray(h))H=h;if(sr&&sr.crypto)SR=sr;
       if(Array.isArray(h)||(sr&&sr.crypto))st.seriesAt=Date.now()   // отметка ставится только при удачной загрузке, иначе повторим в следующий цикл
     }
