@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-IcrBXQ2XRx1KTvr27SpZnqovmXrrCe9W+89jG7SNRto=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-WU2lcTShFUEibKfMEzhzg7HdPmKsbKpybCulVPkeeAE=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -593,15 +593,17 @@ html[data-theme=light] .nyc{color:#3f6ea8;background:rgba(120,170,235,.12);borde
 #nyEdge{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;contain:layout paint}
 #nyEdge.on{opacity:1}
 #nyEdge svg{display:block;position:absolute}
-#nyEdge .ice{left:0;top:0;width:100%;height:34px}
-#nyEdge .ice path{fill:rgba(222,240,255,.80)}
+#nyIce{position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s ease}
+#nyIce.on{opacity:1}
+#nyIce svg{display:block;width:100%;height:100%}
+#nyIce path{fill:rgba(222,240,255,.72)}
 #nyEdge .bank{bottom:0;width:46vw;max-width:250px;height:38px}
 #nyEdge .bank.l{left:0}
 #nyEdge .bank.r{right:0;transform:scaleX(-1)}
 #nyEdge .bank path{fill:rgba(236,246,255,.62)}
-html[data-theme=light] #nyEdge .ice path{fill:rgba(108,158,220,.72)}
+html[data-theme=light] #nyIce path{fill:rgba(108,158,220,.62)}
 html[data-theme=light] #nyEdge .bank path{fill:rgba(255,255,255,.85);stroke:rgba(150,180,220,.45);stroke-width:1}
-@media (prefers-reduced-motion:reduce){#nyEdge{transition:none}}
+@media (prefers-reduced-motion:reduce){#nyEdge,#nyIce{transition:none}}
 
 </style>
 </head>
@@ -1938,10 +1940,20 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
     let d='M0 0', x=0;
     for(let i=0;i<depths.length;i++){ d+=` L${(x+2).toFixed(1)} 0 L${(x+4.5).toFixed(1)} ${depths[i]} L${(x+7).toFixed(1)} 0`; x+=9 }
     d+=` L${x} 0 Z`;
+    // сосульки — внутри шапки, свисают с её нижней кромки: верх экрана и кнопки остаются чистыми
+    const top=document.getElementById('top');
+    if(top){
+      const ice=document.createElement('div');
+      ice.id='nyIce'; ice.setAttribute('aria-hidden','true');
+      ice.innerHTML=`<svg viewBox="0 0 ${x} 38" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+      top.appendChild(ice);
+      requestAnimationFrame(()=>ice.classList.add('on'));
+      window.__nyIce=ice;
+    }
+    // сугробы — по нижним углам
     const el=document.createElement('div');
     el.id='nyEdge'; el.setAttribute('aria-hidden','true');
-    el.innerHTML=`<svg class="ice" viewBox="0 0 ${x} 38" preserveAspectRatio="none"><path d="${d}"/></svg>
-      <svg class="bank l" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 26 L0 11 C16 4 30 11 46 8 C62 5 76 13 92 9 C104 6 112 8 120 10 L120 26 Z"/></svg>
+    el.innerHTML=`<svg class="bank l" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 26 L0 11 C16 4 30 11 46 8 C62 5 76 13 92 9 C104 6 112 8 120 10 L120 26 Z"/></svg>
       <svg class="bank r" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 26 L0 11 C16 4 30 11 46 8 C62 5 76 13 92 9 C104 6 112 8 120 10 L120 26 Z"/></svg>`;
     document.body.appendChild(el);
     requestAnimationFrame(()=>el.classList.add('on'));
