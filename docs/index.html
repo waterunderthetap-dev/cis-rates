@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-WU2lcTShFUEibKfMEzhzg7HdPmKsbKpybCulVPkeeAE=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-WU2lcTShFUEibKfMEzhzg7HdPmKsbKpybCulVPkeeAE=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-jFBdeIr8kqJ9pVmxVuntyRwnReCN+5s6GA4f9BV0KCo=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -660,6 +660,35 @@ html[data-theme=light] .hero::before{background:radial-gradient(closest-side,rgb
 *{-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
 body{overscroll-behavior-y:contain}
+
+/* ═══ WOW-слой: бегущая строка, кромки, авто-обновление ═══ */
+#ticker{margin:10px 0 2px;height:36px;display:flex;align-items:center;overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#ticker.off{display:none}
+.tk-track{display:flex;gap:8px;white-space:nowrap;will-change:transform;animation:tkRoll 30s linear infinite}
+.tk-track.paused{animation-play-state:paused}
+@keyframes tkRoll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.tk-item{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--tx2);background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+html[data-theme=light] .tk-item{background:rgba(255,255,255,.72);border-color:rgba(40,56,110,.10);color:var(--tx2)}
+.tk-item b{color:var(--tx);font-weight:800}
+.tk-item i{font-style:normal;font-weight:700}
+.tk-item i.u{color:var(--up)} .tk-item i.d{color:var(--dn)}
+
+/* градиентная кромка вокруг главного числа */
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+  background:linear-gradient(140deg,rgba(122,167,255,.55),rgba(255,201,77,.32) 48%,rgba(122,167,255,0) 78%);
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);mask-composite:exclude;opacity:.75}
+
+/* подсветка карточек по направлению курса */
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;left:0;top:14%;bottom:14%;width:2.5px;border-radius:3px;background:var(--acc);opacity:.5;transition:opacity var(--d2)}
+.card.is-u::after{background:var(--up);opacity:.85}
+.card.is-d::after{background:var(--dn);opacity:.85}
+
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
 </style>
 </head>
 <body>
@@ -2224,6 +2253,61 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   function stop(){ if(iv){clearInterval(iv);iv=0} }
   document.addEventListener('visibilitychange',()=>{document.hidden?stop():start()});
   start();
+})();
+</script>
+
+<script>
+/* ═══ WOW-слой: бегущая строка курсов + метки роста/падения ═══ */
+(function(){
+  const feed=document.getElementById('feed'), home=document.getElementById('home');
+  if(!home) return;
+  const tk=document.createElement('div'); tk.id='ticker'; tk.setAttribute('aria-hidden','true');
+  tk.innerHTML='<div class="tk-track" id="tkTrack"></div>';
+  const anchor=document.querySelector('#home .hero');
+  if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(tk,anchor.nextSibling); else home.prepend(tk);
+  const track=tk.querySelector('#tkTrack');
+
+  const clean=t=>String(t||'').replace(/\s+/g,' ').trim();
+  function parse(card){
+    const t=clean(card.innerText).replace(/\n/g,' ');
+    const up=/▲|\+/.test(t), dn=/▼|-/.test(t);
+    const arrow=t.match(/[▲▼]\s*([\d.,\s]+)/);
+    const nums=t.match(/\d[\d\s.,]{2,}/g)||[];
+    const code=(t.match(/\b[A-Z]{3}\b/)||[])[0];
+    const val=nums.sort((a,b)=>b.replace(/\D/g,'').length-a.replace(/\D/g,'').length)[0];
+    return code&&val?{code:code.trim(),val:clean(val),chg:arrow?clean(arrow[1]):'',dir:up?'u':dn?'d':''}:null;
+  }
+  function build(){
+    const cards=[...document.querySelectorAll('#feed .card')];
+    cards.forEach(c=>{ c.classList.remove('is-u','is-d');
+      const t=clean(c.innerText);
+      if(/▲/.test(t)) c.classList.add('is-u'); else if(/▼/.test(t)) c.classList.add('is-d');
+    });
+    const items=cards.map(parse).filter(Boolean).slice(0,14);
+    if(!items.length){ tk.classList.add('off'); return }
+    tk.classList.remove('off');
+    const html=items.map(x=>`<span class="tk-item">${x.code} <b>${x.val}</b>${x.chg?` <i class="${x.dir}">${x.dir==='u'?'▲':'▼'} ${x.chg}</i>`:''}</span>`).join('');
+    track.innerHTML=html+html;   // дублируем для бесшовной прокрутки
+    track.style.animationDuration=Math.max(18,items.length*2.6)+'s';
+  }
+  let n=0;
+  const tick=()=>{ build(); if(++n<12) setTimeout(tick,1500) };   // дождаться, пока приложение отрисует карточки
+  tick();
+  setInterval(build,20000);
+  // пауза при скрытой вкладке
+  document.addEventListener('visibilitychange',()=>track.classList.toggle('paused',document.hidden));
+})();
+</script>
+
+<script>
+/* авто-обновление: ловим свежую сборку и перезагружаемся, чтобы кэш Telegram не держал старое */
+(function(){
+  const ME='20261222-1845';
+  const go=()=>fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
+    if(v&&v.build&&v.build!==ME){ const u=new URL(location.href); u.searchParams.set('v',v.build); location.replace(u.toString()) }
+  }).catch(()=>{});
+  setTimeout(go,2500);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) go() });
 })();
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
