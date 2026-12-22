@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-JfB9so4kW8/8Hrrluu2DIZVzXb0qd5N/CdAoDJpP+co=' 'sha256-rGbDm9PEN0KhfZM637M/IaFI/y989cCDPOhnIiXu9ko=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-lWDNJMAU5Wafh2t4UQQ0dBJ55WkuiWAa3Zn/57HaWII=' 'sha256-xnJEY0iLV570ItG0Fd2nO8uwEyZ5paciTZQy6n48QuI=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-SoCVbx/mI3h5uOqVf8epCGoA0Lkp0zMMjyQH7046CxA=' 'sha256-rGbDm9PEN0KhfZM637M/IaFI/y989cCDPOhnIiXu9ko=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-lWDNJMAU5Wafh2t4UQQ0dBJ55WkuiWAa3Zn/57HaWII=' 'sha256-xnJEY0iLV570ItG0Fd2nO8uwEyZ5paciTZQy6n48QuI=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -585,15 +585,7 @@ html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,
 #snowFar.on{opacity:1}
 /* ---------- ЗИМНИЕ УКРАШЕНИЯ: сугробы по нижним углам ---------- */
 /* Слой декоративный: pointer-events:none, ниже панели навигации, ничего не перекрывает по нажатиям. */
-#nyEdge{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;contain:layout paint}
-#nyEdge.on{opacity:1}
-#nyEdge svg{display:block;position:absolute}
-#nyEdge .bank{bottom:0;width:46vw;max-width:250px;height:38px}
-#nyEdge .bank.l{left:0}
-#nyEdge .bank.r{right:0;transform:scaleX(-1)}
-#nyEdge .bank path{fill:rgba(236,246,255,.62)}
 html[data-theme=light] #nyEdge .bank path{fill:rgba(255,255,255,.85);stroke:rgba(150,180,220,.45);stroke-width:1}
-@media (prefers-reduced-motion:reduce){#nyEdge{transition:none}}
 
 
 /* ═══════════ ПРЕМИАЛЬНЫЙ ПРОХОД ═══════════ */
@@ -1990,19 +1982,6 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   const season=(M===12&&D>=20)||(M===1&&D<=14);                 // окно: 20 декабря — 14 января
   let off=false; try{ off=localStorage.getItem('cr_snow')==='0' }catch(e){}   // выключить насовсем: localStorage.cr_snow='0'
   if(!season||off){ cv.remove(); if(frost) frost.remove(); return; }   // calm: снег остаётся, но не двигается
-
-  // ── Сугробы: статичные SVG в нижних углах, без анимаций ──
-  (function winterEdges(){
-
-    // сугробы — по нижним углам
-    const el=document.createElement('div');
-    el.id='nyEdge'; el.setAttribute('aria-hidden','true');
-    el.innerHTML=`<svg class="bank l" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 26 L0 11 C16 4 30 11 46 8 C62 5 76 13 92 9 C104 6 112 8 120 10 L120 26 Z"/></svg>
-      <svg class="bank r" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 26 L0 11 C16 4 30 11 46 8 C62 5 76 13 92 9 C104 6 112 8 120 10 L120 26 Z"/></svg>`;
-    document.body.appendChild(el);
-    requestAnimationFrame(()=>el.classList.add('on'));
-    window.__nyEdge=el;
-  })();
 
   const ctx=cv.getContext('2d',{alpha:true});
   // дальний план — отдельный canvas: крупные расфокусированные хлопья, медленные, почти прозрачные
