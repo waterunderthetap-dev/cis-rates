@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-iLGBN9qGkyhBFpxKXpFldegYLBGTUhhFXS/nE2AM6q8=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-iLGBN9qGkyhBFpxKXpFldegYLBGTUhhFXS/nE2AM6q8=' 'sha256-de1BcJzpVzSpLV4bAolvz1fyWdfnY6eqNycUNwxdE6s=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -682,12 +682,10 @@ body{overscroll-behavior-y:contain}
   opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;line-height:1.4}
 #crToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ── Снежные шапки на всех блоках: один слой, без фильтров ── */
-:is(.card,.glass,.box,.list,.cta,.hero-card,.res,.swap,.multi>div,.mrow,.tab,.hdr-btn,[class*=flag],[class*=chip],[class*=pill],nav,#nav){position:relative}
-html[data-winter="1"] :is(.card,.glass,.box,.list,.cta,.hero-card,.res,.swap,.multi>div,.mrow,.tab,.hdr-btn,[class*=flag],[class*=chip],[class*=pill],nav,#nav)::after{content:"";position:absolute;left:0;right:0;top:0;height:11px;border-radius:inherit;pointer-events:none;z-index:3;
+.snowcap{position:absolute;left:0;right:0;top:-1px;height:11px;border-radius:inherit;pointer-events:none;z-index:3;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='118' height='11' viewBox='0 0 118 11'%3E%3Cpath d='M0 11 C10 4 20 8 30 5 C40 2 50 8 60 5 C70 2 80 8 90 5 C100 2 110 7 118 4 L118 11 Z' fill='%23ffffff' fill-opacity='.92'/%3E%3C/svg%3E") repeat-x top/118px 11px;opacity:.42;transition:opacity .3s ease}
-html[data-winter="1"][data-theme=light] :is(.card,.glass,.box,.list,.cta,.hero-card,.res,.swap,.multi>div,.mrow,.tab,.hdr-btn,[class*=flag],[class*=chip],[class*=pill],nav,#nav)::after{opacity:.7}
-@media (prefers-reduced-motion:reduce){html[data-winter="1"] :is(.card,.glass,.box,.list,.cta,.hero-card,.res,.swap,.multi>div,.mrow,.tab,.hdr-btn,[class*=flag],[class*=chip],[class*=pill],nav,#nav)::after{transition:none}}
+html[data-theme=light] .snowcap{opacity:.7}
+@media (prefers-reduced-motion:reduce){.snowcap{transition:none}}
 </style>
 </head>
 <body>
@@ -2314,5 +2312,6 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>try{if(localStorage.getItem('cr_snow')==='0'){var _le=document.getElementById('hdrEarth');if(_le){_le.src='assets/logo-earth-160.webp'}}}catch(e){}</script>
+<script>(function(){function c(){if(document.documentElement.dataset.winter!=='1')return;var els=document.querySelectorAll('.card,.glass,.box,.list,.cta,.hero-card,.res,.swap,.multi>div,.mrow,.tab,.hdr-btn,[class*=flag],[class*=chip],[class*=pill],nav,#nav');for(var i=0;i<els.length;i++){var e=els[i];if(e.querySelector(':scope > .snowcap'))continue;var s=document.createElement('span');s.className='snowcap';s.setAttribute('aria-hidden','true');e.appendChild(s)}}c();setTimeout(c,700);setTimeout(c,1800);setInterval(c,2000)})();</script>
 </body>
 </html>
