@@ -1,6 +1,5 @@
 import { FLAG, OFF, rate, convert, toUSD } from './rates.js';
 import { ALERT_CHANNEL, APP_URL } from './config.js';
-import { skin, THEME_NAMES, THEME_IDS } from './theme.js';
 
 export const fmt = (n, d) => {
   if (n == null || isNaN(n)) return '—';
@@ -54,34 +53,22 @@ export const upd = R => {
 const BACK = [btn('« Меню', 'menu')];
 const esc = s => String(s).replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
 
-export function menu(R, cc, name, sk) {
-  sk = sk || skin('off');
+export function menu(R, cc, name) {
   const c = R.countries[cc], r = rate(R, cc, 'USD') || { r: 1, d: 0, src: '' };
-  const rows = [[ico({ text: '🌐 Открыть Info Wallet', web_app: { url: APP_URL } })],
-    [btn('💵 Курс валют', 'cur'), btn('🎯 Подбор', 'pick')],
-    [btn('₿ Крипта', 'cry:0'), btn('🗂 Каталог', 'cat:cis')],
-    [btn('💱 Конвертер', 'conv'), btn('🔔 Алерты', 'alerts')],
-    [btn('🌍 Моя страна', 'ctry'), btn('ℹ️ О боте', 'about')]];
-  // новогодние кнопки появляются только в праздничное окно, обычные экраны не меняются
-  rows.push(sk.inWindow ? [btn('🎄 Тема', 'theme'), btn('🎁 Адвент', 'adv')] : [btn('🎄 Тема', 'theme')]);
-  rows.push([btn('🖼 Картинка', 'img'), ico({ text: '📢 Наш канал', url: `https://t.me/${ALERT_CHANNEL}` })]);
-  const L = [sk.head];
-  if (sk.deco) L.push(sk.deco);
-  L.push('');
-  if (name) L.push(sk.greet(esc(name)));
-  L.push(`${c.flag} ${c.name}: <b>1 USD = ${fmt(r.r)} ${c.sym}</b> ${arrow(r.d)}`,
-    `<i>${r.src} · ${upd(R)}</i>`, '', 'Выбери раздел 👇');
-  return [L.join('\n'), kb(rows)];
+  return [`⭐ <b>CIS Rates</b> — курсы СНГ и Европы 24/7\n${name ? `Привет, ${esc(name)}! 👋\n` : ''}\n${c.flag} ${c.name}: <b>1 USD = ${fmt(r.r)} ${c.sym}</b> ${arrow(r.d)}\n<i>${r.src} · ${upd(R)}</i>\n\nВыбери раздел 👇`,
+    kb([[ico({ text: '🌐 Открыть Info Wallet', web_app: { url: APP_URL } })],
+        [btn('💵 Курс валют', 'cur'), btn('🎯 Подбор', 'pick')],
+        [btn('₿ Крипта', 'cry:0'), btn('🗂 Каталог', 'cat:cis')],
+        [btn('💱 Конвертер', 'conv'), btn('🔔 Алерты', 'alerts')],
+        [btn('🌍 Моя страна', 'ctry'), btn('ℹ️ О боте', 'about')],
+        ...(ny().inWindow ? [[btn('🎁 Адвент', 'adv')]] : []),
+        [btn('🖼 Картинка', 'img'), ico({ text: '📢 Наш канал', url: `https://t.me/${ALERT_CHANNEL}` })]])];
 }
 
-export function cur(R, cc, sk) {
-  sk = sk || skin('off');
-  const c = R.countries[cc], L = []; let src = '';
-  if (sk.top) L.push(sk.top, '');
-  L.push(`${c.flag} <b>${c.name}</b> · сколько стоит в ${c.sym}\n`);
+export function cur(R, cc) {
+  const c = R.countries[cc], L = [`${c.flag} <b>${c.name}</b> · сколько стоит в ${c.sym}\n`]; let src = '';
   for (const x of OFF) { const r = rate(R, cc, x); if (!r) continue; src ||= r.src;
-    L.push(`${FLAG[x] || ''} <b>${x}</b>  ${fmt(r.r)} ${arrow(r.d)}${r.d ? ' ' + Math.abs(r.d).toFixed(2) : ''}${sk.pair}`); }
-  if (sk.bottom) L.push('', sk.bottom);
+    L.push(`${FLAG[x] || ''} <b>${x}</b>  ${fmt(r.r)} ${arrow(r.d)}${r.d ? ' ' + Math.abs(r.d).toFixed(2) : ''}`); }
   L.push(`\n<i>${src} · ${upd(R)}</i>`);
   return [L.join('\n'), kb([[btn('🌍 Другая страна', 'ctry')], [btn('🔄 Обновить', 'cur'), BACK[0]]])];
 }
@@ -160,60 +147,6 @@ export const about = () => ['⭐ <b>CIS Rates</b>\n\n• 24 страны: СНГ
 export const alertsScreen = () => [`🔔 <b>Сигналы о скачках курса</b>\n\nПодпишись на наш канал: бот публикует там мгновенные сигналы, когда USD в СНГ меняется ≥0.3% или BTC/ETH/TON/SOL ≥3%.\n\nУведомления приходят всем подписчикам канала, настраивать ничего не нужно.`,
   { inline_keyboard: [[ico({ text: '📢 Открыть канал', url: `https://t.me/${ALERT_CHANNEL}` })], [btn('« Меню', 'menu')]] }];
 
-// ── Новогодние экраны: тема и адвент-календарь ───────────────────────────────
-// Оба экрана только читают готовые курсы (R) и ничего не меняют в расчётах.
-
-export function themeScreen(curId) {
-  const sk = skin(curId);
-  const now = THEME_NAMES[sk.auto ? 'auto' : sk.id] || THEME_NAMES.off;
-  const L = ['🎄 <b>Новогоднее оформление</b>', '',
-    'Меняются только шапка и подписи. Курсы, кнопки и данные остаются прежними.', '',
-    `Сейчас: <b>${now}</b>${sk.auto ? ` · в деле ${sk.name}` : ''}`];
-  if (sk.inWindow) L.push(`До Нового года: <b>${sk.daysToNY} дн.</b>`);
-  L.push('', '<i>Авто включает новогоднюю тему с 20 декабря по 14 января.</i>');
-  const rows = [[btn('🎄 Гирлянда', 'th:garland'), btn('❄️ Мороз', 'th:frost')],
-    [btn('🎞 Ретро', 'th:retro'), btn('☃️ Снеговик', 'th:snowman')],
-    [btn('🎁 Адвент', 'th:advent')],
-    [btn('🔄 Авто', 'th:auto'), btn('Обычная', 'th:off')]];
-  return [L.join('\n'), kb([...rows, BACK])];
-}
-
-// Восемь окошек: 24–31 декабря. Внутри — маленький бонус из тех же курсов.
-const ADVENT = [
-  { t: 'Снежный обзор', f: (R, cc) => { const c = R.countries[cc], r = rate(R, cc, 'USD') || { r: null, d: 0 };
-    return `Твоя страна: ${c.flag} <b>1 USD = ${fmt(r.r)} ${c.sym}</b> ${arrow(r.d)}`; } },
-  { t: 'Крипто-ёлка', f: R => { const top = [...R.crypto].sort((a, b) => b.ch24h - a.ch24h).slice(0, 3);
-    return 'Самые резвые за 24 часа:\n' + top.map((x, i) => `${i + 1}. <b>${x.sym}</b> ${sgn(x.ch24h)}`).join('\n'); } },
-  { t: 'Ёлочный шарик', f: (R, cc) => { const c = R.countries[cc], v = convert(R, 1, 'BTC', c.cur, cc);
-    return v ? `1 <b>BTC</b> = <b>${fmt(v)} ${c.sym}</b>` : 'Крипта сегодня отдыхает 🎅'; } },
-  { t: 'Мандарин', f: (R, cc) => { const c = R.countries[cc];
-    return `1 000 ${c.sym} ≈ <b>$${fmt(convert(R, 1000, c.cur, 'USD', cc))}</b> ≈ <b>€${fmt(convert(R, 1000, c.cur, 'EUR', cc))}</b>`; } },
-  { t: 'Снежинка дня', f: R => { const x = R.crypto[new Date().getUTCDate() % R.crypto.length];
-    return `Снежинка выбрала <b>${x.name}</b> (${x.sym}): <b>$${fmt(x.usd)}</b> · 24ч ${sgn(x.ch24h)}`; } },
-  { t: 'Обратный отсчёт', f: (R, cc, sk) => { const c = R.countries[cc], r = rate(R, cc, 'USD') || { r: null };
-    return `До Нового года <b>${sk.daysToNY} дн.</b>\n${c.flag} 1 USD = <b>${fmt(r.r)} ${c.sym}</b>`; } },
-  { t: 'Подарок', f: (R, cc) => { const reg = R.countries[cc].region;
-    const list = Object.entries(R.countries).filter(([, c]) => c.region === reg && c.cur !== 'USD').slice(0, 4)
-      .map(([k, c]) => `${c.flag} ${fmt(convert(R, 100, 'USD', c.cur, k))} ${c.sym}`);
-    return `100 USD у соседей:\n` + list.join(' · '); } },
-  { t: 'Финал', f: (R, cc) => { const c = R.countries[cc], r = rate(R, cc, 'USD') || { r: null }, b = R.crypto[0];
-    return `С Новым годом! 🎆\n${c.flag} 1 USD = <b>${fmt(r.r)} ${c.sym}</b>${b ? `\nТоп-крипта: <b>${b.sym}</b> $${fmt(b.usd)}` : ''}`; } },
-];
-
-export function advent(R, day, cc, sk) {
-  sk = sk || skin('auto');
-  const open = sk.adventOpen, n = Math.max(0, Math.min(8, day || 0));
-  const L = ['🎁 <b>Новогодний адвент</b>', '', `До Нового года: <b>${sk.daysToNY} дн.</b>`,
-    open ? `Открыто окон: <b>${open} из 8</b>` : 'Первое окно откроется 24 декабря', ''];
-  if (!n) L.push('Выбери окошко 👇');
-  else if (n > open) L.push(`🔒 Окно ${n} ещё закрыто: откроется ${23 + n} декабря.`);
-  else { const a = ADVENT[n - 1]; L.push(`<b>Окно ${n} · ${a.t}</b>`, '', a.f(R, cc, sk), '', 'Загадай желание 🎇'); }
-  const rows = []; let row = [];
-  for (let i = 1; i <= 8; i++) { row.push(btn(i <= open ? `🎁 Окно ${i}` : `🔒 ${i}`, 'adv:' + i)); if (row.length === 2) { rows.push(row); row = []; } }
-  if (row.length) rows.push(row);
-  return [L.join('\n'), kb([...rows, BACK])];
-}
-
 // парсер «500 usd», «$500», «100 евро в рубли», «1.000,50 eur»
 const ALIAS = {};
 const add = (code, ...words) => words.forEach(w => ALIAS[w] = code);
@@ -257,3 +190,50 @@ export function parse(text) {
   return { amt, src, dst: dst && dst !== src ? dst : null };
 }
 export { convert, norm };
+
+// ── Адвент-календарь: 8 окошек, 24–31 декабря ───────────────────────────────
+// Только читает готовые курсы (R): расчёты, кнопки и данные не меняются.
+const DAY = 86400000;
+export function ny(now = new Date()) {
+  const m = now.getUTCMonth() + 1, d = now.getUTCDate(), y = now.getUTCFullYear();
+  const inWindow = (m === 12 && d >= 20) || (m === 1 && d <= 14);
+  const year = m === 12 ? y + 1 : y;
+  const daysToNY = Math.max(0, Math.ceil((Date.UTC(year, 0, 1) - now.getTime()) / DAY));
+  const open = m === 12 ? Math.max(0, Math.min(8, d - 23)) : 0;      // окна 1..8 = 24..31 декабря
+  return { m, d, y, year, inWindow, daysToNY, open };
+}
+
+const ADVENT = [
+  { t: 'Снежный обзор', f: (R, cc) => { const c = R.countries[cc], r = rate(R, cc, 'USD') || { r: null, d: 0 };
+    return `Твоя страна: ${c.flag} <b>1 USD = ${fmt(r.r)} ${c.sym}</b> ${arrow(r.d)}`; } },
+  { t: 'Крипто-ёлка', f: R => { const top = [...R.crypto].sort((a, b) => b.ch24h - a.ch24h).slice(0, 3);
+    return 'Самые резвые за 24 часа:\n' + top.map((x, i) => `${i + 1}. <b>${x.sym}</b> ${sgn(x.ch24h)}`).join('\n'); } },
+  { t: 'Ёлочный шарик', f: (R, cc) => { const c = R.countries[cc], v = convert(R, 1, 'BTC', c.cur, cc);
+    return v ? `1 <b>BTC</b> = <b>${fmt(v)} ${c.sym}</b>` : 'Крипта сегодня отдыхает 🎅'; } },
+  { t: 'Мандарин', f: (R, cc) => { const c = R.countries[cc];
+    return `1 000 ${c.sym} ≈ <b>$${fmt(convert(R, 1000, c.cur, 'USD', cc))}</b> ≈ <b>€${fmt(convert(R, 1000, c.cur, 'EUR', cc))}</b>`; } },
+  { t: 'Снежинка дня', f: R => { const x = R.crypto[new Date().getUTCDate() % R.crypto.length];
+    return `Снежинка выбрала <b>${x.name}</b> (${x.sym}): <b>$${fmt(x.usd)}</b> · 24ч ${sgn(x.ch24h)}`; } },
+  { t: 'Обратный отсчёт', f: (R, cc) => { const s = ny(), c = R.countries[cc], r = rate(R, cc, 'USD') || { r: null };
+    return `До Нового года <b>${s.daysToNY} дн.</b>\n${c.flag} 1 USD = <b>${fmt(r.r)} ${c.sym}</b>`; } },
+  { t: 'Подарок', f: (R, cc) => { const reg = R.countries[cc].region;
+    const list = Object.entries(R.countries).filter(([, c]) => c.region === reg && c.cur !== 'USD').slice(0, 4)
+      .map(([k, c]) => `${c.flag} ${fmt(convert(R, 100, 'USD', c.cur, k))} ${c.sym}`);
+    return `100 USD у соседей:\n` + list.join(' · '); } },
+  { t: 'Финал', f: (R, cc) => { const c = R.countries[cc], r = rate(R, cc, 'USD') || { r: null }, b = R.crypto[0];
+    return `С Новым годом! 🎆\n${c.flag} 1 USD = <b>${fmt(r.r)} ${c.sym}</b>${b ? `\nТоп-крипта: <b>${b.sym}</b> $${fmt(b.usd)}` : ''}`; } },
+];
+
+export function advent(R, day, cc) {
+  const s = ny(), open = s.open, n = Math.max(0, Math.min(8, day || 0));
+  if (!s.inWindow) return ['🎁 <b>Новогодний адвент</b>\n\nКалендарь откроется 20 декабря.', kb([BACK])];
+  const L = ['🎁 <b>Новогодний адвент</b>', '', `До Нового года: <b>${s.daysToNY} дн.</b>`,
+    open ? `Открыто окон: <b>${open} из 8</b>` : 'Первое окно откроется 24 декабря', ''];
+  if (!n) L.push('Выбери окошко 👇');
+  else if (n > open) L.push(`🔒 Окно ${n} ещё закрыто: откроется ${23 + n} декабря.`);
+  else { const a = ADVENT[n - 1]; L.push(`<b>Окно ${n} · ${a.t}</b>`, '', a.f(R, cc), '', 'Загадай желание 🎇'); }
+  const rows = []; let row = [];
+  for (let i = 1; i <= 8; i++) { row.push(btn(i <= open ? `🎁 Окно ${i}` : `🔒 ${i}`, 'adv:' + i)); if (row.length === 2) { rows.push(row); row = []; } }
+  if (row.length) rows.push(row);
+  return [L.join('\n'), kb([...rows, BACK])];
+}

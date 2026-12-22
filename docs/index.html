@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-DrS7Di+bhJCf2H8STSVduO34gpthwDcFGKLp9y/rt88=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-Pxb4qpKZ40EuaKDVPorSoEJpCU/xgUhgKbAfjaKpmkA=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zoqW4mF31TkIBZAFG7v+Y/qTXRFJFHJIxfnN0qHNA9Q=' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -83,11 +83,11 @@ img{display:block}
 
 /* ---------- ЗАСТАВКА: одна Земля летит в шапку и остаётся логотипом ---------- */
 html.intro #hdrEarth{visibility:hidden}
-#intro{position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(125% 85% at 50% 36%,#33486d 0%,#28375a 45%,#232e3d 100%);opacity:1;overflow:hidden}
+#intro{position:fixed;inset:0;z-index:200;pointer-events:none;background:radial-gradient(120% 80% at 50% 38%,#0a1430 0%,#060a18 55%,#03050c 100%);opacity:1;overflow:hidden}
 html[data-theme=light] #intro{background:radial-gradient(120% 80% at 50% 38%,#f6f9ff 0%,#e9effb 60%,#dfe7f7 100%)}
 #introSpin{position:fixed;left:0;top:0;z-index:203;border-radius:50%;display:block;pointer-events:none;opacity:0}
 #introEarth{position:fixed;left:0;top:0;z-index:202;border-radius:50%;object-fit:cover;display:block;transform-origin:top left;will-change:transform;pointer-events:none;user-select:none;-webkit-user-drag:none}
-#introSky{display:none}
+#introSky{position:absolute;inset:-2%;pointer-events:none;background:url(assets/sky.jpg) center/cover no-repeat;opacity:0;transition:opacity .9s ease;will-change:transform}
 #introSky.on{opacity:1;animation:skyDrift 40s ease-in-out infinite alternate}
 @keyframes skyDrift{from{transform:translate3d(-8px,6px,0) scale(1.03)}to{transform:translate3d(8px,-6px,0) scale(1.03)}}
 html[data-theme=light] #introSky{display:none}
@@ -100,10 +100,9 @@ html[data-theme=light] #introSky{display:none}
 @keyframes sndPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 html[data-theme=light] #introSnd{display:none}
 .cn{position:absolute;left:0;top:0;border-radius:50%;opacity:0;will-change:transform,opacity;contain:layout paint;backface-visibility:hidden;--gl:170,200,255}
-.cn::before{content:"";position:absolute;inset:-34%;border-radius:50%;z-index:-1;
-  background:radial-gradient(closest-side,rgba(255,255,255,.26) 0%,rgba(var(--gl),.5) 42%,rgba(var(--gl),.12) 72%,transparent 100%)}
-.cn img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 6px 16px rgba(2,4,18,.55)}
-#introTitle{position:fixed;left:0;right:0;z-index:201;text-align:center;pointer-events:none;color:#f5f7ff;display:none}
+.cn::before{content:"";position:absolute;inset:-26%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--gl),.55),rgba(var(--gl),.16) 55%,transparent 100%);filter:none;z-index:-1}
+.cn img{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 8px 20px rgba(2,4,18,.6)}
+#introTitle{position:fixed;left:0;right:0;z-index:201;text-align:center;pointer-events:none;color:#f5f7ff;opacity:0}
 #introTitle b{display:block;font:800 22px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:.02em}
 #introTitle span{display:block;margin-top:7px;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;color:rgba(190,212,255,.78);letter-spacing:.06em;text-transform:uppercase}
 #introStars{position:absolute;inset:-3%;pointer-events:none}
@@ -117,9 +116,10 @@ html[data-theme=light] #introSnd{display:none}
 @keyframes stTw{0%,100%{opacity:1}50%{opacity:.55}}
 html[data-theme=light] #introStars{opacity:0}
 @media (prefers-reduced-motion:reduce){#introStars i{animation:none}}
-#introBar{position:fixed;left:50%;width:min(88vw,520px);height:6px;margin-left:calc(min(88vw,520px)/-2);z-index:201;border-radius:99px;pointer-events:none;background:rgba(140,180,255,.16);box-shadow:0 0 24px rgba(80,140,255,.18) inset;overflow:hidden}
-#introBar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;border-radius:inherit;background:linear-gradient(90deg,#3f7dff,#8fbcff 60%,#d8e9ff);box-shadow:0 0 14px rgba(120,175,255,.75);will-change:transform}
-#introPct{position:fixed;left:50%;width:min(88vw,520px);margin-left:calc(min(88vw,520px)/-2);z-index:201;display:none;justify-content:space-between;align-items:baseline;font:600 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.1em;color:rgba(200,222,255,.92);pointer-events:none;text-transform:uppercase}
+#introBar{position:fixed;left:50%;width:min(88vw,520px);height:14px;margin-left:calc(min(88vw,520px)/-2);z-index:201;border-radius:99px;pointer-events:none;
+  border:1px solid rgba(140,185,255,.5);background:rgba(120,170,255,.10);overflow:hidden;box-shadow:0 0 18px rgba(70,120,255,.25)}
+#introBar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;border-radius:inherit;background:linear-gradient(90deg,#3a78ff,#9cc4ff);will-change:transform}
+#introPct{position:fixed;left:50%;width:min(88vw,520px);margin-left:calc(min(88vw,520px)/-2);z-index:201;display:flex;justify-content:space-between;align-items:baseline;font:600 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.1em;color:rgba(200,222,255,.92);pointer-events:none;text-transform:uppercase}
 #introPct b{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 html[data-theme=light] #introBar{border-color:rgba(47,107,255,.45);background:rgba(47,107,255,.08);box-shadow:none}
 html[data-theme=light] #introPct{color:rgba(13,19,48,.72)}
@@ -548,67 +548,28 @@ html[data-theme=light].lite .seg,html[data-theme=light].lite .hdr-btn{background
   background:linear-gradient(180deg,rgba(198,224,255,.14),rgba(198,224,255,.05) 45%,rgba(198,224,255,0))}
 html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,205,.13),rgba(96,140,205,.05) 45%,rgba(96,140,205,0))}
 #snowFrost.on{opacity:1}
-
-/* ---------- ЗЕМЛЯ В ШАПКЕ САНТЫ: картинка с прозрачным фоном, шапка выступает за круг ---------- */
-#introEarth{border-radius:0;object-fit:contain;filter:drop-shadow(0 0 26px rgba(110,170,255,.35)) drop-shadow(0 10px 26px rgba(0,0,0,.45))}
-.earth{border-radius:0;object-fit:contain;box-shadow:none;filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}
-/* лёгкое «дыхание» на заставке: масштаб и свечение, без вращения */
-@keyframes earthBreath{0%,100%{filter:drop-shadow(0 0 22px rgba(110,170,255,.30)) drop-shadow(0 10px 26px rgba(0,0,0,.45))}50%{filter:drop-shadow(0 0 40px rgba(130,185,255,.55)) drop-shadow(0 10px 26px rgba(0,0,0,.45))}}
-html.intro #introEarth{animation:earthBreath 3.2s ease-in-out infinite}
-html.intro.sp #introEarth:not(.fly){opacity:0}                                   /* пока вращается шейдерная Земля, статичная картинка с шапкой скрыта, шапка идёт отдельным слоем */
-html.intro #introEarth.fly{opacity:1}
-
-/* ---------- ВИДЕО-ЗАСТАВКА: Земля в шапке Санты (вертикальная версия 1080x1920) ---------- */
-#introVid{position:absolute;left:0;top:0;width:1080px;height:1920px;max-width:none;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none;z-index:0;background:transparent;
-  -webkit-mask-image:radial-gradient(closest-side,#000 78%,rgba(0,0,0,.5) 90%,transparent 100%);
-  mask-image:radial-gradient(closest-side,#000 78%,rgba(0,0,0,.5) 90%,transparent 100%)}
-#introVid.on{opacity:1}
-html.vid #introSky,html.vid #introStars{display:none}
-html.vid #introGlow{z-index:-1}                                          /* свечение под видео: вокруг планеты мягкий ореол, шва не видно */
-html.vid.intro #introEarth{opacity:0;animation:none}                     /* пока идёт видео, Земля из видео; картинка в шапке появляется на самом полёте */
-html.vid.intro #introEarth.fly{opacity:1}
-
-/* шапка Санты поверх вращающейся Земли: отдельный слой, вращение шейдера её не трогает */
-#introHat{position:fixed;left:0;top:0;z-index:204;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .5s ease;filter:brightness(.96) saturate(1.02) drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.4))}
-#introHat.on{opacity:1}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas><div id="snowFrost" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline webkit-playsinline preload="auto" poster="assets/intro-earth.jpg" disablepictureinpicture><source src="assets/intro-earth.mp4" type="video/mp4"><source src="assets/intro-earth.webm" type="video/webm"></video><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-hat-1024.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><img id="introHat" src="assets/hat-santa.webp" alt="" decoding="async" draggable="false" aria-hidden="true"><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
+<div id="intro" aria-hidden="true"><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-512.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
 <div class="bg" aria-hidden="true"></div>
 <script>
 // ===== заставка: ОДНА Земля. Большая по центру, затем та же картинка улетает на место логотипа в шапке =====
 (function(){
   const root=document.documentElement,intro=document.getElementById('intro'),fly=document.getElementById('introEarth'),glow=document.getElementById('introGlow'),bar=document.getElementById('introBar'),pct=document.getElementById('introPct'),fill=bar&&bar.firstElementChild;
   let real=null;                                                  // настоящий значок появляется в DOM позже этого скрипта: ищем его после разбора страницы
-  const done=()=>{try{sndStop()}catch(e){}try{const v=document.getElementById('introVid');if(v){v.pause();v.removeAttribute('src');v.load()}}catch(e){}root.classList.remove('intro');if(real)real.style.visibility='';if(intro)intro.remove();try{sessionStorage.cr_intro='1'}catch(e){}window.__introDone=1};
+  const done=()=>{try{sndStop()}catch(e){}root.classList.remove('intro');if(real)real.style.visibility='';if(intro)intro.remove();try{sessionStorage.cr_intro='1'}catch(e){}window.__introDone=1};
   if(!root.classList.contains('intro')||!intro||!fly){done();return}
   window.__introStart=performance.now();
   const vw=()=>innerWidth,vh=()=>innerHeight;
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const cal0=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // крупный размер: 56% меньшей стороны, но не больше 280 и не меньше 160
-  const size=()=>Math.round(Math.min(340,Math.max(170,Math.min(vw(),vh())*.70)));
-  function place(){
-    const by=Math.round(vh()*.83);bar.style.top=by+'px';pct.style.top=(by-22)+'px';
-    if(root.classList.contains('vid')){placeVid();return}                                // Земля из видео: место и размер задаёт planetBox()
-    const S=size();fly.style.width=fly.style.height=S+'px';fly.style.left=Math.round((vw()-S)/2)+'px';fly.style.top=Math.round(vh()*.468-S/2)+'px';
-    const G=Math.round(S*1.7);glow.style.width=glow.style.height=G+'px';glow.style.left=Math.round((vw()-G)/2)+'px';glow.style.top=Math.round(vh()*.468-G/2)+'px'}
-  // ---- одна геометрия для всего: диаметр Земли, размер и место видео, центр планеты на экране ----
-  // Земля в кадре видео — 780 px из 1080 по ширине и центр на 50%/51% кадра.
-  const PLANET_D=()=>Math.min(vw()*.70,vh()*.56,500);                    // планета 58% ширины: остаётся место орбите, ни одна монета не режется
-  function planetBox(){const W=vw(),H=vh(),D=PLANET_D(),k=Math.max(W/1080,H/1920),s=D/(780*k);
-    return {D:D,k:k,s:s,vw:1080*k*s,vh:1920*k*s,cx:W/2,cy:H/2}}
-  function vidPlace(){const b=planetBox(),v=document.getElementById('introVid');
-    if(v){v.style.width=Math.round(b.vw)+'px';v.style.height=Math.round(b.vh)+'px';
-      v.style.left=Math.round(b.cx-b.vw*.5)+'px';v.style.top=Math.round(b.cy-b.vh*.51)+'px'}   // центр Земли кадра = центр экрана
-    if(glow){const G=Math.round(b.D*1.95);glow.style.width=glow.style.height=G+'px';glow.style.left=Math.round(b.cx-G/2)+'px';glow.style.top=Math.round(b.cy-G/2)+'px'}
-    return b}
-  function placeVid(){if(!document.documentElement.classList.contains('vid'))return;const b=planetBox();
-    fly.style.width=fly.style.height=Math.round(b.D)+'px';
-    fly.style.left=Math.round(b.cx-b.D/2)+'px';fly.style.top=Math.round(b.cy-b.D/2)+'px'}
-  vidPlace();
+  const size=()=>Math.round(Math.min(320,Math.max(170,Math.min(vw(),vh())*.62)));
+  function place(){const S=size();fly.style.width=fly.style.height=S+'px';fly.style.left=Math.round((vw()-S)/2)+'px';fly.style.top=Math.round(vh()*.42-S/2)+'px';
+    const by=Math.round(vh()-Math.max(64,vh()*.1)-14);bar.style.top=by+'px';pct.style.top=(by-22)+'px';
+    const G=Math.round(S*1.7);glow.style.width=glow.style.height=G+'px';glow.style.left=Math.round((vw()-G)/2)+'px';glow.style.top=Math.round(vh()*.42-G/2)+'px'}
   place();
   const wait=p=>Promise.race([p,sleep(2500)]);
 /* Реалистичная Земля на WebGL v4. Карты: D день (без облаков), N ночь (огни городов), M маска: R вода, G облака, B рельеф.
@@ -682,34 +643,26 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
 
   // ---- 8 монет на двух наклонных орбитах вокруг Земли: проходят ЗА планетой и ПЕРЕД ней, у каждой цветное свечение; без хвостов и пересечений ----
   const CN={el:[],on:false,def:[],ready:false};
-  // третий параметр — выравнивание яркости: тёмные монеты (ETH, SOL, USDT) чуть подсвечены, белые (XRP) чуть приглушены, чтобы набор выглядел ровно
-  const CN_COINS=[['btc','255,159,67',0.97],['eth','120,150,255',1.46],['usdt','60,210,160',1.42],['bnb','255,200,60',0.9],
-                  ['sol','170,110,255',1.46],['xrp','190,215,255',0.82],['ton','70,170,255',1.0],['doge','240,200,90',0.94]];
-  const CN_TILT=58, CN_SP=2*Math.PI/15;                                    // наклон орбиты и один спокойный оборот за 15 с
+  const CN_COINS=[['btc','255,159,67'],['eth','120,150,255'],['usdt','60,210,160'],['bnb','255,200,60'],['sol','170,110,255'],['xrp','190,215,255'],['ton','70,170,255'],['doge','240,200,90']];
+  const CN_RINGS=[{tilt:-18,rx:1.42,ry:.95,dir:1,sp:.70},{tilt:22,rx:1.30,ry:.80,dir:-1,sp:.75}];
   function cnBuild(){
     const near=document.getElementById('introRates'),far=document.getElementById('introFar');if(!near||!far||CN.on||cal0)return;
     CN_COINS.forEach((c,i)=>{const e=document.createElement('div');e.className='cn';e.style.setProperty('--gl',c[1]);
-      e.innerHTML='<img src="coins/'+c[0]+'.webp" alt="" decoding="async" draggable="false" style="filter:brightness('+c[2]+') saturate(1.04)">';
-      CN.el.push(e);CN.def.push({ph:i*Math.PI/4,sz:0,id:c[0],layer:''})});
+      e.innerHTML='<img src="coins/'+c[0]+'.webp" alt="" decoding="async" draggable="false">';
+      CN.el.push(e);CN.def.push({ring:i%2,ph:Math.floor(i/2)*Math.PI/2+(i%2)*.79,sz:42,id:c[0],layer:''})});
     CN.on=true}
-  // Монеты на одной наклонной орбите вокруг Земли: одинаковый размер, равный шаг 45°, все снаружи диска планеты и внутри экрана.
   function cnFrame(tm,cx,cy,R){
     if(!CN.on)return;const near=document.getElementById('introRates'),far=document.getElementById('introFar');
-    const appear=Math.min(1,Math.max(0,(tm-.45)/1.0));
-    const coin=Math.max(26,Math.min(44,Math.round(R*.27)));                               // одна монета — один размер
-    const st=Math.sin(CN_TILT*Math.PI/180),ct=Math.cos(CN_TILT*Math.PI/180);
-    const outside=(R+coin*.5+8)/st;                                                       // ближе этого к центру не подходить: иначе монета ляжет на Землю
-    const limX=Math.min(cx,vw()-cx)-coin*.5-8,limY=(Math.min(cy,vh()-cy)-coin*.5-8)/st;   // и не вылезать за края экрана
-    const rad=Math.max(R+coin*.55,Math.min(outside,Math.min(limX,limY)));
-    for(let i=0;i<CN.el.length;i++){const e=CN.el[i],c=CN.def[i];
-      const ang=c.ph+tm*CN_SP;
-      const x3=Math.cos(ang)*rad,z3=Math.sin(ang)*rad,zz=z3*ct;                           // наклон орбиты вокруг горизонтальной оси
-      const x=cx+x3,y=cy-z3*st;
-      const front=zz>0,sc=1+.10*(zz/rad),sz=Math.round(coin*sc);                          // глубина: разница размеров всего ±10%
+    const appear=Math.min(1,Math.max(0,(tm-.35)/.9)),sz=Math.round(R*.34);
+    for(let i=0;i<CN.el.length;i++){const e=CN.el[i],c=CN.def[i],ring=CN_RINGS[c.ring];
+      const tilt=ring.tilt*Math.PI/180,rx=R*ring.rx,ry=R*ring.ry,ang=c.ph+tm*ring.sp*ring.dir;
+      const x0=Math.cos(ang)*rx,z=Math.sin(ang),y0=z*ry*.5;
+      const x=cx+x0*Math.cos(tilt)-y0*Math.sin(tilt),y=cy+x0*Math.sin(tilt)+y0*Math.cos(tilt);
+      const front=z>0,sc=.72+.36*(z*.5+.5),dim=front?1:.42+.30*(z+1);                      // дальняя сторона тусклее и меньше
       const layer=front?'n':'f';if(c.layer!==layer){(front?near:far).appendChild(e);c.layer=layer}
-      if(c.sz!==sz){e.style.width=e.style.height=sz+'px';c.sz=sz}
-      e.style.transform='translate3d('+(x-sz/2).toFixed(1)+'px,'+(y-sz/2).toFixed(1)+'px,0)';
-      e.style.opacity=(appear*(front?1:.76+.14*(zz/rad+1))).toFixed(3)}}
+      if(e.style.width!==sz+'px'){e.style.width=e.style.height=sz+'px'}
+      e.style.transform='translate3d('+(x-sz/2).toFixed(1)+'px,'+(y-sz/2).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+      e.style.opacity=(dim*appear).toFixed(3)}}
   // ---- звук заставки (5 с) на WebAudio: громкость через GainNode (audio.volume на iOS не работает), буфер декодируется заранее.
   // Автозапуск пробуем несколько раз за первые секунды; если платформа требует жест, любое касание/клик включает звук с НУЖНОЙ секунды (синхронно со шкалой) ----
   const SND={ctx:null,gain:null,buf:null,src:null,on:false,t0:0,vol:.9,tries:0,timer:0,stopped:false};
@@ -718,7 +671,7 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
     if(cal0)return;
     try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
       SND.ctx=new C();SND.gain=SND.ctx.createGain();SND.gain.gain.value=0;SND.gain.connect(SND.ctx.destination);
-      const r=await fetch('assets/intro-earth.mp3');const ab=await r.arrayBuffer();
+      const r=await fetch('assets/loading.mp3');const ab=await r.arrayBuffer();
       SND.buf=await new Promise((ok,no)=>SND.ctx.decodeAudioData(ab,ok,no));        // callback-форма: работает и в старых WebView
     }catch(e){SND.ctx=null}}
   function sndPlayNow(){                                                          // реально запускает воспроизведение с текущей секунды шкалы
@@ -742,21 +695,13 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
   // ---- вращение настоящей Земли (карта NASA) на canvas: рисуется только пока идёт шкала, затем останавливается на ракурсе значка ----
   const spin=document.getElementById('introSpin'),REST=60*Math.PI/180,LAT=12;
   let spinGL=null,spinPx=512,flying=false;
-  const hatEl=document.getElementById('introHat');
-  // шапка стоит на диске Земли: смещение и размер заданы в диаметрах планеты (замерено по присланной картинке)
-  function hatPlace(){if(!hatEl)return;const L=parseFloat(fly.style.left)||0,T=parseFloat(fly.style.top)||0,D=parseFloat(fly.style.width)||0;if(!D)return;
-    const cx=L+D/2,cy=T+D/2;
-    // шляпа-фото: окольшек 0.55 диаметра планеты, концы окольшка ложатся на окружность (глубина ~8% D)
-    const HW=D*.7333,HH=HW*.7190;
-    hatEl.style.width=Math.round(HW)+'px';hatEl.style.height=Math.round(HH)+'px';
-    hatEl.style.left=Math.round(cx-HW*.40)+'px';hatEl.style.top=Math.round((cy-D*.39)-HH*.95)+'px'}
-  function spinPlace(){if(!spin)return;const S=fly.style;spin.style.width=S.width;spin.style.height=S.height;spin.style.left=S.left;spin.style.top=S.top;hatPlace()}
+  function spinPlace(){if(!spin)return;const S=fly.style;spin.style.width=S.width;spin.style.height=S.height;spin.style.left=S.left;spin.style.top=S.top}
   async function spinInit(){
-    if(!spin||cal0)return false;                                       // отключено: на заставке стоит готовая картинка Земли в шапке Санты, шейдер закрыл бы шапку
+    if(!spin||cal0)return false;
     try{
       const ld=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
       const [d,n,m]=await Promise.all([ld('assets/earth-day.jpg'),ld('assets/earth-night.jpg'),ld('assets/earth-mask.jpg')]);
-      spinPx=Math.max(640,Math.min(900,Math.round(size()*(devicePixelRatio||1)*1.15)));   // родной размер экрана: на ×3 это ~730 px вместо растянутых 512
+      spinPx=Math.max(512,Math.min(600,Math.round(size()*(devicePixelRatio||1))));   // родной размер экрана: на ×3 это ~730 px вместо растянутых 512
       spin.width=spin.height=spinPx;
       spinGL=makeEarthGL(spin,d,n,m);if(!spinGL)return false;
       spinGL.draw(REST,LAT);return true}catch(e){return false}}
@@ -771,12 +716,12 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
       const spinReady=spinInit();
       await wait(Promise.all([fly.decode?fly.decode():0,real.decode?real.decode():0,document.fonts&&document.fonts.ready].map(x=>Promise.resolve(x).catch(()=>0))));
       let spinOK=false;                                                      // вращение подключится само, когда придут карты; шкала и звук от этого не ждут
-      spinReady.then(ok=>{if(!ok||window.__introDone||flying)return;spinOK=true;root.classList.add('sp');spinPlace();if(hatEl)hatEl.classList.add('on');spin.style.opacity='1';spin.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out',fill:'backwards'})});
+      spinReady.then(ok=>{if(!ok||window.__introDone||flying)return;spinOK=true;spinPlace();spin.style.opacity='1';spin.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out',fill:'backwards'})});
       // короткая пауза: Telegram успевает прислать safe area, и шапка встаёт на своё место
       // мягкий наезд в начале, как в референсе: Земля появляется с лёгким увеличением (только opacity+transform)
       if(!cal0){fly.animate([{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.22,.8,.3,1)',fill:'backwards'});glow.animate([{opacity:0},{opacity:1}],{duration:520,fill:'backwards'})}
       // шкала: заполняется INTRO_MS (5 с), проценты считаются от того же прогресса
-      const INTRO_MS=10000;                                                 // длина заставки = длине видео (10 с), меняется одной цифрой
+      const INTRO_MS=5000;                                                  // сколько секунд идёт заполнение шкалы (меняется одной цифрой)
       const T=cal0?0:INTRO_MS,t0=performance.now();
       const sky=document.getElementById('introSky');
       if(!cal0){if(sky)sky.classList.add('on');cnBuild()}
@@ -784,16 +729,6 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
         // автозапуск: первая попытка сразу, затем каждые 250 мс до 3 с (буфер мог ещё декодироваться); если платформа требует жест, ждём касания
         SND.timer=setInterval(()=>{SND.tries++;sndStart();if(SND.on||SND.tries>12)clearInterval(SND.timer)},250);sndReady.then(()=>sndStart());
         const ib=document.getElementById('introSnd');setTimeout(()=>{if(ib&&!SND.on&&!SND.stopped&&!window.__introDone)ib.classList.add('show')},900)}
-      // видео-фон. Не стартовало (нет сети, автоплей запрещён, WebView) или «уменьшить движение»: остаётся прежняя заставка
-      const vid=document.getElementById('introVid');
-      if(false&&vid&&!cal0){                                                   // видео-режим отключён: заставка как раньше, вращающаяся Земля с шапкой
-        const showVid=()=>{if(window.__introDone||flying)return;vid.classList.add('on');root.classList.add('vid');vidPlace();placeVid()};
-        try{vid.muted=true;vid.playsInline=true;vid.currentTime=0;
-          const pr=vid.play();
-          if(pr&&pr.catch)pr.catch(()=>{});
-          vid.addEventListener('playing',showVid,{once:true});
-        }catch(e){}
-      }
       const perf={tier:0,n:0,sum:0,last:0,from:0};
       // авто-деградация по реальной частоте кадров на этом устройстве: окно в 40 кадров; средний кадр >20 мс (<50 к/с) => следующий уровень
       // уровень 0: полный шейдер (резкость, шум, родной размер) -> 1: лёгкий шейдер -> 2: лёгкий шейдер и буфер меньше (не ниже 512)
@@ -805,17 +740,16 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
       const TURNS=1;                                                         // один спокойный оборот за заставку; к концу замедляется и встаёт ровно на ракурс значка
       const K0=.85,W=1/(K0+(1-K0)/2),spinQ=k=>{if(k>=1)return 1;if(k<K0)return k*W;const u=k-K0;return W*(K0+u-u*u/(2*(1-K0)))};
       await new Promise(res=>{(function step(){const now=performance.now(),k=T?Math.min(1,(now-t0)/T):1,e=T>3000?k:1-Math.pow(1-k,2);fill.style.transform='scaleX('+e.toFixed(3)+')';pct.lastElementChild.textContent=Math.round(e*100)+'%';
-        if(CN.on&&!flying){const b=planetBox();cnFrame((now-t0)/1000,b.cx,b.cy,b.D/2)}
+        if(CN.on&&!flying){const S=size();cnFrame((now-t0)/1000,vw()/2,vh()*.42,S/2)}
         if(spinOK){spinGL.draw(REST+spinQ(k)*TURNS*2*Math.PI,LAT);
           perfStep(now);}
         k<1?requestAnimationFrame(step):res()})()});
       if(spinOK){spin.width=spin.height=512;spinGL.setQ(1);spinGL.draw(REST,LAT)}            // финал на неподвижной Земле: буфер 512 и ровно ракурс значка (его рисовал тот же шейдер)
       await sleep(cal0?0:180);
-      flying=true;try{placeVid();fly.classList.add('fly');fly.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'});const v=document.getElementById('introVid');if(v)v.style.transition='opacity .5s ease',v.style.opacity='0'}catch(e){}
+      flying=true;
       [document.getElementById('introRates'),document.getElementById('introFar'),document.getElementById('introSnd')].forEach(e=>e&&e.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'}));
       sndStop();
       place();
-      root.classList.remove('sp');if(hatEl)hatEl.style.display='none';                                    // дальше летит готовая картинка с шапкой, слой не нужен
       if(spinOK){spin.style.display='none'}                                   // вращение закончено: дальше летит тот же кадр (<img>) на место значка
       // 2) берём реальные прямоугольники прямо перед стартом (значок невидим, но стоит на своём месте)
       real.style.visibility='hidden';
@@ -843,12 +777,12 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
       a.onfinish=fin;a.oncancel=fin;setTimeout(fin,D+900);
     }catch(e){done()}
   })();
-  addEventListener('resize',()=>{if(!window.__introDone&&!fly.getAnimations().length){place();placeVid();spinPlace()}});
+  addEventListener('resize',()=>{if(!window.__introDone&&!fly.getAnimations().length){place();spinPlace()}});
 })();
 </script>
 <div class="wrap">
   <div class="top" id="top">
-    <img class="earth" id="hdrEarth" src="assets/earth-hat-256.webp" width="40" height="40" alt="CIS Rates" decoding="async">
+    <img class="earth" id="hdrEarth" src="assets/earth-512.webp" width="40" height="40" alt="CIS Rates" decoding="async">
     <div class="hdr-r">
       <button class="hdr-btn" id="btnInfo" aria-label="Информация" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <div class="live" id="live" role="status" aria-label="Состояние соединения"><div class="dot"></div><span id="upd" hidden></span></div>
@@ -1918,7 +1852,7 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
 
   const ctx=cv.getContext('2d',{alpha:true});
   const light=()=>root.getAttribute('data-theme')==='light';
-  const intro=()=>root.classList.contains('intro');              // на заставке снег не рисуем: там своя композиция, как в эталонном видео
+  const intro=()=>root.classList.contains('intro');              // пока идёт заставка, снег крупнее и плотнее
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let W=0,H=0,flakes=[],sprites=null,target=0,last=0,t=0,raf=0,smooth=16;
 
@@ -2000,7 +1934,6 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   function frame(ts){
     raf=requestAnimationFrame(frame);
     if(document.hidden) return;
-    if(intro()){ctx.clearRect(0,0,W,H);last=ts;return}                 // на заставке снег молчит: там своя композиция
     if(!last) last=ts;
     const dt=Math.min(48,ts-last); last=ts; t+=dt;
     smooth=smooth*0.94+dt*0.06;
