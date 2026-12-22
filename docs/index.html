@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-7ZOd5TrfA6goprfwFXR4Pr3uTyR+YLrJg9GwUPwaUM8=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-GyQFmuOskJ5Gsn3qEu7GVLawugCGUcE9BzEeexdCOmM=' 'sha256-xnJEY0iLV570ItG0Fd2nO8uwEyZ5paciTZQy6n48QuI=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-nBLzx1WRCWAkg5iTu1N2TKox99BFwsbMujWiDxzAv90=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-JfB9so4kW8/8Hrrluu2DIZVzXb0qd5N/CdAoDJpP+co=' 'sha256-rGbDm9PEN0KhfZM637M/IaFI/y989cCDPOhnIiXu9ko=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-9CSq2G+hj0bKzMKAXwPeSSHYNWeGRB03aR/lfYeFY+w=' 'sha256-xnJEY0iLV570ItG0Fd2nO8uwEyZ5paciTZQy6n48QuI=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
 <!-- restore 1132 -->
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.cr_intro)document.documentElement.classList.add("intro")}catch(e){}</script>
 <script>(function(){try{var m=localStorage.cr_theme||"dark",d=document.documentElement;if(m==="auto")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",m==="light"?"light":"dark")}catch(e){}})()</script>
-<meta name="app-version" content="986253cda4">
+<meta name="app-version" content="5077aa9af4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>CIS Rates: курсы валют и крипто СНГ онлайн 24/7</title>
@@ -583,27 +583,17 @@ html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,
 /* дальний план: мягкий, расфокусированный снег — глубина без фильтров */
 #snowFar{position:fixed;inset:0;width:100%;height:100%;z-index:204;pointer-events:none;opacity:0;transition:opacity 1.6s ease;contain:layout paint}
 #snowFar.on{opacity:1}
-/* чип «до Нового года» в шапке: маленький, в ледяной палитре, не мешает кнопкам */
-.nyc{display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;
-  color:#cfe4ff;background:rgba(120,170,235,.14);border:1px solid rgba(140,185,240,.28);white-space:nowrap;line-height:1.25}
-html[data-theme=light] .nyc{color:#3f6ea8;background:rgba(120,170,235,.12);border-color:rgba(120,170,235,.32)}
-.nyc b{font-variant-numeric:tabular-nums}
-/* ---------- ЗИМНИЕ УКРАШЕНИЯ: сосульки по верхнему краю и сугробы по нижним углам ---------- */
+/* ---------- ЗИМНИЕ УКРАШЕНИЯ: сугробы по нижним углам ---------- */
 /* Слой декоративный: pointer-events:none, ниже панели навигации, ничего не перекрывает по нажатиям. */
 #nyEdge{position:fixed;inset:0;z-index:48;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;contain:layout paint}
 #nyEdge.on{opacity:1}
 #nyEdge svg{display:block;position:absolute}
-#nyIce{position:absolute;left:0;right:0;bottom:-20px;height:20px;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.2s ease}
-#nyIce.on{opacity:1}
-#nyIce svg{display:block;width:100%;height:100%}
-#nyIce path{fill:rgba(222,240,255,.72)}
 #nyEdge .bank{bottom:0;width:46vw;max-width:250px;height:38px}
 #nyEdge .bank.l{left:0}
 #nyEdge .bank.r{right:0;transform:scaleX(-1)}
 #nyEdge .bank path{fill:rgba(236,246,255,.62)}
-html[data-theme=light] #nyIce path{fill:rgba(108,158,220,.62)}
 html[data-theme=light] #nyEdge .bank path{fill:rgba(255,255,255,.85);stroke:rgba(150,180,220,.45);stroke-width:1}
-@media (prefers-reduced-motion:reduce){#nyEdge,#nyIce{transition:none}}
+@media (prefers-reduced-motion:reduce){#nyEdge{transition:none}}
 
 
 /* ═══════════ ПРЕМИАЛЬНЫЙ ПРОХОД ═══════════ */
@@ -690,12 +680,6 @@ html[data-theme=light] .tk-item{background:rgba(255,255,255,.72);border-color:rg
 
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
 
-/* ═══ форма: пилюля чипа, стеклянные сосульки, единые радиусы ═══ */
-#nyChip{height:28px;min-height:28px;padding:0 13px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;
-  font-size:12.5px;line-height:1;letter-spacing:.01em;box-sizing:border-box}
-#nyIce{height:15px;bottom:-15px}
-#nyIce path{fill:url(#iceG);opacity:1}
-html[data-theme=light] #nyIce path{fill:url(#iceG);opacity:.85}
 </style>
 </head>
 <body>
@@ -931,7 +915,6 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
 <div class="wrap">
   <div class="top" id="top">
     <img class="earth" id="hdrEarth" src="assets/earth-hat-160.webp" width="40" height="40" alt="CIS Rates" decoding="async">
-    <div class="nyc" id="nyChip" hidden aria-live="off">🎄 <b id="nyDays">0</b> <span id="nyWord">дн. до НГ</span></div>
     <div class="hdr-r">
       <button class="hdr-btn" id="btnInfo" aria-label="Информация" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <div class="live" id="live" role="status" aria-label="Состояние соединения"><div class="dot"></div><span id="upd" hidden></span></div>
@@ -2012,40 +1995,9 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   let off=false; try{ off=localStorage.getItem('cr_snow')==='0' }catch(e){}   // выключить насовсем: localStorage.cr_snow='0'
   if(!season||off){ cv.remove(); if(frost) frost.remove(); return; }   // calm: снег остаётся, но не двигается
 
-  // ── чип «до Нового года N дней» в шапке ──
-  (function nyChip(){
-    const chip=document.getElementById('nyChip'), dn=document.getElementById('nyDays'), dw=document.getElementById('nyWord');
-    if(!chip) return;
-    const now=new Date(), ny=new Date(now.getFullYear()+(M===12?1:0),0,1);
-    const ms=Math.max(0,ny-now), days=Math.floor(ms/86400000), hrs=Math.floor(ms%86400000/3600000);   // тот же отсчёт, что внизу
-    const narrow=innerWidth<360;   // на узких экранах оставляем только число, чтобы шапка не переполнялась
-    if(ms<=0){ dn.textContent='🎄'; dw.textContent='С Новым годом!'; chip.title='С Новым годом!'; }
-    else if(days>0){ dn.textContent=days; dw.textContent=narrow?'':'дн. до НГ'; chip.title='До Нового года: '+days+' дн. '+hrs+' ч.'; }
-    else { dn.textContent=hrs; dw.textContent=narrow?'':'ч. до НГ'; chip.title='До Нового года: '+hrs+' ч.'; }
-    chip.hidden=false;
-  })();
-
-  // ── Сосульки и сугробы: статичный SVG, без анимаций, чтобы не трогать 60 fps ──
+  // ── Сугробы: статичные SVG в нижних углах, без анимаций ──
   (function winterEdges(){
-    const depths=[14,32,20,38,16,28,36,18,30,22,40,16,26,34,19,31,15,37,21,29,17,35,23,33,16,27,39,20,30,14,34,22,32,18,36,16,28,26,38,19,31,15,33,23,29,17];
-    let d='M0 0', x=0;
-    for(let i=0;i<depths.length;i++){ d+=` L${(x+2).toFixed(1)} 0 L${(x+4.5).toFixed(1)} ${depths[i]} L${(x+7).toFixed(1)} 0`; x+=9 }
-    d+=` L${x} 0 Z`;
-    // сосульки — внутри шапки, свисают с её нижней кромки: верх экрана и кнопки остаются чистыми
-    const top=document.getElementById('top');
-    if(top){
-      const ice=document.createElement('div');
-      ice.id='nyIce'; ice.setAttribute('aria-hidden','true');
-      ice.innerHTML=`<svg viewBox="0 0 ${x} 38" preserveAspectRatio="none"><defs>
-        <linearGradient id="iceG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="rgba(226,242,255,.62)"/>
-          <stop offset=".55" stop-color="rgba(200,228,255,.34)"/>
-          <stop offset="1" stop-color="rgba(180,215,255,0)"/>
-        </linearGradient></defs><path d="${d}"/></svg>`;
-      top.appendChild(ice);
-      requestAnimationFrame(()=>ice.classList.add('on'));
-      window.__nyIce=ice;
-    }
+
     // сугробы — по нижним углам
     const el=document.createElement('div');
     el.id='nyEdge'; el.setAttribute('aria-hidden','true');
@@ -2215,6 +2167,8 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
 /* ── Живые часы внизу: счётчик до Нового года в поясе пользователя + мировое время ── */
 (function(){
   const box=document.getElementById('nyClock'); if(!box) return;
+  let wOff=false; try{ wOff=localStorage.getItem('cr_snow')==='0' }catch(e){}
+  if(wOff){ box.remove(); return }                 // зимнее оформление выключено — блока нет
   const D=document.getElementById('ncD'),H=document.getElementById('ncH'),M=document.getElementById('ncM'),S=document.getElementById('ncS');
   const lbl=document.getElementById('ncLbl'),grid=document.getElementById('ncGrid'),
         loc=document.getElementById('ncLocal'),zone=document.getElementById('ncZone'),zonesEl=document.getElementById('ncZones');
@@ -2314,7 +2268,7 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
 <script>
 /* авто-обновление: ловим свежую сборку и перезагружаемся, чтобы кэш Telegram не держал старое */
 (function(){
-  const ME='20261222-1945';
+  const ME='20261222-2015';
   const go=()=>fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
     if(v&&v.build&&v.build!==ME){ const u=new URL(location.href); u.searchParams.set('v',v.build); location.replace(u.toString()) }
   }).catch(()=>{});
