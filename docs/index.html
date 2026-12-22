@@ -605,6 +605,61 @@ html[data-theme=light] #nyIce path{fill:rgba(108,158,220,.62)}
 html[data-theme=light] #nyEdge .bank path{fill:rgba(255,255,255,.85);stroke:rgba(150,180,220,.45);stroke-width:1}
 @media (prefers-reduced-motion:reduce){#nyEdge,#nyIce{transition:none}}
 
+
+/* ═══════════ ПРЕМИАЛЬНЫЙ ПРОХОД ═══════════ */
+
+/* 1) Живой фон: медленно дышащие пятна цвета (только transform — 60 fps) */
+.bg::before{content:"";position:absolute;inset:-25%;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 24% 26%,rgba(90,140,255,.34),transparent 62%),
+    radial-gradient(34% 28% at 78% 18%,rgba(170,110,255,.28),transparent 64%),
+    radial-gradient(36% 30% at 66% 78%,rgba(40,210,200,.22),transparent 66%);
+  animation:auDrift 46s cubic-bezier(.4,0,.6,1) infinite alternate;will-change:transform}
+@keyframes auDrift{
+  0%{transform:translate3d(-2%,-1%,0) scale(1)}
+  50%{transform:translate3d(2%,1.5%,0) scale(1.08)}
+  100%{transform:translate3d(-1%,2%,0) scale(1.04)}}
+
+/* 2) Зерно: тонкая плёнка поверх фона, без фильтров и без картинок из сети */
+.bg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.6'/></svg>");
+  background-size:140px 140px}
+html[data-theme=light] .bg::after{opacity:.035}
+
+/* 3) Отклик на нажатие: панели мягко «вдавливаются», на десктопе приподнимаются */
+.card,.cta,.btn,.hdr-btn,.pill,.nyclock{transition:transform var(--d2) var(--ease),box-shadow var(--d2) var(--ease)}
+.card:active,.cta:active,.btn:active,.nyclock:active{transform:scale(.982)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-2px)}}
+
+/* 4) Типографика: главное число крупнее и плотнее, цифры ровные */
+.hero h1{font-weight:800;letter-spacing:-.042em;text-shadow:0 2px 26px rgba(120,170,255,.20)}
+.card .v{letter-spacing:-.028em}
+.nyclock .nc-cell b,.nc-loc b{letter-spacing:-.01em}
+
+/* 5) Доступность: видимый фокус с клавиатуры */
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+
+/* 6) Аккуратный скроллбар */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(var(--w),.16);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* 7) Уважаем «уменьшить движение» */
+@media (prefers-reduced-motion:reduce){
+  .bg::before{animation:none}
+  .card,.cta,.btn,.hdr-btn,.pill,.nyclock{transition:none}
+}
+
+/* 8) Глубина за главным числом: мягкое свечение акцента */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;left:-14%;top:-26%;width:78%;height:130%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(122,167,255,.22),rgba(122,167,255,.07) 58%,transparent 76%)}
+html[data-theme=light] .hero::before{background:radial-gradient(closest-side,rgba(70,120,230,.16),rgba(70,120,230,.05) 58%,transparent 76%)}
+
+/* 9) Android: убираем синюю вспышку при тапе и «резинку» страницы */
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+body{overscroll-behavior-y:contain}
 </style>
 </head>
 <body>
