@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150" role="img" aria-label="Санта-Клаус в санях с оленями">
+ <defs>
+  <radialGradient id="g" cx="0.5" cy="0.5" r="0.5">
+   <stop offset="0" stop-color="#ffdcaa" stop-opacity=".45"/>
+   <stop offset=".55" stop-color="#ffb469" stop-opacity=".14"/>
+   <stop offset="1" stop-color="#ffb469" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="r" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffe6bd" stop-opacity=".9"/>
+   <stop offset="1" stop-color="#ffe6bd" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0.4" y2="1">
+   <stop offset="0" stop-color="#ff5f57"/><stop offset=".5" stop-color="#d81f2a"/><stop offset="1" stop-color="#8f1220"/>
+  </linearGradient>
+  <g id="deer">
+   <path d="M-26 -2 C-22 -13 -6 -17 8 -15 C18 -14 23 -8 23 -2 C23 5 16 9 6 9 C-8 9 -21 7 -26 -2 Z" fill="#080b16"/>
+   <path d="M14 -10 C18 -21 25 -27 32 -27 C36 -27 38 -24 38 -21 C38 -18 35 -16 31 -16 C28 -16 25 -13 23 -5 Z" fill="#080b16"/>
+   <path d="M-25 -4 C-32 -7 -36 -4 -37 1" stroke="#080b16" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M12 7 L22 24 M-10 8 L-19 24 M5 8 L1 26 M-18 7 L-28 21" stroke="#080b16" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+   <path d="M32 -26 C31 -34 34 -39 37 -41 M32 -26 C36 -31 41 -33 44 -33 M36 -37 C37 -40 40 -42 43 -42" stroke="url(#r)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+   <path d="M-24 -5 C-19 -11 -6 -13 7 -12" stroke="url(#r)" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".65"/>
+   <path d="M26 -21 C31 -19 34 -15 34 -11" stroke="#ffc94d" stroke-width="1.5" fill="none" opacity=".75"/>
+   <circle cx="34" cy="-19" r="1.2" fill="#ffe9b0"/>
+  </g>
+ </defs>
+
+ <ellipse cx="205" cy="74" rx="158" ry="66" fill="url(#g)"/>
+
+ <g fill="#ffe9c4">
+  <circle cx="8" cy="106" r="1.6" opacity=".5"/><circle cx="28" cy="114" r="1.1" opacity=".38"/>
+  <circle cx="48" cy="101" r="1.8" opacity=".6"/><circle cx="68" cy="118" r="1" opacity=".32"/>
+  <circle cx="86" cy="105" r="1.4" opacity=".5"/><circle cx="104" cy="119" r="1" opacity=".3"/>
+  <circle cx="118" cy="103" r="1.2" opacity=".42"/><circle cx="64" cy="94" r="1" opacity=".3"/>
+ </g>
+
+ <path d="M205 86 C186 95 168 96 152 90" stroke="#ffd39a" stroke-width="1.4" fill="none" opacity=".6" stroke-linecap="round"/>
+ <path d="M203 81 C184 88 166 89 150 85" stroke="#ffd39a" stroke-width="1" fill="none" opacity=".32" stroke-linecap="round"/>
+
+ <g transform="translate(210,78) scale(.84)"><use href="#deer"/></g>
+ <g transform="translate(262,60)"><use href="#deer"/></g>
+
+ <!-- сани -->
+ <path d="M100 78 C106 92 138 97 152 85 C156 80 152 74 144 72 C125 67 102 68 100 78 Z" fill="#080b16"/>
+ <path d="M93 92 C108 106 145 106 157 89" stroke="#ffcf8a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+ <path d="M93 92 C89 99 92 106 98 108" stroke="#ffcf8a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+ <!-- Санта: туловище, полы шубы, борода, шапка -->
+ <path d="M112 74 C113 60 120 53 128 53 C134 53 138 58 139 66 C139 71 137 74 134 75 L116 76 Z" fill="url(#red)"/>
+ <path d="M112 74 C118 80 132 81 138 76 C137 82 128 86 119 85 C114 84 111 80 112 74 Z" fill="#f4f7ff"/>
+ <path d="M132 60 C136 59 139 62 139 66 C139 70 136 72 132 71 Z" fill="#f4f7ff"/>
+ <path d="M126 47 C127 38 134 34 140 36 C144 38 145 43 142 46 C139 46 133 45 130 48 Z" fill="url(#red)"/>
+ <path d="M141 36 C146 33 151 35 152 39 C153 43 149 45 146 44" fill="#f4f7ff"/>
+ <path d="M110 66 C112 60 118 57 123 59" stroke="#ffd39a" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round"/>
+
+ <!-- блики -->
+ <path d="M106 80 C112 91 134 95 148 86" stroke="url(#r)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".75"/>
+ <path d="M116 74 C117 62 122 55 128 55" stroke="url(#r)" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/>
+</svg>
