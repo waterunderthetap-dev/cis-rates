@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-KnXMTKSclCBsOksy8u+RMJrxIWp5xF2zl67EZrPi66g=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-zoqW4mF31TkIBZAFG7v+Y/qTXRFJFHJIxfnN0qHNA9Q=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-KpLwgkC1XDeoOhq5umCWKG0IUZpFaIjtrfMB6Nm6MPQ=' 'sha256-PSRR1XYtnCHTEuvCEKVAvXVkPaOkSYRIe5Zr3frSaoY=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-zoqW4mF31TkIBZAFG7v+Y/qTXRFJFHJIxfnN0qHNA9Q=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -107,9 +107,9 @@ html[data-theme=light] #introSnd{display:none}
 #introTitle span{display:block;margin-top:7px;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;color:rgba(190,212,255,.78);letter-spacing:.06em;text-transform:uppercase}
 #introStars{position:absolute;inset:-3%;pointer-events:none}
 #introStars i{position:absolute;inset:0;background-repeat:no-repeat;background-position:center;background-size:cover;will-change:transform,opacity}
-#introStars .sf{background-image:url(assets/stars_far.webp);animation:stP1 10.6s linear forwards}
-#introStars .sm{background-image:url(assets/stars_mid.webp);animation:stP2 10.6s linear forwards}
-#introStars .sn{background-image:url(assets/stars_near.webp);animation:stP3 10.6s linear forwards,stTw 2.3s ease-in-out infinite}
+#introStars .sf{background-image:url(assets/stars_far.webp);animation:stP1 5.6s linear forwards}
+#introStars .sm{background-image:url(assets/stars_mid.webp);animation:stP2 5.6s linear forwards}
+#introStars .sn{background-image:url(assets/stars_near.webp);animation:stP3 5.6s linear forwards,stTw 2.3s ease-in-out infinite}
 @keyframes stP1{from{transform:translate3d(0,0,0)}to{transform:translate3d(-12px,6px,0)}}
 @keyframes stP2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-40px,20px,0)}}
 @keyframes stP3{from{transform:translate3d(0,0,0)}to{transform:translate3d(-92px,46px,0)}}
@@ -549,40 +549,24 @@ html[data-theme=light].lite .seg,html[data-theme=light].lite .hdr-btn{background
 html[data-theme=light] #snowFrost{background:linear-gradient(180deg,rgba(96,140,205,.13),rgba(96,140,205,.05) 45%,rgba(96,140,205,0))}
 #snowFrost.on{opacity:1}
 
-/* ---------- НОВОГОДНИЕ ДЕТАЛИ: шапка на логотипе и Санта над Землёй ---------- */
-.earth-wrap{position:relative;display:inline-flex;width:40px;height:40px;flex:0 0 40px}
-.santa-hat{position:absolute;left:50%;top:-10px;width:31px;height:27px;transform:translateX(-47%) rotate(-15deg);transform-origin:60% 100%;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
-html.intro .santa-hat{visibility:hidden}
-#santaFly{position:fixed;left:0;top:0;z-index:204;width:min(80vw,340px);height:auto;pointer-events:none;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 8px 22px rgba(255,170,90,.22))}
-@keyframes santaFlight{
-  0%{transform:translate3d(-46vw,34vh,0) rotate(-3deg) scale(.94);opacity:0}
-  10%{opacity:1}
-  55%{transform:translate3d(28vw,20vh,0) rotate(-1.5deg) scale(1);opacity:1}
-  90%{opacity:.9}
-  100%{transform:translate3d(112vw,15vh,0) rotate(-5deg) scale(.96);opacity:0}
-}
-html.intro #santaFly{animation:santaFlight 6.6s cubic-bezier(.42,.02,.5,.98) .8s 1 both}
-html[data-theme=light] #santaFly{display:none}
-@media (prefers-reduced-motion:reduce){html.intro #santaFly{animation:none;opacity:0}}
-
-/* ---------- ЗАСТАВКА С ВИДЕО (Земля, Санта, золотой шлейф) · слой под шкалой, монетами и вращающейся Землёй ---------- */
-#introVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none;z-index:0;background:#03050c}
-#introVid.on{opacity:1}
-html.vid #introSky,html.vid #introStars{display:none}
-/* широкий экран (десктоп, планшет боком): вертикальное видео по центру, без растяжения на весь кадр */
-@media (min-aspect-ratio:1/1){#introVid{object-fit:contain}}
+/* ---------- ЗЕМЛЯ В ШАПКЕ САНТЫ: картинка с прозрачным фоном, шапка выступает за круг ---------- */
+#introEarth{border-radius:0;object-fit:contain;filter:drop-shadow(0 0 26px rgba(110,170,255,.35)) drop-shadow(0 10px 26px rgba(0,0,0,.45))}
+.earth{border-radius:0;object-fit:contain;box-shadow:none;filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}
+/* лёгкое «дыхание» на заставке: масштаб и свечение, без вращения */
+@keyframes earthBreath{0%,100%{filter:drop-shadow(0 0 22px rgba(110,170,255,.30)) drop-shadow(0 10px 26px rgba(0,0,0,.45))}50%{filter:drop-shadow(0 0 40px rgba(130,185,255,.55)) drop-shadow(0 10px 26px rgba(0,0,0,.45))}}
+html.intro #introEarth{animation:earthBreath 3.2s ease-in-out infinite}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas><div id="snowFrost" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true"><video id="introVid" muted playsinline webkit-playsinline preload="auto" poster="assets/intro-santa.jpg" disablepictureinpicture><source src="assets/intro-santa.mp4" type="video/mp4"><source src="assets/intro-santa.webm" type="video/webm"></video><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-512.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><img id="santaFly" src="assets/santa.svg" alt="" aria-hidden="true"><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
+<div id="intro" aria-hidden="true"><div id="introSky"></div><div id="introFar"></div><div id="introStars"><i class="sf"></i><i class="sm"></i><i class="sn"></i></div><div id="introGlow"></div><div id="introBar"><i></i></div><div id="introPct"><span></span><b>0%</b></div><img id="introEarth" src="assets/earth-hat-1024.webp" alt="" decoding="async" draggable="false"><canvas id="introSpin" width="192" height="192" aria-hidden="true"></canvas><div id="introRates"></div><div id="introSnd" role="button" aria-label="Включить звук"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></div></div>
 <div class="bg" aria-hidden="true"></div>
 <script>
 // ===== заставка: ОДНА Земля. Большая по центру, затем та же картинка улетает на место логотипа в шапке =====
 (function(){
   const root=document.documentElement,intro=document.getElementById('intro'),fly=document.getElementById('introEarth'),glow=document.getElementById('introGlow'),bar=document.getElementById('introBar'),pct=document.getElementById('introPct'),fill=bar&&bar.firstElementChild;
   let real=null;                                                  // настоящий значок появляется в DOM позже этого скрипта: ищем его после разбора страницы
-  const done=()=>{try{sndStop()}catch(e){}try{const v=document.getElementById('introVid');if(v){v.pause();v.removeAttribute('src');v.load()}}catch(e){}root.classList.remove('intro');root.classList.remove('vid');if(real)real.style.visibility='';if(intro)intro.remove();try{sessionStorage.cr_intro='1'}catch(e){}window.__introDone=1};
+  const done=()=>{try{sndStop()}catch(e){}root.classList.remove('intro');if(real)real.style.visibility='';if(intro)intro.remove();try{sessionStorage.cr_intro='1'}catch(e){}window.__introDone=1};
   if(!root.classList.contains('intro')||!intro||!fly){done();return}
   window.__introStart=performance.now();
   const vw=()=>innerWidth,vh=()=>innerHeight;
@@ -666,8 +650,8 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
 
   // ---- 8 монет на двух наклонных орбитах вокруг Земли: проходят ЗА планетой и ПЕРЕД ней, у каждой цветное свечение; без хвостов и пересечений ----
   const CN={el:[],on:false,def:[],ready:false};
-  const CN_COINS=[['btc','255,159,67'],['eth','120,150,255'],['usdt','60,210,160'],['bnb','255,200,60'],['sol','170,110,255'],['xrp','190,215,255'],['ton','70,170,255'],['doge','240,200,90'],['trx','255,90,100'],['ada','95,140,255'],['link','85,125,255'],['xmr','255,150,70']];
-  const CN_RINGS=[{tilt:-18,rx:1.55,ry:1.05,dir:1,sp:.70},{tilt:22,rx:1.40,ry:.88,dir:-1,sp:.75}];
+  const CN_COINS=[['btc','255,159,67'],['eth','120,150,255'],['usdt','60,210,160'],['bnb','255,200,60'],['sol','170,110,255'],['xrp','190,215,255'],['ton','70,170,255'],['doge','240,200,90']];
+  const CN_RINGS=[{tilt:-18,rx:1.42,ry:.95,dir:1,sp:.70},{tilt:22,rx:1.30,ry:.80,dir:-1,sp:.75}];
   function cnBuild(){
     const near=document.getElementById('introRates'),far=document.getElementById('introFar');if(!near||!far||CN.on||cal0)return;
     CN_COINS.forEach((c,i)=>{const e=document.createElement('div');e.className='cn';e.style.setProperty('--gl',c[1]);
@@ -676,12 +660,12 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
     CN.on=true}
   function cnFrame(tm,cx,cy,R){
     if(!CN.on)return;const near=document.getElementById('introRates'),far=document.getElementById('introFar');
-    const appear=Math.min(1,Math.max(0,(tm-.35)/.9)),sz=Math.round(R*.40);
+    const appear=Math.min(1,Math.max(0,(tm-.35)/.9)),sz=Math.round(R*.34);
     for(let i=0;i<CN.el.length;i++){const e=CN.el[i],c=CN.def[i],ring=CN_RINGS[c.ring];
       const tilt=ring.tilt*Math.PI/180,rx=R*ring.rx,ry=R*ring.ry,ang=c.ph+tm*ring.sp*ring.dir;
       const x0=Math.cos(ang)*rx,z=Math.sin(ang),y0=z*ry*.5;
       const x=cx+x0*Math.cos(tilt)-y0*Math.sin(tilt),y=cy+x0*Math.sin(tilt)+y0*Math.cos(tilt);
-      const front=z>0,sc=.72+.36*(z*.5+.5),dim=front?1:.58+.34*(z+1);                      // дальняя сторона тусклее и меньше
+      const front=z>0,sc=.72+.36*(z*.5+.5),dim=front?1:.42+.30*(z+1);                      // дальняя сторона тусклее и меньше
       const layer=front?'n':'f';if(c.layer!==layer){(front?near:far).appendChild(e);c.layer=layer}
       if(e.style.width!==sz+'px'){e.style.width=e.style.height=sz+'px'}
       e.style.transform='translate3d('+(x-sz/2).toFixed(1)+'px,'+(y-sz/2).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
@@ -694,7 +678,7 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
     if(cal0)return;
     try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
       SND.ctx=new C();SND.gain=SND.ctx.createGain();SND.gain.gain.value=0;SND.gain.connect(SND.ctx.destination);
-      const r=await fetch('assets/intro-santa.mp3');const ab=await r.arrayBuffer();
+      const r=await fetch('assets/loading.mp3');const ab=await r.arrayBuffer();
       SND.buf=await new Promise((ok,no)=>SND.ctx.decodeAudioData(ab,ok,no));        // callback-форма: работает и в старых WebView
     }catch(e){SND.ctx=null}}
   function sndPlayNow(){                                                          // реально запускает воспроизведение с текущей секунды шкалы
@@ -720,7 +704,7 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
   let spinGL=null,spinPx=512,flying=false;
   function spinPlace(){if(!spin)return;const S=fly.style;spin.style.width=S.width;spin.style.height=S.height;spin.style.left=S.left;spin.style.top=S.top}
   async function spinInit(){
-    if(!spin||cal0)return false;
+    if(!spin||cal0||true)return false;                                       // отключено: на заставке стоит готовая картинка Земли в шапке Санты, шейдер закрыл бы шапку
     try{
       const ld=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
       const [d,n,m]=await Promise.all([ld('assets/earth-day.jpg'),ld('assets/earth-night.jpg'),ld('assets/earth-mask.jpg')]);
@@ -743,21 +727,11 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
       // короткая пауза: Telegram успевает прислать safe area, и шапка встаёт на своё место
       // мягкий наезд в начале, как в референсе: Земля появляется с лёгким увеличением (только opacity+transform)
       if(!cal0){fly.animate([{opacity:0,transform:'scale(.86)'},{opacity:1,transform:'scale(1)'}],{duration:520,easing:'cubic-bezier(.22,.8,.3,1)',fill:'backwards'});glow.animate([{opacity:0},{opacity:1}],{duration:520,fill:'backwards'})}
-      // шкала: заполняется INTRO_MS (10 с, как видео), проценты считаются от того же прогресса
-      const INTRO_MS=10000;                                                 // сколько миллисекунд идёт заполнение шкалы: равно длине видео-заставки (10 с), меняется одной цифрой
+      // шкала: заполняется INTRO_MS (5 с), проценты считаются от того же прогресса
+      const INTRO_MS=5000;                                                  // сколько секунд идёт заполнение шкалы (меняется одной цифрой)
       const T=cal0?0:INTRO_MS,t0=performance.now();
       const sky=document.getElementById('introSky');
       if(!cal0){if(sky)sky.classList.add('on');cnBuild()}
-      // видео-фон: Земля, Санта и золотой шлейф. Не стартовало (нет сети, строгий режим) → остаётся прежнее небо со звёздами
-      const vid=document.getElementById('introVid');
-      if(vid&&!cal0){
-        const showVid=()=>{if(window.__introDone||flying)return;vid.classList.add('on');root.classList.add('vid')};
-        try{vid.muted=true;vid.playsInline=true;vid.currentTime=0;
-          const pr=vid.play();
-          if(pr&&pr.catch)pr.catch(()=>{});
-          vid.addEventListener('playing',showVid,{once:true});
-        }catch(e){}
-      }
       SND.t0=t0;if(!cal0){SND_EV.forEach(n=>addEventListener(n,sndGesture,true));
         // автозапуск: первая попытка сразу, затем каждые 250 мс до 3 с (буфер мог ещё декодироваться); если платформа требует жест, ждём касания
         SND.timer=setInterval(()=>{SND.tries++;sndStart();if(SND.on||SND.tries>12)clearInterval(SND.timer)},250);sndReady.then(()=>sndStart());
@@ -773,14 +747,14 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
       const TURNS=1;                                                         // один спокойный оборот за заставку; к концу замедляется и встаёт ровно на ракурс значка
       const K0=.85,W=1/(K0+(1-K0)/2),spinQ=k=>{if(k>=1)return 1;if(k<K0)return k*W;const u=k-K0;return W*(K0+u-u*u/(2*(1-K0)))};
       await new Promise(res=>{(function step(){const now=performance.now(),k=T?Math.min(1,(now-t0)/T):1,e=T>3000?k:1-Math.pow(1-k,2);fill.style.transform='scaleX('+e.toFixed(3)+')';pct.lastElementChild.textContent=Math.round(e*100)+'%';
-        if(CN.on&&!flying){const S=size();cnFrame((now-t0)/1000,vw()/2,vh()*.45,S/2)}
+        if(CN.on&&!flying){const S=size();cnFrame((now-t0)/1000,vw()/2,vh()*.42,S/2)}
         if(spinOK){spinGL.draw(REST+spinQ(k)*TURNS*2*Math.PI,LAT);
           perfStep(now);}
         k<1?requestAnimationFrame(step):res()})()});
       if(spinOK){spin.width=spin.height=512;spinGL.setQ(1);spinGL.draw(REST,LAT)}            // финал на неподвижной Земле: буфер 512 и ровно ракурс значка (его рисовал тот же шейдер)
       await sleep(cal0?0:180);
       flying=true;
-      [document.getElementById('introRates'),document.getElementById('introFar'),document.getElementById('introSnd'),document.getElementById('introVid')].forEach(e=>e&&e.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'}));
+      [document.getElementById('introRates'),document.getElementById('introFar'),document.getElementById('introSnd')].forEach(e=>e&&e.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'}));
       sndStop();
       place();
       if(spinOK){spin.style.display='none'}                                   // вращение закончено: дальше летит тот же кадр (<img>) на место значка
@@ -815,7 +789,7 @@ function makeEarthGL(cv,dayImg,nightImg,maskImg){
 </script>
 <div class="wrap">
   <div class="top" id="top">
-    <span class="earth-wrap"><img class="earth" id="hdrEarth" src="assets/earth-512.webp" width="40" height="40" alt="CIS Rates" decoding="async"><svg class="santa-hat" viewBox="0 0 64 56" aria-hidden="true"><defs><linearGradient id="hatRed" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ff6a63"/><stop offset=".45" stop-color="#e0202d"/><stop offset="1" stop-color="#96101d"/></linearGradient><linearGradient id="hatWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe3f1"/></linearGradient><radialGradient id="hatPom" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ccd7e9"/></radialGradient></defs><path d="M7 38 C9 22 20 9 37 7 C46 6 50 13 47 21 C44 28 40 32 44 38 Z" fill="url(#hatRed)"/><path d="M12 36 C15 24 23 14 33 10 C30 18 30 27 33 34 C26 37 18 38 12 36 Z" fill="#fff" opacity=".16"/><rect x="2" y="35" width="58" height="14" rx="7" fill="url(#hatWhite)"/><rect x="3" y="36" width="56" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><circle cx="45" cy="11" r="8.5" fill="url(#hatPom)"/></svg></span>
+    <img class="earth" id="hdrEarth" src="assets/earth-hat-256.webp" width="40" height="40" alt="CIS Rates" decoding="async">
     <div class="hdr-r">
       <button class="hdr-btn" id="btnInfo" aria-label="Информация" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.9" r=".6" fill="currentColor"/></svg></button>
       <div class="live" id="live" role="status" aria-label="Состояние соединения"><div class="dot"></div><span id="upd" hidden></span></div>
