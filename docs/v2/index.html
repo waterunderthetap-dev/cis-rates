@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-QZOP8Q6+YIjWqWzdk9tvwgw189Fea962z54sXhrkNic=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-JeWMoFGI/tMzDbKO6REsevKwBlbp93HvpAukwM1PhVk=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -677,6 +677,18 @@ body{overscroll-behavior-y:contain}
   opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;line-height:1.4}
 #crToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ═══ LIQUID GLASS v2 + физика ═══ */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.2,.36,1)}
+.glass,.card,.box,.list,.cta,.hero-card{
+  background-image:radial-gradient(240px 240px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),rgba(255,255,255,.04) 46%,transparent 72%),var(--g-fill);
+  box-shadow:var(--g-rim),var(--g-drop),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -18px 30px -24px rgba(0,0,0,.6)}
+html[data-theme=light] .glass,html[data-theme=light] .card,html[data-theme=light] .box,html[data-theme=light] .list,html[data-theme=light] .cta,html[data-theme=light] .hero-card{
+  box-shadow:var(--g-rim),var(--g-drop),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -18px 30px -26px rgba(90,120,180,.35)}
+.card,.btn,.hdr-btn,.nv a,.tab,.st,.swap,.cta{transition:transform .28s var(--spring),box-shadow .3s var(--ease),opacity .3s var(--ease)}
+.hero{transform-style:preserve-3d;will-change:transform;transition:transform .55s var(--spring-soft)}
+.reveal{animation:reveal .55s var(--spring-soft) both}
+@keyframes reveal{from{opacity:0;transform:translateY(16px) scale(.982)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}.hero{transition:none;will-change:auto}}
 </style>
 </head>
 <body>
@@ -2303,5 +2315,23 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>try{if(localStorage.getItem('cr_snow')==='0'){var _le=document.getElementById('hdrEarth');if(_le){_le.src='../assets/logo-earth-160.webp'}}}catch(e){}</script>
+<script>(function(){
+ var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var px=.5,py=0,raf=0;
+ function paint(){raf=0;root.style.setProperty('--mx',(px*100).toFixed(1)+'%');root.style.setProperty('--my',(py*100).toFixed(1)+'%')}
+ function move(e){var t=e.touches?e.touches[0]:e;px=t.clientX/innerWidth;py=t.clientY/innerHeight;if(!raf)raf=requestAnimationFrame(paint)}
+ addEventListener('pointermove',move,{passive:true});
+ var hero=document.querySelector('.hero');
+ if(hero&&!calm&&matchMedia('(pointer:fine)').matches){
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+   var dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+   hero.style.transform='perspective(900px) rotateY('+(dx*4).toFixed(2)+'deg) rotateX('+(-dy*3).toFixed(2)+'deg)'},{passive:true});
+  hero.addEventListener('pointerleave',function(){hero.style.transform=''});
+ }
+ function haptic(k){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred(k||'light')}catch(e){}}
+ addEventListener('pointerdown',function(e){if(e.target.closest('.card,.btn,.hdr-btn,.nv a,.tab,.st,.swap,.cta'))haptic('light')},{passive:true});
+ if(!calm){var i=0;document.querySelectorAll('#feed .card,.cta,.tab').forEach(function(el){
+  if(el.getBoundingClientRect().top>innerHeight)return;el.classList.add('reveal');el.style.animationDelay=(i++*24)+'ms'})}
+})();</script>
 </body>
 </html>
