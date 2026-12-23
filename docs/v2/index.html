@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-JeWMoFGI/tMzDbKO6REsevKwBlbp93HvpAukwM1PhVk=' 'sha256-hjRRE4y+kQAX6OGNI0BgTRNmg+Lh7CI3JV/6QXgYlhc=' 'sha256-0dbI60YcWHfI/vPvvH7a+sk3grcdzr7Lg/HlHBh7Y2s=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-0dbI60YcWHfI/vPvvH7a+sk3grcdzr7Lg/HlHBh7Y2s=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -659,28 +659,6 @@ body{overscroll-behavior-y:contain}
   opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center;line-height:1.4}
 #crToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ═══ LIQUID GLASS v2 + физика ═══ */
-:root{--spring:cubic-bezier(.34,1.56,.64,1);--spring-soft:cubic-bezier(.22,1.2,.36,1)}
-.glass,.card,.box,.list,.cta,.hero-card{
-  background-image:radial-gradient(240px 240px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),rgba(255,255,255,.04) 46%,transparent 72%),var(--g-fill);
-  box-shadow:var(--g-rim),var(--g-drop),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -18px 30px -24px rgba(0,0,0,.6)}
-html[data-theme=light] .glass,html[data-theme=light] .card,html[data-theme=light] .box,html[data-theme=light] .list,html[data-theme=light] .cta,html[data-theme=light] .hero-card{
-  box-shadow:var(--g-rim),var(--g-drop),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -18px 30px -26px rgba(90,120,180,.35)}
-.card,.btn,.hdr-btn,.nv a,.tab,.st,.swap,.cta{transition:transform .28s var(--spring),box-shadow .3s var(--ease),opacity .3s var(--ease)}
-.hero{transform-style:preserve-3d;will-change:transform;transition:transform .55s var(--spring-soft)}
-.reveal{animation:reveal .55s var(--spring-soft) both}
-@keyframes reveal{from{opacity:0;transform:translateY(16px) scale(.982)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.reveal{animation:none}.hero{transition:none;will-change:auto}}
-/* ═══ СВАЙПЫ, СЖАТИЕ ШАПКИ, ПРУЖИНЫ ═══ */
-.earth{transition:transform .5s var(--spring-soft)}
-html.scrolled .earth{transform:scale(.84)}
-.nv .drop{transition:transform .5s var(--spring)}
-@keyframes tabIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
-@keyframes tabInR{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
-html.slide-l .vtab:not(.off){animation:tabIn .42s var(--spring-soft) both}
-html.slide-r .vtab:not(.off){animation:tabInR .42s var(--spring-soft) both}
-@media (prefers-reduced-motion:reduce){html.slide-l .vtab,html.slide-r .vtab{animation:none}.earth{transition:none}}
-html[data-winter="0"] .earth{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.32)}
 /* ═══ Коробка с пожеланием (только зимой) ═══ */
 .wishbox{position:fixed;right:12px;top:88px;width:46px;height:46px;border-radius:16px;display:none;align-items:center;justify-content:center;
  font-size:22px;z-index:60;cursor:pointer;border:0;padding:0;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.06));
@@ -703,6 +681,11 @@ html[data-theme=light] .wishcard{background:linear-gradient(170deg,#fff,#eef3fb)
 .wishcard button{width:100%;height:44px;border:0;border-radius:14px;font-size:15px;font-weight:600;color:#08111f;
  background:linear-gradient(180deg,#ffe9a8,#f7c65a);box-shadow:0 10px 20px -12px rgba(247,198,90,.9)}
 @media (prefers-reduced-motion:reduce){.wishbox,.wishwrap,.wishcard{animation:none;transition:none}}
+/* ═══ ЖЁСТКАЯ СТАБИЛЬНОСТЬ: экран не шатается ═══ */
+html,body{overflow-x:clip;max-width:100vw;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+.wrap{transform:none!important;transition:none!important;max-width:100vw;overflow-x:clip}
+.stories,.tabs,.ticker,.chips{touch-action:pan-x pan-y}
+.hero{transform:none!important;will-change:auto!important}
 </style>
 </head>
 <body>
@@ -2264,54 +2247,6 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>try{if(localStorage.getItem('cr_snow')==='0'){var _le=document.getElementById('hdrEarth');if(_le){_le.src='../assets/logo-earth-160.webp'}}}catch(e){}</script>
-<script>(function(){
- var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var px=.5,py=0,raf=0;
- function paint(){raf=0;root.style.setProperty('--mx',(px*100).toFixed(1)+'%');root.style.setProperty('--my',(py*100).toFixed(1)+'%')}
- function move(e){var t=e.touches?e.touches[0]:e;px=t.clientX/innerWidth;py=t.clientY/innerHeight;if(!raf)raf=requestAnimationFrame(paint)}
- addEventListener('pointermove',move,{passive:true});
- var hero=document.querySelector('.hero');
- if(hero&&!calm&&matchMedia('(pointer:fine)').matches){
-  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
-   var dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
-   hero.style.transform='perspective(900px) rotateY('+(dx*4).toFixed(2)+'deg) rotateX('+(-dy*3).toFixed(2)+'deg)'},{passive:true});
-  hero.addEventListener('pointerleave',function(){hero.style.transform=''});
- }
- function haptic(k){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred(k||'light')}catch(e){}}
- addEventListener('pointerdown',function(e){if(e.target.closest('.card,.btn,.hdr-btn,.nv a,.tab,.st,.swap,.cta'))haptic('light')},{passive:true});
- if(!calm){var i=0;document.querySelectorAll('#feed .card,.cta,.tab').forEach(function(el){
-  if(el.getBoundingClientRect().top>innerHeight)return;el.classList.add('reveal');el.style.animationDelay=(i++*24)+'ms'})}
-})();</script>
-<script>(function(){
- var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var wrap=document.querySelector('.wrap'),nv=document.querySelector('.nv');if(!wrap||!nv)return;
- var links=[].slice.call(nv.querySelectorAll('a'));
- function idx(){for(var i=0;i<links.length;i++)if(links[i].classList.contains('on'))return i;return 0}
- function scrollX(el){for(var n=el;n&&n!==wrap;n=n.parentElement){if(n.scrollWidth>n.clientWidth+8)return true}return false}
- var sx=0,sy=0,drag=false,lock=false,dx=0;
- wrap.addEventListener('pointerdown',function(e){if(calm||e.pointerType==='mouse')return;
-  if(scrollX(e.target)){lock=true;drag=false;return}lock=false;sx=e.clientX;sy=e.clientY;drag=true;dx=0;wrap.style.transition='none'},{passive:true});
- wrap.addEventListener('pointermove',function(e){if(!drag||lock)return;
-  var ax=e.clientX-sx,ay=e.clientY-sy;
-  if(Math.abs(ay)>Math.abs(ax)*1.4&&Math.abs(ay)>12){drag=false;wrap.style.transform='';return}
-  var i=idx(),edge=(ax>0&&i===0)||(ax<0&&i===links.length-1);
-  dx=Math.max(-96,Math.min(96,ax*(edge?0.28:1)));
-  wrap.style.transform='translate3d('+dx.toFixed(1)+'px,0,0)'},{passive:true});
- function end(){if(!drag){drag=false;return}drag=false;
-  var i=idx(),go=dx<-70&&i<links.length-1?1:(dx>70&&i>0?-1:0);
-  wrap.style.transition='transform .42s var(--spring)';wrap.style.transform='';
-  if(go&&links[i+go]){links[i+go].click();root.classList.add(go>0?'slide-l':'slide-r');
-   setTimeout(function(){root.classList.remove('slide-l','slide-r')},460)}
-  dx=0}
- wrap.addEventListener('pointerup',end,{passive:true});wrap.addEventListener('pointercancel',end,{passive:true});
- var was=0;
- addEventListener('scroll',function(){var y=window.scrollY||0;if((y>24)!==(was>24))root.classList.toggle('scrolled',y>24);was=y},{passive:true});
- var hv=document.getElementById('hv');
- if(hv&&!calm){var prev=hv.textContent;
-  new MutationObserver(function(){var t=hv.textContent;if(t===prev)return;prev=t;
-   hv.animate([{transform:'translateY(-7px) scale(.985)',opacity:.35},{transform:'none',opacity:1}],{duration:430,easing:'cubic-bezier(.22,1.2,.36,1)'})})
-  .observe(hv,{childList:true,characterData:true,subtree:true})}
-})();</script>
 <script>(function(){
  var root=document.documentElement;
  var W={ru:['Пусть год принесёт больше, чем ты загадал.','Деньги придут тихо, как снег.','Пусть курсы будут в твою сторону.','Здоровья близким, а тебе спокойствия.','Пусть каждый день будет на плюс.','Мечта, которую ты отложил, сбудется.','Пусть будет больше поводов улыбаться.','Твоя забота вернётся вдвойне.'],
