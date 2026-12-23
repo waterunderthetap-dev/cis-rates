@@ -7,7 +7,17 @@ export default async function (message) {
   const chatId = message.chat.id, text = (message.text || '').trim();
   if (!text || message.chat.type !== 'private') return;
   api.sendChatAction({ chat_id: chatId, action: 'typing' }).catch(() => {});
-  const [R, u] = await Promise.all([getRates(), getUser(chatId)]);
+  const pData = Promise.all([getRates().catch(() => null), getUser(chatId).catch(() => null)]);
+  const quick = await Promise.race([pData, new Promise(r => setTimeout(() => r(null), 800))]);
+  let R, u;
+  if (quick) { [R, u] = quick; }
+  else {
+    // мгновенный ответ: не ждём базу и курсы
+    api.sendMessage({ chat_id: chatId, text: '👋 Привет! Собираю курсы, секунду…' }).catch(() => {});
+    [R, u] = await pData;
+  }
+  if (!R) { await api.sendMessage({ chat_id: chatId, text: 'Курсы временно недоступны, попробуйте через минуту.' }).catch(() => {}); return; }
+  u = u || { country: 'UZ' };
   const cc = R.countries[u.country] ? u.country : 'UZ';
   const cmd = text.startsWith('/') ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';
   let out;
