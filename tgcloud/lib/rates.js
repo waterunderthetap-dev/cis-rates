@@ -15,7 +15,7 @@ export async function getRates() {
   try {
     let text;
     if (RATES_URL) {
-      const res = await fetch(RATES_URL + '?t=' + Math.floor(now / 60));
+      const res = await fetch(RATES_URL + '?t=' + Math.floor(now / 60), { signal: AbortSignal.timeout(2500) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       text = await res.text();
     } else {

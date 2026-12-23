@@ -7,8 +7,11 @@ export default async function (message) {
   const chatId = message.chat.id, text = (message.text || '').trim();
   if (!text || message.chat.type !== 'private') return;
   api.sendChatAction({ chat_id: chatId, action: 'typing' }).catch(() => {});
+  if (/^\/start(\s|$|@)/i.test(text)) {
+    api.sendMessage({ chat_id: chatId, text: '👋 Привет! Открываю меню…' }).catch(() => {});
+  }
   const pData = Promise.all([getRates().catch(() => null), getUser(chatId).catch(() => null)]);
-  const quick = await Promise.race([pData, new Promise(r => setTimeout(() => r(null), 800))]);
+  const quick = await Promise.race([pData, new Promise(r => setTimeout(() => r(null), 300))]);
   let R, u;
   if (quick) { [R, u] = quick; }
   else {
