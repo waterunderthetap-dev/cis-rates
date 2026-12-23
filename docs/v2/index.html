@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-JeWMoFGI/tMzDbKO6REsevKwBlbp93HvpAukwM1PhVk=' 'sha256-hjRRE4y+kQAX6OGNI0BgTRNmg+Lh7CI3JV/6QXgYlhc=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-JeWMoFGI/tMzDbKO6REsevKwBlbp93HvpAukwM1PhVk=' 'sha256-hjRRE4y+kQAX6OGNI0BgTRNmg+Lh7CI3JV/6QXgYlhc=' 'sha256-0dbI60YcWHfI/vPvvH7a+sk3grcdzr7Lg/HlHBh7Y2s=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -681,6 +681,28 @@ html.slide-l .vtab:not(.off){animation:tabIn .42s var(--spring-soft) both}
 html.slide-r .vtab:not(.off){animation:tabInR .42s var(--spring-soft) both}
 @media (prefers-reduced-motion:reduce){html.slide-l .vtab,html.slide-r .vtab{animation:none}.earth{transition:none}}
 html[data-winter="0"] .earth{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.32)}
+/* ═══ Коробка с пожеланием (только зимой) ═══ */
+.wishbox{position:fixed;right:12px;top:88px;width:46px;height:46px;border-radius:16px;display:none;align-items:center;justify-content:center;
+ font-size:22px;z-index:60;cursor:pointer;border:0;padding:0;background:linear-gradient(160deg,rgba(255,255,255,.20),rgba(255,255,255,.06));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 24px -12px rgba(0,0,0,.65);backdrop-filter:blur(14px) saturate(160%);
+ -webkit-backdrop-filter:blur(14px) saturate(160%);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.wishbox:active{transform:scale(.9)}
+html[data-winter="1"] .wishbox.on{display:flex;animation:wbIn .5s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes wbIn{from{opacity:0;transform:translateY(-10px) scale(.9)}to{opacity:1;transform:none}}
+.wishwrap{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:22px;
+ background:rgba(4,8,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wishwrap.on{display:flex;animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.wishcard{max-width:340px;width:100%;padding:22px 20px 18px;border-radius:26px;text-align:center;
+ background:linear-gradient(170deg,rgba(30,44,74,.98),rgba(14,22,40,.98));border:1px solid rgba(150,185,255,.28);
+ box-shadow:0 30px 60px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18);animation:wishIn .45s cubic-bezier(.22,1.2,.36,1) both}
+html[data-theme=light] .wishcard{background:linear-gradient(170deg,#fff,#eef3fb);border-color:rgba(120,150,200,.4)}
+@keyframes wishIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.wishcard .wi{font-size:34px;line-height:1;margin-bottom:10px}
+.wishcard p{margin:0 0 16px;font-size:16px;line-height:1.45}
+.wishcard button{width:100%;height:44px;border:0;border-radius:14px;font-size:15px;font-weight:600;color:#08111f;
+ background:linear-gradient(180deg,#ffe9a8,#f7c65a);box-shadow:0 10px 20px -12px rgba(247,198,90,.9)}
+@media (prefers-reduced-motion:reduce){.wishbox,.wishwrap,.wishcard{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -2289,6 +2311,33 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
   new MutationObserver(function(){var t=hv.textContent;if(t===prev)return;prev=t;
    hv.animate([{transform:'translateY(-7px) scale(.985)',opacity:.35},{transform:'none',opacity:1}],{duration:430,easing:'cubic-bezier(.22,1.2,.36,1)'})})
   .observe(hv,{childList:true,characterData:true,subtree:true})}
+})();</script>
+<script>(function(){
+ var root=document.documentElement;
+ var W={ru:['Пусть год принесёт больше, чем ты загадал.','Деньги придут тихо, как снег.','Пусть курсы будут в твою сторону.','Здоровья близким, а тебе спокойствия.','Пусть каждый день будет на плюс.','Мечта, которую ты отложил, сбудется.','Пусть будет больше поводов улыбаться.','Твоя забота вернётся вдвойне.'],
+  uz:['Yangi yil orzularingdan ko‘proq narsa olib kelsin.','Pul qor kabi jimgina kelsin.','Kurslar doim sen tomonda bo‘lsin.','Yaqinlaringga sog‘lik, o‘zingga xotirjamlik.','Har kuning foyda bilan o‘tsin.','Kechiktirilgan orzuing amalga oshsin.'],
+  en:['May the year bring more than you wished for.','Money arrives quietly, like snow.','May the rates always move your way.','Health to your family, calm to you.','May every day end in the plus.']};
+ var L=(function(){try{var s=localStorage.lang;if(s&&W[s])return s;var t=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe;var c=(t&&t.user&&t.user.language_code)||'';if(/^uz/.test(c))return 'uz';if(/^en/.test(c))return 'en'}catch(e){}return 'ru'})();
+ var T={ru:{t:'Пожелание от Деда Мороза',b:'Открыть ещё'},uz:{t:'Boboqordan tilak',b:'Yana ochish'},en:{t:'A wish from Santa',b:'Open another'}}[L];
+ var btn=document.createElement('button');btn.className='wishbox';btn.type='button';btn.setAttribute('aria-label',T.t);btn.textContent='🎁';
+ var wrap=document.createElement('div');wrap.className='wishwrap';
+ wrap.innerHTML='<div class="wishcard" role="dialog" aria-modal="true"><div class="wi">🎄</div><p></p><button type="button"></button></div>';
+ document.body.appendChild(btn);document.body.appendChild(wrap);
+ var txt=wrap.querySelector('p'),go=wrap.querySelector('button');
+ function haptic(k){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred(k||'light')}catch(e){}}
+ function pick(){var a=W[L];txt.textContent=a[Math.floor(Math.random()*a.length)]}
+ btn.addEventListener('click',function(){pick();go.textContent=T.b;wrap.classList.add('on');haptic('medium')});
+ go.addEventListener('click',function(e){e.stopPropagation();pick();haptic('light')});
+ wrap.addEventListener('click',function(e){if(e.target===wrap)wrap.classList.remove('on')});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')wrap.classList.remove('on')});
+ function upd(){var links=[].slice.call(document.querySelectorAll('.nv a'));var i=0;
+  for(var k=0;k<links.length;k++)if(links[k].classList.contains('on')){i=k;break}
+  var winter=root.getAttribute('data-winter')==='1';
+  btn.classList.toggle('on',winter&&(i===0||i===1))}
+ upd();
+ var nv=document.querySelector('.nv');
+ if(nv)new MutationObserver(upd).observe(nv,{subtree:true,attributes:true,attributeFilter:['class']});
+ setInterval(upd,1500);
 })();</script>
 </body>
 </html>
