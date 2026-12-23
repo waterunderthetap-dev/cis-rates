@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-0dbI60YcWHfI/vPvvH7a+sk3grcdzr7Lg/HlHBh7Y2s=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-Jm+DfGy38DAIyzrW2nAPq0+2G0KxI0BlshTzEXEPNzM=' 'sha256-ehpxB1v5mWUU7MgyHOUGyUGN/hMmOjrN2eZKWDpgnyk=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-FF6/B2eLyucjAPFO1UqYolLKNvGrzdufTsCJV2EEzOQ=' 'sha256-QXN9Srl1uzhqqsOwYfWztKNPPgHtA8pWzYXZmAc09uA=' 'sha256-1CXTplpWe/ph/kGCLDeFIuiT9rmfV2qrYvFCz3Mr5To=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
@@ -2257,7 +2257,7 @@ function showErr(){if(document.getElementById('errBox'))return;const feed=docume
  var btn=document.createElement('button');btn.className='wishbox';btn.type='button';btn.setAttribute('aria-label',T.t);btn.textContent='🎁';
  var wrap=document.createElement('div');wrap.className='wishwrap';
  wrap.innerHTML='<div class="wishcard" role="dialog" aria-modal="true"><div class="wi">🎄</div><p></p><button type="button"></button></div>';
- document.body.appendChild(btn);document.body.appendChild(wrap);
+ var host=document.querySelector('.hdr-r');if(host)host.insertBefore(btn,host.firstChild);else document.body.appendChild(btn);document.body.appendChild(wrap);
  var txt=wrap.querySelector('p'),go=wrap.querySelector('button');
  function haptic(k){try{var h=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.HapticFeedback;if(h)h.impactOccurred(k||'light')}catch(e){}}
  function pick(){var a=W[L];txt.textContent=a[Math.floor(Math.random()*a.length)]}
