@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-2BNAWihC/C9EiJmtH6MooHccZ+6N0lkIJ3fPmbmXaoQ=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-lWDNJMAU5Wafh2t4UQQ0dBJ55WkuiWAa3Zn/57HaWII=' 'sha256-xnJEY0iLV570ItG0Fd2nO8uwEyZ5paciTZQy6n48QuI=' 'sha256-iLGBN9qGkyhBFpxKXpFldegYLBGTUhhFXS/nE2AM6q8=' 'sha256-1CXTplpWe/ph/kGCLDeFIuiT9rmfV2qrYvFCz3Mr5To=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LUTzErjhHnRrTSoHmUKFDpyNeV/4OUWpXzcFNClkA0I=' 'sha256-yzOm8umFKUw+z6OY0+pDIKJ1qoYWew1WSMKk9chScoY=' 'sha256-hxU4celkMZmpYZTkqqbuwqVuXhL4yP8otsSbtoPOCpQ=' 'sha256-/PPKTdmsnm0gfLy/1DJflxBUGMEZeWheNr+FGyBHDy8=' 'sha256-syvLtHbgGRd/ctDJcXg+UHjQHI4I6fDriypiguPJXdU=' 'sha256-BsoDJCoP2t6YXaDOuGS9bJswf7l8PV00ZkIqBWt7Kro=' 'sha256-979KEL8FpYRuXJm1aPHWCl0J0o98nfSBRCmyc1j6iUs=' 'sha256-lWDNJMAU5Wafh2t4UQQ0dBJ55WkuiWAa3Zn/57HaWII=' 'sha256-xnJEY0iLV570ItG0Fd2nO8uwEyZ5paciTZQy6n48QuI=' 'sha256-iLGBN9qGkyhBFpxKXpFldegYLBGTUhhFXS/nE2AM6q8=' 'sha256-1CXTplpWe/ph/kGCLDeFIuiT9rmfV2qrYvFCz3Mr5To=' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://coin-images.coingecko.com https://assets.coingecko.com https://flagcdn.com https://*.githubusercontent.com; connect-src 'self' https://api.gateio.ws wss://api.gateio.ws wss://ws-feed.exchange.coinbase.com wss://ws.kraken.com wss://data-stream.binance.vision https://data-api.binance.vision https://open.er-api.com https://api.coinbase.com https://api.country.is https://get.geojs.io; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 
 <meta charset="UTF-8">
 <!-- restore 1132 -->
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.cr_intro)document.documentElement.classList.add("intro")}catch(e){}</script>
 <script>(function(){try{var m=localStorage.cr_theme||"dark",d=document.documentElement;if(m==="auto")m=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",m==="light"?"light":"dark")}catch(e){}})()</script>
-<meta name="app-version" content="9f411dbcdb">
+<meta name="app-version" content="5077aa9af4">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>CIS Rates: курсы валют и крипто СНГ онлайн 24/7</title>
@@ -1318,7 +1318,11 @@ const NET=(()=>{
 
   // ---- файл сервера (ЦБ, ряды, история): каждые 30 с ----
   async function pullServer(first){
-    const r=await req('data/rates.json');
+    const r=await (async()=>{
+      const U=['https://raw.githubusercontent.com/waterunderthetap-dev/cis-rates/main/docs/data/rates.json','data/rates.json'];
+      for(const u of U){try{const res=await fetch(u,{cache:'no-store'});if(res.ok){const j=await res.json();if(j&&j.updated)return j}}catch(e){}}
+      return await req('data/rates.json');
+    })();
     if(!r||!r.crypto){mark('srv',false);return false }
     st.srvOk=Date.now();mark('srv',true);
     // history/series тяжелее rates.json и меняются только вместе с ним: качаем их при первой загрузке и когда вышла новая порция данных,
