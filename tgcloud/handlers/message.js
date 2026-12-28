@@ -7,19 +7,14 @@ export default async function (message) {
   const chatId = message.chat.id, text = (message.text || '').trim();
   if (!text || message.chat.type !== 'private') return;
   api.sendChatAction({ chat_id: chatId, action: 'typing' }).catch(() => {});
-  if (/^\/start(\s|$|@)/i.test(text)) {
-    api.sendMessage({ chat_id: chatId, text: '👋 Привет! Открываю меню…' }).catch(() => {});
+  const cap = (p, ms, fb) => Promise.race([p.catch(() => fb), new Promise(r => setTimeout(() => r(fb), ms))]);
+  let R = null, u = null;
+  try { [R, u] = await Promise.all([cap(getRates(), 2200, null), cap(getUser(chatId), 1500, null)]); } catch (e) {}
+  if (!R) {
+    const fb = ui.menuLite(message.from?.first_name);
+    await api.sendMessage({ chat_id: chatId, text: fb[0], parse_mode: 'HTML', reply_markup: fb[1], link_preview_options: { is_disabled: true } }).catch(() => {});
+    return;
   }
-  const pData = Promise.all([getRates().catch(() => null), getUser(chatId).catch(() => null)]);
-  const quick = await Promise.race([pData, new Promise(r => setTimeout(() => r(null), 300))]);
-  let R, u;
-  if (quick) { [R, u] = quick; }
-  else {
-    // мгновенный ответ: не ждём базу и курсы
-    api.sendMessage({ chat_id: chatId, text: '👋 Привет! Собираю курсы, секунду…' }).catch(() => {});
-    [R, u] = await pData;
-  }
-  if (!R) { await api.sendMessage({ chat_id: chatId, text: 'Курсы временно недоступны, попробуйте через минуту.' }).catch(() => {}); return; }
   u = u || { country: 'UZ' };
   const cc = R.countries[u.country] ? u.country : 'UZ';
   const cmd = text.startsWith('/') ? text.split(/\s+/)[0].split('@')[0].toLowerCase() : '';

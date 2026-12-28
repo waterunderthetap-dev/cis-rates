@@ -65,6 +65,16 @@ export function menu(R, cc, name) {
         [btn('🖼 Картинка', 'img'), ico({ text: '📢 Наш канал', url: `https://t.me/${ALERT_CHANNEL}` })]])];
 }
 
+export function menuLite(name) {
+  return [`⭐ <b>CIS Rates</b> — курсы СНГ и Европы 24/7\n${name ? `Привет, ${esc(name)}! 👋\n` : ''}\nВыбери раздел:`,
+    kb([[ico({ text: '🌐 Открыть Info Wallet', web_app: { url: APP_OPEN } })],
+        [btn('💵 Курс валют', 'cur'), btn('🎯 Подбор', 'pick')],
+        [btn('₿ Крипта', 'cry:0'), btn('🗂 Каталог', 'cat:cis')],
+        [btn('💱 Конвертер', 'conv'), btn('🔔 Алерты', 'alerts')],
+        [btn('🌍 Моя страна', 'ctry'), btn('ℹ️ О боте', 'about')],
+        [btn('🖼 Картинка', 'img'), ico({ text: '📢 Наш канал', url: `https://t.me/${ALERT_CHANNEL}` })]])];
+}
+
 export function cur(R, cc) {
   const c = R.countries[cc], L = [`${c.flag} <b>${c.name}</b> · сколько стоит в ${c.sym}\n`]; let src = '';
   for (const x of OFF) { const r = rate(R, cc, x); if (!r) continue; src ||= r.src;
